@@ -1,9 +1,8 @@
 // Declaration: var, :=, and zero values.
 //
 // A shopping cart starts empty. "var name type" makes a variable set to
-// its type's zero value: 0 for numbers, "" for strings, false for bools,
-// and nil for pointers, slices and maps. A nil slice still works: len is 0
-// and append adds to it.
+// its type's zero value: 0 for numbers, "" for strings, false for bools.
+// Pointers, slices and maps start as nil. Each gets its own topic later.
 //
 // ":=" declares a variable and sets it in one step. Go works out the type
 // from the value, so "price := 1250" is an int.
@@ -26,32 +25,29 @@ package main
 
 import "fmt"
 
-// currency is set once for the whole program. Package-level variables
-// need var.
+// currency is used by the whole program. It's a var, not a const, because
+// a real app could read it from a config file at start. Package-level
+// variables need var.
 var currency = "BDT"
 
 func main() {
 	// var: every variable starts at its zero value.
-	var itemCount int        // 0
-	var coupon string        // ""
-	var giftWrap bool        // false
-	var discount *int        // nil: no discount
-	var items []string       // nil, but len and append still work
-	var stock map[string]int // nil: reading works, writing would panic
-
-	fmt.Printf("count=%d coupon=%q giftWrap=%t discount=%v items=%v len=%d stock=%v\n",
-		itemCount, coupon, giftWrap, discount, items, len(items), stock)
+	var itemCount int  // 0
+	var weight float64 // 0
+	var coupon string  // ""
+	var giftWrap bool  // false
+	fmt.Printf("itemCount=%d weight=%v coupon=%q giftWrap=%t\n", itemCount, weight, coupon, giftWrap)
 
 	// :=: declare and set in one step. Go picks the type from the value.
 	store := "Dhaka Books"
 	price := 1250             // int
-	weight := 0.4             // float64
+	bookWeight := 0.4         // float64
 	name, qty := "Go book", 2 // two at once
-	fmt.Printf("store=%T price=%T weight=%T name=%T qty=%T\n", store, price, weight, name, qty)
+	fmt.Printf("store=%T price=%T bookWeight=%T name=%T qty=%T\n", store, price, bookWeight, name, qty)
 
 	// = changes a variable that already exists.
-	items = append(items, name)
-	itemCount = len(items)
+	itemCount = qty
+	weight = bookWeight
 	total := price * qty
-	fmt.Println(store+":", itemCount, "item,", items, "total", total, currency)
+	fmt.Println(store+":", itemCount, "x", name, "-", weight, "kg each -", total, currency)
 }
