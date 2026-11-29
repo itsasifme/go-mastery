@@ -5,9 +5,11 @@
 //
 // iota counts the lines in one const block, starting at 0. The order
 // statuses below get 0, 1, 2, 3 without writing a number. A line with no
-// "= ..." repeats the line above it with the next iota, so the byte sizes
-// each shift 10 more bits: 1024, then 1024 * 1024, and so on. "_" skips
-// a value you don't want.
+// "= ..." repeats the line above it with the next iota. "_" skips a value
+// you don't want.
+//
+// The byte sizes use <<, the left shift: 1 << n means 2 to the power n. So
+// 1 << 10 is 1024 (KB), 1 << 20 is 1024 * 1024 (MB), and so on.
 //
 // Try: add statusRefunded between statusPaid and statusShipped. Every
 // status after it moves up by one. That's why values that are saved in a
@@ -52,10 +54,8 @@ func main() {
 
 	fmt.Println("KB:", KB, "MB:", MB, "GB:", GB)
 
-	uploads := []int{2 * MB, 25 * MB} // sizes of two uploaded files
-	for _, size := range uploads {
-		fmt.Printf("upload of %d MB allowed: %t\n", size/MB, size <= maxUploadSize)
-	}
+	printUploadAllowed(2 * MB)  // a small file
+	printUploadAllowed(25 * MB) // bigger than maxUploadSize
 
 	// statusPaid = 5 // compile error: cannot assign to statusPaid
 }
@@ -73,4 +73,9 @@ func statusName(status int) string {
 		return "delivered"
 	}
 	return "unknown"
+}
+
+// printUploadAllowed prints whether a file of size bytes may be uploaded.
+func printUploadAllowed(size int) {
+	fmt.Printf("upload of %d MB allowed: %t\n", size/MB, size <= maxUploadSize)
 }
