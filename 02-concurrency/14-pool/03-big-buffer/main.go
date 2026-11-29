@@ -24,6 +24,7 @@ package main
 import (
 	"bytes"
 	"fmt"
+	"io"
 	"strings"
 	"sync"
 )
@@ -76,6 +77,12 @@ func handle(name string, size int) {
 	fmt.Printf("%-6s got a buffer with %7d bytes reserved\n", name, buf.Cap())
 
 	buf.WriteString(strings.Repeat("x", size)) // build the response
+
+	// A real app sends the response to the client here, like
+	// buf.WriteTo(w) in an HTTP handler. io.Discard throws it away instead,
+	// so the 4 MB export doesn't fill the screen. The data is sent before
+	// the buffer goes back to the pool or gets dropped.
+	buf.WriteTo(io.Discard)
 
 	putBuffer(buf) // problem: keeps the buffer, however big it grew
 	// putBufferCapped(buf) // fix: drop buffers bigger than maxKeep
