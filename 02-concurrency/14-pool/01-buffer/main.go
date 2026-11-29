@@ -92,5 +92,8 @@ func logLinePooled(request int) {
 // writeLogLine builds one log line in buf and writes it out.
 func writeLogLine(buf *bytes.Buffer, request int) {
 	fmt.Fprintf(buf, `{"level":"info","request":%d,"path":"/orders"}`+"\n", request)
-	buf.WriteTo(io.Discard) // stands in for writing to the log file
+	// A real app writes the line to a log file or os.Stdout. io.Discard
+	// throws it away instead, so the run doesn't print one line per request
+	// and the buffer counts stay easy to see.
+	buf.WriteTo(io.Discard)
 }
