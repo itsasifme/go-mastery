@@ -6,7 +6,7 @@ How to create variables and constants in Go, and where they can be used.
 
 **Problem:** a program needs names for its values: some that change, like a cart total, and some that never do, like an upload limit. In some languages a new variable holds random garbage until you set it, and a typo can quietly create a second variable.
 
-**Solution:** Go gives every new variable its type's zero value, so it's never random. `var` and `:=` declare variables, `const` declares values that can't change, and `iota` numbers a list of constants for you. Each variable lives only inside the block where it's declared.
+**Solution:** Go gives every new variable its type's zero value, so it's never random. Using a name that was never declared is a compile error, so a typo can't make a new variable. `var` and `:=` declare variables, `const` declares values that can't change, and `iota` numbers a list of constants for you. Each variable lives only inside the block where it's declared.
 
 ## API
 
@@ -30,12 +30,12 @@ How to create variables and constants in Go, and where they can be used.
 | --- | --- | --- |
 | `01-declaration` | `go run ./01-fundamentals/01-variables/01-declaration` | A shopping cart: the zero value of each type, then `:=` and its types |
 | `02-constants-iota` | `go run ./01-fundamentals/01-variables/02-constants-iota` | Order statuses numbered with `iota`, and an upload limit built from byte sizes |
-| `03-scope-shadowing` | `go run ./01-fundamentals/01-variables/03-scope-shadowing` | Problem: `:=` inside an `if` hides the outer `err`, so a failed checkout looks fine |
+| `03-scope-shadowing` | `go run ./01-fundamentals/01-variables/03-scope-shadowing` | Problem: `:=` inside an `if` hides the outer `err`, so a failed checkout looks fine. Fix: use `=` |
 
 ## Things to remember
 
 - **Every type has a zero value.** A new variable is never "empty" or random (`01`).
-- `:=` only works inside functions. Package-level variables need `var`.
+- `:=` only works inside functions. Package-level variables need `var` (`01`).
 - **Don't use `iota` for values that are saved or sent somewhere.** Adding a line in the middle changes every number after it (`02`).
 - Using `:=` inside an `if` block **can create a new `err` that hides the outer one**. `go vet` won't warn you about it (`03`).
 - An unused local variable is a compile error.
