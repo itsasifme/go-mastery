@@ -30,8 +30,8 @@ import (
 )
 
 const (
-	centsPerTaka = 100
-	tolerance    = 1e-9 // how close two floats must be to count as equal
+	centsPerDollar = 100
+	tolerance      = 1e-9 // how close two floats must be to count as equal
 )
 
 func main() {
@@ -56,7 +56,7 @@ func main() {
 	fmt.Println("close to 0.3:", math.Abs(a+b-0.3) < tolerance)
 
 	// Money as whole cents in an int64 stays exact.
-	var bookCents, penCents, stickerCents int64 = 1099, 250, 1 // 10.99, 2.50 and 0.01
+	var bookCents, penCents, stickerCents int64 = 1099, 250, 1 // $10.99, $2.50 and $0.01
 	totalCents := bookCents + penCents + stickerCents
-	fmt.Printf("total: %d.%02d Taka\n", totalCents/centsPerTaka, totalCents%centsPerTaka)
+	fmt.Printf("total: $%d.%02d\n", totalCents/centsPerDollar, totalCents%centsPerDollar)
 }
