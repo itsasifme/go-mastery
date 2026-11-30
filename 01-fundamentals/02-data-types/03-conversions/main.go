@@ -37,6 +37,7 @@ const ratingCount = 3
 func main() {
 	first, second, third := 5, 4, 4 // each customer's stars
 	sum := first + second + third
+	// var total int64 = sum // compile error: an int isn't an int64. Write int64(sum)
 
 	fmt.Printf("problem, average: %.2f\n", averageIntDivide(sum, ratingCount))
 	fmt.Printf("fix, average:     %.2f\n", averageFloatDivide(sum, ratingCount))
