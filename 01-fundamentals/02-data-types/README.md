@@ -36,7 +36,7 @@ Go's basic types: numbers, booleans, and strings.
 
 ## Things to remember
 
-- `int` is 32 or 64 bits, depending on the machine.
+- `int` is 32 or 64 bits, depending on the machine (`01`).
 - **When an integer goes past its biggest value, it jumps to the smallest one, with no error.** A `uint` below zero becomes huge (`01`).
 - **Don't compare floats with `==`, and don't store money in a float.** Use whole cents in an `int64` (`01`).
 - A string is a list of bytes. `s[i]` gives a byte, but `for range s` gives runes. **`len(s)` counts bytes, not characters** (`02`).
