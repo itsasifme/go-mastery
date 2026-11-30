@@ -43,6 +43,7 @@ func main() {
 	fmt.Printf("%s: %d bytes, %d runes\n", name, len(name), utf8.RuneCountInString(name))
 
 	fmt.Println("first byte of", name+":", name[0])
+	// name[0] = 'A' // compile error: a string can't be changed. Build a new one
 	for i, r := range name {
 		fmt.Printf("rune %c (%U) starts at byte %d\n", r, r, i)
 	}
