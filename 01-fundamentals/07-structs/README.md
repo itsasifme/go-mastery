@@ -8,7 +8,7 @@ A struct groups related fields into one type.
 
 **Solution:** a struct groups them into one named type, with a name for each field.
 
-## API
+## Syntax
 
 | Syntax | Kind | What it does | Example |
 | --- | --- | --- | --- |
