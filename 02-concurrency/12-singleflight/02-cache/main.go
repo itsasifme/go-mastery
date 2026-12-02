@@ -1,22 +1,16 @@
 // Cache: stop a crowd of cache misses from hitting the database.
 //
-// A product page is cached. When the cache entry expires, every request
-// that comes in at that moment misses at once. Without singleflight, each
-// one queries the database for the same row. This is called a cache
-// stampede, and it can take a database down.
+// When a cached product expires, every request that comes in at that
+// moment misses at once. Without singleflight, each one queries the
+// database for the same row. This is called a cache stampede.
 //
-// Get wraps the "miss, then load" part in group.Do. The first miss loads
-// the row and fills the cache, and the other misses join that load. Inside
-// the shared call, the cache is checked once more, in case a load finished
-// just before.
-//
-// The same requests run twice, once without and once with singleflight,
-// and it prints how many queries reached the database.
+// Get wraps "miss, then load" in group.Do. The first miss loads the row
+// and fills the cache, and the other misses join that load. main runs
+// both, so you can compare how many queries reach the database.
 //
 // Real use:
-//   - a Redis or in-memory cache in front of Postgres: wrap the "miss ->
-//     load -> set" part in g.Do(key, ...).
-//   - refreshing an OAuth token that many requests need at the same time.
+//   - a Redis cache in front of Postgres: wrap "miss -> load -> set" in
+//     g.Do(key, ...).
 //
 // Run: go run ./02-concurrency/12-singleflight/02-cache
 package main
