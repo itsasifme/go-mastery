@@ -1,19 +1,17 @@
-// Deadline cause: say why a deadline stopped the work with WithDeadlineCause.
+// Deadline cause: say why a deadline stopped the work.
 //
 // batch runs jobs in a goroutine until a fixed time, when maintenance
-// starts. When the deadline hits, ctx.Err() only says "context deadline
-// exceeded". context.Cause(ctx) returns the error given to
-// WithDeadlineCause, so batch can report the real reason it stopped.
-//
-// Jobs take 100ms each and the deadline is in 250ms, so 2 jobs finish.
+// starts. ctx.Err() then only says "context deadline exceeded".
+// context.Cause(ctx) returns the error given to WithDeadlineCause. So
+// batch can report the real reason it stopped.
 //
 // Note: like WithTimeoutCause, the cancel function takes no cause.
 //
 // Real use:
 //   - a nightly job that must stop before a maintenance window, and logs
 //     "maintenance window starts" instead of a generic timeout.
-//   - a request deadline set by a client, reported as "client deadline
-//     reached" so it's not confused with your own timeouts.
+//   - a client's deadline, reported as "client deadline reached", so it's
+//     not confused with your own timeouts.
 //
 // Run: go run ./02-concurrency/04-context/03-deadline/03-deadline-cause
 package main
