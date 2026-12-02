@@ -2,7 +2,7 @@
 
 A buffered channel can hold a few values. A send only waits when the buffer is full, and a receive only waits when it's empty.
 
-See the [full API overview](../README.md#api).
+See the [full syntax overview](../README.md#syntax).
 
 ## Why
 
@@ -10,7 +10,22 @@ See the [full API overview](../README.md#api).
 
 **Solution:** a buffer of `n`. Up to `n` sends finish without a receiver.
 
-## API
+```mermaid
+flowchart TB
+  subgraph Problem["Problem: no buffer"]
+    direction LR
+    S1[fast sender] -->|"waits at every value"| C1(["no buffer"])
+    C1 --> R1[slow receiver]
+  end
+  subgraph Fix["Fix: a buffer of n"]
+    direction LR
+    S2[fast sender] -->|"n sends don't wait"| C2(["buffer: v v _"])
+    C2 --> R2[slow receiver]
+  end
+  Problem ~~~ Fix
+```
+
+## Syntax
 
 | Syntax | Kind | What it does | Example |
 | --- | --- | --- | --- |
