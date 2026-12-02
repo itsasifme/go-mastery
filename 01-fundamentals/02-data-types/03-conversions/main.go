@@ -1,27 +1,19 @@
 // Conversions: Go never converts types for you. You write T(v).
 //
-// float64(n) turns an int into a float. int(f) turns a float into an int
-// and drops the fraction. It doesn't round. Even int to int64 needs a
-// conversion. A conversion to a smaller type, like int64 to int32, wraps
-// big values with no error.
-//
-// A product page shows the average of its star ratings.
+// float64(n) turns an int into a float. int(f) drops the fraction. It
+// doesn't round. A product page shows the average of its star ratings.
 //
 // Problem: averageIntDivide divides two ints, so the fraction is gone
-// before float64 sees it. The page shows 4.00 instead of 4.33.
+// before float64 sees it. The page shows the wrong average.
 //
 // Fix: averageFloatDivide converts both to float64 first, then divides.
 // main runs both, so you can compare.
 //
-// Note: string(65) gives "A", not "65", because it's a rune. "go vet"
-// warns about it. To turn a number into text, use strconv.Itoa or
-// fmt.Sprint (see the strconv topic).
+// Note: string(65) gives "A", not "65". To turn a number into text, use
+// strconv.Itoa or fmt.Sprint.
 //
 // Real use:
-//   - averages, percentages and ratios: convert to float64 before you
-//     divide.
-//   - math.Round(f) before int(f), when you want the closest whole number.
-//   - []byte(s) to write a string to a file or an HTTP body.
+//   - averages and percentages: convert to float64 before you divide.
 //
 // Run: go run ./01-fundamentals/02-data-types/03-conversions
 package main
