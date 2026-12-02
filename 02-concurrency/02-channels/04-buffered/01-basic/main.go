@@ -1,7 +1,7 @@
 // Buffered channel: a send doesn't wait until the buffer is full.
 //
-// main sends 2 values with nobody receiving, then reads them back in the
-// same order (first in, first out).
+// main fills the buffer with nobody receiving, then reads the values back
+// in the same order (first in, first out).
 //
 // Try: uncomment "ch <- 3". The buffer is full and nobody receives, so
 // the program deadlocks.
