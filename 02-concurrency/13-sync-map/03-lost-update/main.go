@@ -1,26 +1,21 @@
 // Lost update: Load, then Store on a sync.Map, loses counts.
 //
 // A site counts views per page. Each request calls Load, adds 1, then
-// calls Store. Each call is safe on its own, but they're separate steps.
-// Two requests can Load the same count, and one of the updates is lost.
-// It's mutex/01-race again, even though the map itself is safe now.
+// calls Store. Each call is safe, but two requests can Load the same
+// count, and one update is lost. It's mutex/01-race with a safe map.
 //
-// Problem: the totals are lower than expected, and they change between
-// runs. "go run -race" finds nothing, because sync.Map locks every call
-// for you. The bug is in the logic, not the memory.
+// Problem: the totals are too low, and they change between runs. The race
+// detector finds nothing, because the bug is in the logic, not the memory.
 //
-// Fix: keep a *atomic.Int64 per page. LoadOrStore adds it the first time
-// a page is seen. After that, every view is one atomic Add (see
-// atomic/01-counter). The map only changes when a new page shows up. Use
-// the "fix:" line instead of the line above it.
+// Fix: keep a *atomic.Int64 per page (see atomic/01-counter). LoadOrStore
+// adds it the first time, then each view is one Add. Use the "fix:" line
+// instead of the line above it.
 //
-// Note: new(atomic.Int64) is made on every call, even when the page
-// already has a counter. In hot code, call Load first and use
-// LoadOrStore only when the page is missing.
+// Note: new(atomic.Int64) is made on every call. In hot code, call Load
+// first, and use LoadOrStore only when the page is missing.
 //
 // Real use:
-//   - per-page, per-endpoint or per-customer counters for metrics or
-//     usage limits.
+//   - per-page, per-endpoint or per-customer counters for metrics.
 //
 // Run: go run ./02-concurrency/13-sync-map/03-lost-update
 // Race check: go run -race ./02-concurrency/13-sync-map/03-lost-update
