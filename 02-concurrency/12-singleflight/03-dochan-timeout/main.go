@@ -1,22 +1,17 @@
-// DoChan timeout: join a shared call, but stop waiting when you run out of time.
+// DoChan timeout: join a shared call, but stop waiting when time runs out.
 //
 // A slow report is built once for everyone who asks at the same time.
-// Each caller has its own time limit. DoChan returns a channel instead of
-// blocking, so each caller can select on it and on its own ctx.Done().
+// Each caller has its own time limit. DoChan returns a channel, so each
+// caller can select on it and on its own ctx.Done(). A caller whose time
+// runs out gives up and shows "try again later". The others still get the
+// report.
 //
-// The impatient caller gives up and shows a "try again later" message.
-// The report keeps building, and the patient callers still get it. One
-// caller giving up doesn't cancel the work for the others.
-//
-// Note: with Do (see 01-basic), every caller waits as long as the slowest
-// call, with no way out.
+// Note: with Do (see 01-basic), every caller waits as long as the call
+// takes, with no way out.
 //
 // Real use:
-//   - an HTTP handler that joins a shared call to another service, but
-//     stops waiting at r.Context().Done(). Then a client that hangs up
-//     doesn't keep a goroutine waiting.
-//   - a cache refresh where callers with a short deadline fall back to
-//     old data while the refresh finishes.
+//   - a handler that joins a shared call, but stops at r.Context().Done().
+//     A client that hangs up doesn't keep a goroutine waiting.
 //
 // Run: go run ./02-concurrency/12-singleflight/03-dochan-timeout
 package main
