@@ -1,20 +1,19 @@
 // Timeout: stop a slow function with context.WithTimeout.
 //
-// query reads rows in its own goroutine. Reading every row takes 2
-// seconds, but ctx times out after 500ms. query takes ctx as its first
-// parameter and checks ctx.Done() between rows. So it stops itself and
-// reports ctx.Err(): "context deadline exceeded".
+// query reads rows in its own goroutine. Reading every row takes longer
+// than the timeout. query takes ctx as its first parameter and checks
+// ctx.Done() between rows. So it stops itself and reports ctx.Err():
+// "context deadline exceeded".
 //
 // Compare with select/04-timeout: there, main stopped waiting, but the
 // slow work kept running. Here the work itself stops.
 //
-// Try: change the timeout to 3 * time.Second. query reads every row and
-// finishes after 2s with no error.
+// Try: make timeout longer than totalRows * rowTime. query reads every row
+// and finishes with no error.
 //
 // Real use:
-//   - every slow call takes a ctx: db.QueryContext, http.NewRequestWithContext,
-//     gRPC calls. Give each one a time limit, so a slow database or API
-//     can't hang your server.
+//   - give db.QueryContext or http.NewRequestWithContext a ctx with a
+//     time limit, so a slow database or API can't hang your server.
 //
 // Run: go run ./02-concurrency/04-context/02-timeout/01-basic
 package main
