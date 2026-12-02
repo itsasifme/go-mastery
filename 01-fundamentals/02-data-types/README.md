@@ -8,7 +8,7 @@ Go's basic types: numbers, booleans, and strings.
 
 **Solution:** know what each basic type can hold, and convert between types on purpose. Go helps here: it never converts number types for you, so every conversion is visible in the code.
 
-## API
+## Syntax
 
 | Syntax | Kind | What it does | Example |
 | --- | --- | --- | --- |
