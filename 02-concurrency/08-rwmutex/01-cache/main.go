@@ -2,22 +2,18 @@
 //
 // A shop shows prices in the visitor's currency, so every request reads an
 // exchange rate. The rates change only now and then. RLock lets all the
-// readers in at the same time. Lock waits for the readers to leave, then
-// lets one writer in alone. The readers keep working while the rate
-// changes, and they never see a half-written map.
+// readers in at once. Lock waits for them to leave, then lets one writer
+// in alone. Readers never see a half-written map.
 //
 // Note: with a plain Mutex (see mutex/02-safe-type), readers would wait for
-// each other, even though reading doesn't change anything.
+// each other, even though reading changes nothing.
 //
-// Note: each server has its own copy of this cache. After a change, one
-// server may show new data and another old data for a few seconds. That's
-// fine for a product description. If old data causes a mistake, like
-// charging an old price, use a shared cache like Redis or read the database.
+// Note: each server has its own copy, so servers may differ for a moment.
+// If that causes a mistake, like an old price, use Redis or the database.
 //
 // Real use:
-//   - exchange rates, feature flags or a list of allowed API keys that
-//     every request reads and a background job refreshes.
-//   - a DNS or service discovery cache: lookups use RLock, refreshes use Lock.
+//   - feature flags or allowed API keys that every request reads and a
+//     background job refreshes.
 //
 // Run: go run ./02-concurrency/08-rwmutex/01-cache
 // Race check: go run -race ./02-concurrency/08-rwmutex/01-cache
