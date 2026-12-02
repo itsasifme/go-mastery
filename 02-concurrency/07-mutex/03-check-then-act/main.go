@@ -1,34 +1,24 @@
 // Check then act: a lock on each step isn't enough.
 //
-// A concert has one ticket left and several buyers click "buy" at once.
-// Each method of inventory locks the mutex, so there's no data race. But
-// buyUnsafe calls Available, then charges the card, then calls Take. Those
-// are separate locks. Between them, other buyers see the same last ticket.
+// A concert has one ticket left, and several buyers click "buy" at once.
+// buyUnsafe checks Available, charges the card, then calls Take. Each step
+// locks, but in between, other buyers see the same last ticket.
 //
-// Problem: more buyers get a ticket than there are tickets, and the stock
-// goes below zero. "go run -race" finds nothing, because every access is
-// locked. The bug is in the logic, not the memory.
+// Problem: more buyers get a ticket than there are tickets. "go run -race"
+// finds nothing, because every access is locked. The bug is in the logic.
 //
-// Fix: check and take in one method, under one lock (TryReserve). Charge
-// the card after the ticket is reserved. Comment out the line marked
-// "problem", then uncomment the "fix:" line.
+// Fix: check and take under one lock (TryReserve), then charge. Use the
+// "fix:" line instead of the line above it.
 //
-// Note: when the stock is just one number, you don't need a lock. Atomic's
-// CompareAndSwap can check and take in one step (see
-// atomic/04-compare-and-swap). You still need a mutex when more than one
-// value must change together.
-//
-// Note: a mutex only works inside one server. The tickets belong to the
-// whole app, so with many servers each one has its own lock, and the last
-// ticket gets sold again. Let the database check and take in one step:
-// UPDATE tickets SET left = left - 1 WHERE id = $1 AND left > 0.
+// Note: for one number, atomic CompareAndSwap can check and take in one
+// step (see atomic/04-compare-and-swap). This only works inside one
+// server. With many servers, let the database check and take in one
+// UPDATE with "WHERE left > 0".
 //
 // Real use:
-//   - selling the last item in stock, booking the last seat, or using a
-//     coupon that has a limit.
-//   - "if not in cache, then add": check and add under one lock, or use
-//     a single call like sync.Map's LoadOrStore (see
-//     sync-map/02-load-or-store).
+//   - selling the last item in stock, or booking the last seat.
+//   - "if not in cache, then add": one lock, or sync.Map's LoadOrStore
+//     (see sync-map/02-load-or-store).
 //
 // Run: go run ./02-concurrency/07-mutex/03-check-then-act
 // Race check: go run -race ./02-concurrency/07-mutex/03-check-then-act
