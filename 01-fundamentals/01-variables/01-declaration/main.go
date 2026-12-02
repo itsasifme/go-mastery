@@ -1,24 +1,18 @@
 // Declaration: var, :=, and zero values.
 //
-// A shopping cart starts empty. "var name type" makes a variable set to
-// its type's zero value: 0 for numbers, "" for strings, false for bools.
-// Pointers, slices and maps start as nil. Each gets its own topic later.
+// A shopping cart starts empty. "var name type" sets a variable to its
+// type's zero value: 0 for numbers, "" for strings, false for bools.
+// Pointers, slices and maps start as nil.
 //
 // ":=" declares a variable and sets it in one step. Go works out the type
-// from the value, so "price := 1250" is an int.
+// from the value. Use it inside functions when you already have the value.
 //
-// Use var when the zero value is the right start, or outside functions.
-// Use := inside functions when you already have the value.
-//
-// Try: move "store := ..." above func main. It won't compile: := only
-// works inside functions. Package-level variables need var.
+// Try: move "store := ..." above func main. It won't compile. Package-level
+// variables need var.
 //
 // Real use:
-//   - "var total int", then add to it in a loop. No need for "= 0".
-//   - "var mu sync.Mutex" or "var buf bytes.Buffer": their zero values are
-//     ready to use.
-//   - "user, err := loadUser(id)" in a handler: the types come from the
-//     function.
+//   - "var mu sync.Mutex": the zero value is ready to use.
+//   - "user, err := loadUser(id)": the types come from the function.
 //
 // Run: go run ./01-fundamentals/01-variables/01-declaration
 package main
