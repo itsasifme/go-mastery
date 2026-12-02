@@ -7,7 +7,7 @@
 // The worker no longer needs the WaitGroup at all. It just does its job.
 //
 // Note: wg.Go takes a func() with no arguments, so a small closure passes
-// id to the worker. The closure only carries id. The WaitGroup stays in main.
+// id to the worker. The WaitGroup stays in main.
 //
 // Real use:
 //   - any "start N goroutines and wait for all" code written for Go 1.25+.
