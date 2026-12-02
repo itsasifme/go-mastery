@@ -1,25 +1,19 @@
 // Parallel step: give the slow step more workers.
 //
-// A delivery app turns addresses into map points before saving them:
-//
-//	readAddresses -> geocode (slow, several workers) -> main saves
-//
-// A pipeline is only as fast as its slowest step. Here geocode calls a
-// slow map API, so it gets geocodeWorkers goroutines. They all read from
-// the same channel (see fan-out/01-basic) and write to the same channel.
-// closeWhenDone closes it once every worker is done, using a WaitGroup.
-//
-// The results come out in a different order than they went in. If order
-// matters, carry an index with each item and sort at the end.
-//
-// Note: compare with 01-basic, where every step had one goroutine.
+// A delivery app turns addresses into map points, then saves them. A
+// pipeline is only as fast as its slowest step. So geocode, which calls a
+// slow map API, gets geocodeWorkers goroutines (see fan-out/01-basic).
+// The results come out of order. If order matters, carry an index with
+// each item and sort at the end.
 //
 // Try: set geocodeWorkers to 1. It takes about as long as all the API
 // calls added up.
 //
+// Note: compare with 01-basic, where every step had one goroutine.
+//
 // Real use:
-//   - a pipeline where one step calls a slow API or does heavy CPU work,
-//     like geocoding, image resizing or hashing.
+//   - a step that calls a slow API or does heavy CPU work, like resizing
+//     images or hashing.
 //
 // Run: go run ./02-concurrency/15-patterns/04-pipeline/03-parallel-step
 package main
