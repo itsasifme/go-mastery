@@ -1,19 +1,17 @@
 // Merge: combine several channels into one.
 //
 // Three services each send log lines on their own channel, at their own
-// speed. merge starts one forward goroutine per input. Each one copies
-// lines from its input to the shared output. When every input is closed
-// and every forward has returned, closeWhenDone closes the output. Then
-// main's range loop ends.
+// speed. merge starts one forward goroutine per input, and each copies
+// lines to the shared output. closeWhenDone closes the output after every
+// forward returns. Then main's range loop ends.
 //
-// Lines from different services mix together in the order they arrive.
-// Lines from one service stay in their own order.
+// Lines from different services mix in the order they arrive. Lines from
+// one service stay in their own order.
 //
 // Real use:
-//   - collecting logs or events from several sources into one stream,
-//     like "kubectl logs" for many pods.
-//   - reading from several queues or Kafka partitions and handling all
-//     messages in one loop.
+//   - collecting logs from many sources into one stream, like "kubectl
+//     logs" for many pods.
+//   - handling messages from several queues in one loop.
 //
 // Run: go run ./02-concurrency/15-patterns/02-fan-in/01-merge
 package main
