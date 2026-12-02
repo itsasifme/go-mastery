@@ -1,19 +1,12 @@
 // Bigger buffer: it only hides a deadlock, it doesn't fix it.
 //
-// sendThenRead sends every value first and reads them afterwards. That
-// only works while all values fit in the buffer. With a buffer of 10, it
-// works for 10 values and deadlocks on the 11th.
+// Problem: sendThenRead sends every value, then reads them, in one
+// goroutine. Once the buffer is full, the next send waits for a reader.
+// But the read loop can't start until sending is done: deadlock.
 //
-// Problem: the send loop and the read loop are in the same goroutine, one
-// after the other. The 11th send waits for a reader, but the read loop
-// can't start until sending is done. Each waits for the other: deadlock.
-// A bigger buffer only changes when it breaks. The bug comes back as soon
-// as there's more data.
-//
-// Fix: put the send loop in its own goroutine, worker. Then sending and
-// reading run at the same time. When the buffer is full, worker only waits
-// until main reads one value. Any buffer size works, even 0. Use the
-// "fix:" line instead of the line above it.
+// Fix: send from its own goroutine, so sending and reading run at the
+// same time. Any buffer size works, even 0. Use the "fix:" line instead
+// of the line above it.
 //
 // Try: change valueCount to bufferSize. It "works", and that's the trap.
 //
