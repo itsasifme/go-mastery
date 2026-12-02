@@ -1,23 +1,19 @@
 // Pointer: swap a whole config at once while requests keep reading it.
 //
-// Handlers read the config on every request. When the config file
-// changes, main builds a new config and swaps it in with Store. Handlers
-// call Load and get either the old config or the new one, never a mix of
-// both. No lock, so readers never wait.
+// Handlers read the config on every request. When the file changes, main
+// builds a new config and swaps it in with Store. Handlers call Load and
+// get the old config or the new one, never a mix. No lock, so readers
+// never wait.
 //
-// The rule: never change a config after it's stored. Build a new one and
-// Store it. Handlers may still be using the old one.
+// Never change a config after it's stored. Handlers may still use it.
+// Build a new one and Store it.
 //
-// Note: each server reloads its own config. For a moment, servers can run
-// different versions. That's fine for most settings, like a banner. If an
-// old setting causes a mistake, like a broken feature you just switched
-// off, keep the config in one shared place, like etcd or AWS AppConfig,
-// and have each server watch it.
+// Note: each server reloads its own config, so servers can differ for a
+// moment. That's usually fine. If not, keep it in one place like etcd.
 //
 // Real use:
-//   - reloading a config file on SIGHUP without restarting the server.
-//   - swapping a routing table or a TLS certificate while requests are
-//     being served (tls.Config's GetCertificate often does this).
+//   - reloading a config file on SIGHUP without a restart.
+//   - swapping a TLS certificate in tls.Config's GetCertificate.
 //
 // Run: go run ./02-concurrency/09-atomic/03-pointer
 // Race check: go run -race ./02-concurrency/09-atomic/03-pointer
