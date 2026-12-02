@@ -8,7 +8,7 @@ A goroutine is a function that runs at the same time as the rest of the program.
 
 **Solution:** goroutines. Each one starts with about 2 KB, and the Go runtime schedules them for you. So thousands or even millions are fine. Start one with `go f()`.
 
-## API
+## Syntax
 
 | Syntax | Kind | What it does | Example |
 | --- | --- | --- | --- |
