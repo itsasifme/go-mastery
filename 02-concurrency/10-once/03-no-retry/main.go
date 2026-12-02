@@ -1,22 +1,17 @@
 // No retry: Once keeps a failure forever.
 //
-// The first time the app connects to a payment API, the network is down,
-// so connect fails. A moment later the network is fine again.
+// The first time the app connects to a payment API, the network is down.
+// A moment later it's fine again. With sync.OnceValues, the first result
+// is final, even an error. Every later call gets the same error. sync.Once
+// is the same, even if the function panics.
 //
-// With sync.OnceValues, the first result is final, even an error. Every
-// later call gets the same old error, and the app can't recover without a
-// restart. sync.Once is the same. If the function panics, Do still counts
-// it as done.
-//
-// lazyClient fixes it with a mutex. It saves the client only when connect
-// works. After a failure, the next call tries again.
+// lazyClient uses a mutex instead. It saves the client only when connect
+// works, so the next call tries again. main runs both, so you can compare.
 //
 // Real use:
-//   - connecting to a database, cache or API on first use. The first try
-//     can fail for a short time, like when DNS isn't ready or the service
-//     is still starting.
-//     Use Once only when a failure should stop the program, like a bad
-//     config file.
+//   - connecting to a database or API on first use, where the first try
+//     can fail for a moment. Use Once only when a failure should stop the
+//     program, like a bad config file.
 //
 // Run: go run ./02-concurrency/10-once/03-no-retry
 package main
