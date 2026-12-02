@@ -5,17 +5,17 @@
 // with the last response still in it.
 //
 // Problem: the handler forgets to call Reset. Bob's response starts with
-// Alice's email, and Carol's has both. That's one user's private data
-// sent to another user.
+// Alice's email, and Carol's has both. One user's private data goes to
+// another user.
 //
 // Fix: call buf.Reset() right after Get. Uncomment the "fix:" line.
 //
 // Real use:
-//   - every pooled bytes.Buffer, slice or struct in an HTTP handler. Reset
-//     it after Get (or before Put), so nothing leaks from one request into
-//     the next.
+//   - any pooled bytes.Buffer, slice or struct in an HTTP handler. Reset
+//     it after Get, so nothing leaks into the next request.
 //
 // Run: go run ./02-concurrency/14-pool/02-reset
+// Race check: go run -race ./02-concurrency/14-pool/02-reset
 package main
 
 import (
