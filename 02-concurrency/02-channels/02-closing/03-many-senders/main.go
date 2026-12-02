@@ -1,20 +1,18 @@
 // Many senders: who closes the channel?
 //
-// Two workers each send a value on ch, then each closes it.
+// Each worker sends a value on ch, then closes it.
 //
-// Problem: the first worker to finish closes ch while the other one may
-// still use it. The program panics with "close of closed channel" or
-// "send on closed channel", depending on timing. "go run -race" also
-// reports the data race between the close and the send.
+// Problem: the first worker to finish closes ch while another may still
+// use it. The program panics with "close of closed channel" or "send on
+// closed channel". go run -race also reports the data race.
 //
-// Fix: workers only send, then send on done to say they're finished. One
-// separate goroutine reads one done signal per worker, then closes ch once.
-// Comment out the line marked "problem", then uncomment the "fix:" line.
+// Fix: workers only send, then signal done. One separate goroutine waits
+// for every worker, then closes ch once. Comment out the line marked
+// "problem", then uncomment the "fix:" line.
 //
 // Real use:
-//   - a worker pool where many workers send results to one channel. One
-//     extra goroutine closes it after every worker is finished. Later,
-//     sync.WaitGroup does this counting for you (see waitgroup/03-close-results).
+//   - a worker pool sending results to one channel. Later, sync.WaitGroup
+//     does the counting (see waitgroup/03-close-results).
 //
 // Run: go run ./02-concurrency/02-channels/02-closing/03-many-senders
 // Race check: go run -race ./02-concurrency/02-channels/02-closing/03-many-senders
