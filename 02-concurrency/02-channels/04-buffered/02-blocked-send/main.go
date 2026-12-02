@@ -1,6 +1,6 @@
 // Blocked send: a send on a buffered channel waits when the buffer is full.
 //
-// Problem: 2 sends fit in the buffer, but the 3rd has no room and nobody
+// Problem: worker sends one more value than the buffer holds, and nobody
 // receives. Every goroutine is blocked, so Go stops with
 // "fatal error: all goroutines are asleep - deadlock!".
 //
