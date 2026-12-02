@@ -8,7 +8,7 @@ How to create variables and constants in Go, and where they can be used.
 
 **Solution:** Go gives every new variable its type's zero value, so it's never random. Using a name that was never declared is a compile error, so a typo can't make a new variable. `var` and `:=` declare variables, `const` declares values that can't change, and `iota` numbers a list of constants for you. Each variable lives only inside the block where it's declared.
 
-## API
+## Syntax
 
 | Syntax | Kind | What it does | Example |
 | --- | --- | --- | --- |
