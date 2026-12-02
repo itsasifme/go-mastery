@@ -9,13 +9,10 @@
 // a step's input is closed, it closes its own output. The close moves down
 // the chain, and main's range loop ends.
 //
-// main makes the channels and starts each step, so you can see how they
-// connect.
-//
 // Real use:
 //   - ETL jobs: read rows from a CSV or database, clean them, then write
 //     them somewhere else.
-//   - image processing: decode -> resize -> watermark -> upload.
+//   - image processing: decode -> resize -> add a logo -> upload.
 //
 // Run: go run ./02-concurrency/15-patterns/04-pipeline/01-basic
 package main
