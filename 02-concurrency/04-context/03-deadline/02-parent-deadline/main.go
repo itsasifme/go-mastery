@@ -1,13 +1,11 @@
 // Parent deadline: a child can make the deadline earlier, but never later.
 //
-// The parent's deadline is 1 second from now. One child asks for 5
-// seconds, but it still stops at the parent's deadline. Another child asks
-// for 200ms and gets it, because that's earlier. The earliest deadline
-// always wins.
+// One child asks for a later deadline than its parent. It still stops at
+// the parent's deadline. Another child asks for an earlier one and gets
+// it. The earliest deadline always wins.
 //
 // A worker does steps on each context. It prints when it stopped and how
-// many steps it did. So you see the real stop times, not just the numbers
-// that were asked for.
+// many steps it did. So you see the real stop times.
 //
 // Real use:
 //   - a server gives each request 2 seconds. A database call inside asks
