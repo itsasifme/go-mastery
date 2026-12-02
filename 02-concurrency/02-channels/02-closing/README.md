@@ -2,7 +2,7 @@
 
 The sender can close a channel to say "no more values". A `for range` loop over the channel stops once it's closed and empty.
 
-See the [full API overview](../README.md#api).
+See the [full syntax overview](../README.md#syntax).
 
 ## Why
 
@@ -10,7 +10,7 @@ See the [full API overview](../README.md#api).
 
 **Solution:** `close`. A `for range` loop ends, and every waiting receiver wakes up at once.
 
-## API
+## Syntax
 
 | Syntax | Kind | What it does | Example |
 | --- | --- | --- | --- |
