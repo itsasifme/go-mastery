@@ -1,20 +1,18 @@
 // AfterFunc: run a function when a context is done.
 //
-// Some blocking calls don't take a ctx, like reading from an old-style
-// connection. readMessages reads from conn in a loop in its own goroutine.
-// It handles the messages that are already there. Then conn.Read waits,
-// because no more messages come. context.AfterFunc runs c.Close in its own
-// goroutine once ctx times out. Closing the connection unblocks Read, so
-// the loop stops on time anyway.
+// Some blocking calls don't take a ctx, like Read on an old-style
+// connection. readMessages handles the messages already there. Then
+// conn.Read waits, because no more come. context.AfterFunc runs c.Close
+// once ctx times out. Closing the connection makes Read return, so the
+// loop stops on time anyway.
 //
 // stop cancels the hook if it hasn't run yet, like when the work finishes
 // first.
 //
 // Real use:
-//   - closing a net.Conn or setting its deadline when the request is
-//     cancelled, so a blocked Read or Write returns.
-//   - waking goroutines that wait on a sync.Cond, which has no ctx
-//     support.
+//   - close a net.Conn when the request is cancelled, so a blocked Read or
+//     Write returns.
+//   - wake goroutines that wait on a sync.Cond, which has no ctx support.
 //
 // Run: go run ./02-concurrency/04-context/05-advanced/01-after-func
 package main
