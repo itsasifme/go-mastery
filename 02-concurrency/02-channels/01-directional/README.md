@@ -2,7 +2,7 @@
 
 You can limit a channel to send-only (`chan<- T`) or receive-only (`<-chan T`). Then the compiler stops you from using it the wrong way.
 
-See the [full API overview](../README.md#api).
+See the [full syntax overview](../README.md#syntax).
 
 ## Why
 
@@ -10,7 +10,7 @@ See the [full API overview](../README.md#api).
 
 **Solution:** directional channel types. The compiler stops each side from doing what it shouldn't.
 
-## API
+## Syntax
 
 | Syntax | Kind | Can do | Example |
 | --- | --- | --- | --- |
