@@ -1,19 +1,15 @@
 // Channel conversion: give each side of one channel only the access it needs.
 //
-// One normal channel ch is shared by a sender and a reader. sendData gets
-// it as send-only (chan<- int), and readData as receive-only (<-chan int).
+// sendData gets ch as send-only (chan<- int), and readData as
+// receive-only (<-chan int). Part 1 converts by hand. sendCh and readCh
+// aren't copies. They print the same address as ch. Part 2 lets Go
+// convert for you when ch is passed in. Real code does this.
 //
-// Part 1 converts by hand. sendCh and readCh aren't copies. They print the
-// same address as ch, and each value is still received only once.
-//
-// Part 2 has no conversion at all. When ch is passed to a chan<- int or
-// <-chan int parameter, Go converts it for you. Real code does this.
-//
-// Try: uncomment a "compile error" line. go build refuses it.
+// Try: uncomment a "compile error" line. go build stops with an error.
 //
 // Real use:
 //   - producers and consumers declared as func(out chan<- T) and
-//     func(in <-chan T), so neither side can use the channel the wrong way.
+//     func(in <-chan T). Each side can only do its own job.
 //   - a constructor that returns only the receive side, like a file
 //     watcher returning <-chan Event.
 //
