@@ -1,14 +1,14 @@
 // Closing a channel: a for range loop stops when the channel is closed.
 //
-// The goroutine sends 1 to 5, then closes ch. The loop in main reads
-// every value and stops after the close.
+// The goroutine sends valueCount values, then closes ch. The loop in main
+// reads every value and stops after the close.
 //
 // Try: remove close(out). The loop keeps waiting for more values, and the
 // program deadlocks.
 //
 // Real use:
 //   - a producer streams rows from a database or lines from a file, then
-//     closes the channel. The consumer just reads with for range until the end.
+//     closes the channel. The consumer reads with for range until the end.
 //
 // Run: go run ./02-concurrency/02-channels/02-closing/01-range
 package main
