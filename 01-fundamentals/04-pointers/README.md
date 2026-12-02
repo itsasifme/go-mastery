@@ -8,7 +8,7 @@ A pointer holds the memory address of a value. You can use it to read or change 
 
 **Solution:** pass a pointer, which is the address of the value. The function can change the original, and only the address (8 bytes) is copied.
 
-## API
+## Syntax
 
 | Syntax | Kind | What it does | Example |
 | --- | --- | --- | --- |
