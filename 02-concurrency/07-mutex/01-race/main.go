@@ -1,22 +1,18 @@
 // Race: many goroutines update one counter without a lock.
 //
-// A site counts page views. Every request runs in its own goroutine and
-// does views++. That looks like one step, but it's three: read the value,
-// add 1, write it back. Two goroutines can read the same value, and then
-// one of the updates is lost.
+// A site counts page views. Each request runs in its own goroutine and does
+// views++. That looks like one step, but it's three: read, add 1, write
+// back. Two goroutines can read the same value, and one update is lost.
 //
-// Problem: the final count is lower than expected, and it changes between
-// runs. "go run -race" prints "WARNING: DATA RACE" with the lines
-// involved.
+// Problem: the count is lower than expected, and it changes between runs.
+// "go run -race" prints "WARNING: DATA RACE".
 //
-// Fix: lock a mutex around views++, so only one goroutine changes it at a
-// time. Uncomment the two "fix:" lines.
+// Fix: lock a mutex around views++. Uncomment the two "fix:" lines.
 //
 // Real use:
-//   - every HTTP handler runs in its own goroutine. So a plain counter or
-//     map shared between handlers needs a lock. For a counter, an atomic
-//     works too (see atomic/01-counter).
-//   - run your tests with "go test -race" in CI to catch this early.
+//   - a counter or map shared by HTTP handlers needs a lock. For a counter,
+//     an atomic works too (see atomic/01-counter).
+//   - run "go test -race" in CI to catch this early.
 //
 // Run: go run ./02-concurrency/07-mutex/01-race
 // Race check: go run -race ./02-concurrency/07-mutex/01-race
