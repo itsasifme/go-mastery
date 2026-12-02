@@ -24,8 +24,8 @@ Standard library, so there is nothing to download.
 | --- | --- | --- | --- | --- | --- |
 | `sync.Pool{New: f}` | type | | 1.3 | A pool. `New` makes an object when the pool is empty | [01-buffer](01-buffer/) |
 | `p.New` | field | | 1.3 | A `func() any`. Without it, `Get` returns `nil` on an empty pool | [01-buffer](01-buffer/) |
-| `p.Get()` | method | `any` | 1.3 | Take an object from the pool, or a new one from `New` | [01-buffer](01-buffer/), [02-reset](02-reset/) |
-| `p.Put(x)` | method | | 1.3 | Give an object back for reuse | [01-buffer](01-buffer/), [03-big-buffer](03-big-buffer/) |
+| `p.Get()` | method | `any` | 1.3 | Take an object from the pool, or a new one from `New` | [01-buffer](01-buffer/), [02-reset](02-reset/), [03-big-buffer](03-big-buffer/) |
+| `p.Put(x)` | method | | 1.3 | Give an object back for reuse | [01-buffer](01-buffer/), [02-reset](02-reset/), [03-big-buffer](03-big-buffer/) |
 
 ## Examples
 
