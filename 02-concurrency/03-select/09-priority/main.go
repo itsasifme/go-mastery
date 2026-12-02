@@ -4,13 +4,12 @@
 // already have the same number of jobs waiting.
 //
 // Problem: handleRandom uses one plain select. When both cases are ready,
-// select picks at random (see 02-random-pick), so urgent jobs end up
-// mixed in with normal ones.
+// select picks at random (see 02-random-pick). So urgent jobs get mixed in
+// with normal ones.
 //
-// Fix: handleUrgentFirst first checks the urgent channel with a select
-// that has a default. It waits on both channels only when no urgent job
-// is waiting. All urgent jobs now run first. Use the "fix:" line
-// instead of the line above it.
+// Fix: handleUrgentFirst first checks urgent alone, with a default case.
+// It waits on both channels only when no urgent job is waiting. Use the
+// "fix:" line instead of the line above it.
 //
 // Real use:
 //   - control messages (shutdown, config reload) before normal work.
