@@ -1,6 +1,6 @@
 // Random pick: when several cases are ready, select picks one at random.
 //
-// Both channels always have a value waiting. main runs select 1000 times
+// Both channels always have a value waiting. main runs select many times
 // and counts which case won. The split is close to 50/50 and changes on
 // every run. The order of the cases in the code doesn't matter.
 //
@@ -8,7 +8,7 @@
 // win, see 09-priority.
 //
 // Real use:
-//   - fairness: under load, one busy channel can't take every turn.
+//   - every channel gets a turn. One busy channel can't take them all.
 //     Every ready case gets picked sometimes.
 //
 // Run: go run ./02-concurrency/03-select/02-random-pick
