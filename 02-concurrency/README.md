@@ -58,6 +58,8 @@ So ask one question: **if every server does this on its own, does someone get a 
 | Semaphore | keeping this server's memory or CPU safe | a partner API's limit for your whole account |
 | singleflight | loading a product when the cache is empty | rarely needed: one load for the whole app |
 | `sync.Map` | this server's own connections | user sessions that any server may get |
+| Rate limit | protecting this server from a fast client | a partner's limit for your whole account, or a per-client limit across servers |
+| Pub/sub hub | this server's own WebSocket clients | events between services or servers |
 
 The examples that hit this limit say so in a `Note:`, with what to use across servers.
 
