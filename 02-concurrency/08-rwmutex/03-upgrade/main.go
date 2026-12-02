@@ -1,28 +1,21 @@
 // Upgrade: you can't turn a read lock into a write lock.
 //
-// A user cache has a "get or load" method. It takes RLock to look in the
-// map. On a miss, it loads the user and needs Lock to save it. But Lock
-// waits until every read lock is gone, including our own. Go has no way
-// to "upgrade" RLock to Lock.
+// A user cache has a "get or load" method. It looks in the map under
+// RLock. On a miss, it loads the user and needs Lock to save it. But Lock
+// waits until every read lock is gone, including our own.
 //
-// Problem: getOrLoadBroken still holds RLock when it calls Lock, so it
-// waits for itself forever. Go stops with "fatal error: all goroutines
-// are asleep - deadlock!".
+// Problem: getOrLoadBroken calls Lock while it holds RLock, so it waits
+// for itself. Go stops with a deadlock error.
 //
-// Fix: GetOrLoad drops RLock first, then takes Lock and looks again.
-// Another goroutine may have loaded the user in between. Comment out the
-// line marked "problem", then uncomment the "fix:" line.
+// Fix: GetOrLoad drops RLock, takes Lock, and looks again. Comment out the
+// "problem" line, then uncomment the "fix:" line.
 //
-// Note: same cause as mutex/04-nested-lock. A lock doesn't know who holds
-// it, so a goroutine that locks again waits for itself.
-//
-// Note: GetOrLoad holds Lock during the database call, so every reader
-// waits for it. For slow loads, use singleflight (see singleflight/02-cache).
+// Note: same cause as mutex/04-nested-lock. GetOrLoad holds Lock during
+// the load, so for slow loads use singleflight (see singleflight/02-cache).
 //
 // Real use:
-//   - a lazy cache in front of a database: db.QueryRowContext on a miss,
-//     then save the row. The "look again after Lock" step is called
-//     double-checked locking.
+//   - a lazy cache in front of db.QueryRowContext. "Look again after Lock"
+//     is called double-checked locking.
 //
 // Run: go run ./02-concurrency/08-rwmutex/03-upgrade
 // Race check: go run -race ./02-concurrency/08-rwmutex/03-upgrade
