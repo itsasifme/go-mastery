@@ -1,36 +1,21 @@
 // Two mutexes: Lock only waits for the same mutex, not for the variable.
 //
-// A mutex doesn't lock a variable or a line of code. It only locks itself.
-// mu.Lock() waits while another goroutine holds that same mu. It doesn't
-// matter where that goroutine is: the same function, another method or
-// another file. Code that locks a different mutex, or no mutex, doesn't
-// wait at all.
+// Web handlers lock mu and app handlers lock appMu, before the same views++.
+// A mutex only locks itself, so the two groups never wait for each other.
 //
-// Here web and app handlers count views on the same counter. Every
-// handler locks before views++. But web handlers lock mu, and app handlers
-// lock appMu. Web handlers wait for each other. App handlers wait for each
-// other. But a web handler and an app handler never wait for each other.
+// Problem: views are lost, and "go run -race" reports a race.
 //
-// Problem: the count is lower than expected. "go run -race" reports a
-// data race, even though every views++ is between Lock and Unlock.
+// Fix: give one piece of data one mutex. Comment out the "problem" lines,
+// then uncomment the "fix:" line.
 //
-// Fix: give one piece of data one mutex. Share it by pointer, and lock it
-// for every read and write. Comment out the lines marked "problem", then
-// uncomment the "fix:" line.
+// Try: in the fix, make countViews take "mu sync.Mutex" (no *) and pass mu.
+// Each call locks its own copy. The race is back, and go vet warns.
 //
-// Try: in the fixed version, change countViews to take "mu sync.Mutex"
-// (no *) and pass mu instead of &mu. Now each call locks its own copy, so
-// the race is back. "go vet" warns that it "copies lock value".
-//
-// Note: compare with 01-race, where nothing locked. Here everything locks,
-// and it's still a race. To avoid this, keep the mutex inside a type, next
-// to the field it guards (see 02-safe-type).
+// Note: compare with 01-race, where nothing locked. Here everything locks.
+// Keep the mutex inside a type, next to its field (see 02-safe-type).
 //
 // Real use:
-//   - someone adds a method to a type and gives it a new mutex. The old
-//     methods still guard the same field with the old mutex.
-//   - a method with a value receiver, like func (c counter) Inc(), copies
-//     the struct and its mutex. So every call locks a fresh copy.
+//   - a value receiver, like func (c counter) Inc(), copies the mutex.
 //
 // Run: go run ./02-concurrency/07-mutex/06-two-mutexes
 // Race check: go run -race ./02-concurrency/07-mutex/06-two-mutexes
