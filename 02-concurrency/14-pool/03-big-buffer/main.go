@@ -1,24 +1,21 @@
 // Big buffer: don't put a huge buffer back in the pool.
 //
-// Most requests build a small response, but one CSV export builds 4 MB. Its
-// buffer grows to fit, and Put keeps that big buffer in the pool. Later
-// small requests get it, so the 4 MB stays in memory for nothing. With many
-// workers and a few exports, a server can hold many of these.
+// Most requests build a small response, but a CSV export builds a big one.
+// Its buffer grows to fit, and Put keeps that big buffer in the pool.
+// Later small requests get it, so the memory stays in use for nothing.
 //
-// Problem: after the export, the next small request gets a buffer with
-// about 4 MB reserved.
+// Problem: after the export, the next small request gets a huge buffer.
 //
-// Fix: putBufferCapped drops buffers bigger than maxKeep instead of putting
-// them back. The garbage collector frees them, and the pool makes a new
-// small buffer when it needs one. fmt does the same: it doesn't keep print
-// buffers bigger than 64 KB. Use the "fix:" line instead of the line above
-// it.
+// Fix: putBufferCapped drops buffers bigger than maxKeep, and the garbage
+// collector frees them. fmt does the same with its print buffers. Use the
+// "fix:" line instead of the line above it.
 //
 // Real use:
-//   - pooled buffers in servers where a few requests are much bigger than
-//     the rest, like exports, file uploads or large JSON responses.
+//   - pooled buffers in servers where a few requests are much bigger, like
+//     exports, file uploads or large JSON responses.
 //
 // Run: go run ./02-concurrency/14-pool/03-big-buffer
+// Race check: go run -race ./02-concurrency/14-pool/03-big-buffer
 package main
 
 import (
@@ -37,9 +34,9 @@ type request struct {
 
 // Sizes, in bytes.
 const (
-	smallSize  = 200     // a normal response
-	exportSize = 4 << 20 // a 4 MB CSV export
-	maxKeep    = 64 << 10
+	smallSize  = 200      // a normal response
+	exportSize = 4 << 20  // a 4 MB CSV export
+	maxKeep    = 64 << 10 // the biggest buffer worth putting back
 )
 
 // bufPool hands out *bytes.Buffer values. It calls newBuffer when it's empty.
