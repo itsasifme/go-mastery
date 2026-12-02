@@ -1,21 +1,14 @@
-// Nil or stop: read several channels until all close, or stop early when told.
+// Nil or stop: read several channels until all close, or stop early.
 //
 // readUntilDone reads a and b and sets each one to nil once it's closed
-// (see 06-nil-channel). It also listens to stop, so someone else can stop
-// it before both channels are closed (see 05-for-select).
+// (see 06-nil-channel). It also quits early when stop closes (see
+// 05-for-select). Here b is slow, so stop closes before b is done.
 //
-// Here a finishes fast, but b is slow. stop is closed after 250ms, so the
-// loop stops before b is done.
+// After stop, nobody reads b. So produce watches stop too, and gives up
+// its send instead of leaking (see channels/03-unbuffered/05-leak).
 //
-// After stop, nobody reads b anymore. A plain "out <- v" in produce would
-// wait forever: a goroutine leak (see channels/03-unbuffered/05-leak).
-// So produce watches stop too, and gives up its send once the reader is
-// gone. main waits on done for both producers. So a stuck producer shows
-// up as a deadlock instead of hiding.
-//
-// Try: comment out "close(stop)". The loop then ends by itself once b closes.
-//
-// Try: replace the select in produce with a plain "out <- v". b's producer
+// Try: comment out "close(stop)". The loop ends by itself once b closes.
+// Or replace the select in produce with a plain "out <- v". b's producer
 // gets stuck, main waits on done forever, and Go reports a deadlock.
 //
 // Real use:
