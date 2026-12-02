@@ -2,7 +2,7 @@
 
 An unbuffered channel can't hold any value. A send waits until someone receives, and a receive waits until someone sends.
 
-See the [full API overview](../README.md#api).
+See the [full syntax overview](../README.md#syntax).
 
 ## Why
 
@@ -10,7 +10,21 @@ See the [full API overview](../README.md#api).
 
 **Solution:** an unbuffered channel. The send and the receive happen together, so a send only finishes once someone took the value.
 
-## API
+```mermaid
+flowchart TB
+  subgraph Problem["Problem: did it arrive?"]
+    direction LR
+    S1[sender] -.->|"sends and moves on"| R1["receiver: got it or not?"]
+  end
+  subgraph Fix["Fix: unbuffered channel"]
+    direction LR
+    S2[sender] -->|"ch <- v waits"| C2(["no buffer"])
+    C2 -->|"<-ch takes it, the send finishes"| R2[receiver]
+  end
+  Problem ~~~ Fix
+```
+
+## Syntax
 
 | Syntax | Kind | What it does | Example |
 | --- | --- | --- | --- |
