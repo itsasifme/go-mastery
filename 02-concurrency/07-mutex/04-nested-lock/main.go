@@ -1,23 +1,18 @@
 // Nested lock: a method that locks calls another method that locks.
 //
-// stats counts cache hits and misses. HitRate locks the mutex. Report also
-// locks it, then calls HitRate. In Go, a mutex doesn't know who holds it,
-// so the second Lock in the same goroutine waits for the first to be
-// unlocked. That never happens.
+// stats counts cache hits and misses. Report locks the mutex, then calls
+// HitRate, which locks it again. A Go mutex doesn't know who holds it. So
+// the second Lock waits for an Unlock that never comes.
 //
-// Problem: report gets stuck forever. Nothing else is running, so Go
-// stops the program with "fatal error: all goroutines are asleep -
-// deadlock!". In a real server, other goroutines keep running, so there's
-// no error. The requests just hang.
+// Problem: Report never returns. Go stops with "fatal error: all goroutines
+// are asleep - deadlock!". In a real server, requests just hang.
 //
-// Fix: move the work into a helper that doesn't lock (hitRateLocked). Its
-// comment says the caller must hold the lock. Both methods call it.
-// Comment out the line marked "problem", then uncomment the "fix:" line.
+// Fix: both methods call a helper that doesn't lock (hitRateLocked). Use
+// the "fix:" line instead of the line above it.
 //
 // Real use:
-//   - any type with a mutex and several methods: Get calls a validate
-//     method, Save calls Get, and so on. Naming the helper "...Locked" is
-//     a common habit in Go code, even in the standard library.
+//   - any type with a mutex where one method calls another. The "...Locked"
+//     name is a common habit, even in the standard library.
 //
 // Run: go run ./02-concurrency/07-mutex/04-nested-lock
 // Race check: go run -race ./02-concurrency/07-mutex/04-nested-lock
