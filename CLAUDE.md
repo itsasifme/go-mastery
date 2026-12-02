@@ -171,19 +171,29 @@ package main
 
 Each topic README has these sections, in this order:
 
-1. Title and one or two lines on what it is. A sub-topic README adds `See the [full API overview](../README.md#api).` under it.
+1. Title and one or two lines on what it is. A sub-topic README adds a link to its parent's table under it: `See the [full API overview](../README.md#api).`, or `See the [full syntax overview](../README.md#syntax).` when the parent's section is `## Syntax`.
 2. `## Why`: **Problem:** and **Solution:**, each in its own paragraph (with a blank line between them).
+   - When something flows or waits (channels, select, context, mutex, patterns), end the section with one Mermaid diagram: `flowchart TB` with two subgraphs, `Problem["Problem: ..."]` first and then `Fix["Fix: ..."]`. Each subgraph starts with `direction LR`, and the last line is `Problem ~~~ Fix` so Problem always shows above Fix. Draw that section's own Problem and Solution, nothing new. Skip it for API and syntax topics where nothing moves (strings, atomic, pool, fundamentals).
+   - At most one diagram per README, about 8 nodes or fewer. Use the names from the code (`hub`, `merge`, `ctx`). Solid arrows are what happens, and dotted arrows are what goes wrong or never arrives. Put labels in quotes: `-->|"ch <- v"|`.
+   - The text must make sense without the diagram. Mermaid doesn't render in a terminal or in VS Code's built-in preview.
 3. `## Import`: only for topics whose API comes from a package (like `sync`, `context`, `encoding/json`, `golang.org/x/sync/semaphore`). Skip it for syntax topics (goroutines, channels, select, patterns, most fundamentals). It has:
    - a Go code block with the `import` line, like `import "sync/atomic"`, or an `import (...)` block when the topic uses several packages.
    - one line on where it comes from: "Standard library, so there is nothing to download." Or, for anything else: "Not in the standard library. It comes from the `golang.org/x/sync` module. `go.mod` says which version this repo uses."
    - one bullet per import path with the package name and how you call it. When the name isn't the whole path, say it's the last part: "`encoding/json`: the package name is `json`, the last part of the path, so you write `json.Marshal`."
    - Terms: the **import path** is what goes in `import "..."`. The **package name** is what you type in code. The **module** is what `go.mod` lists (`golang.org/x/sync`).
    - A planned topic with no `## Why` yet puts `## Import` right before its first section.
-4. `## API`: a table of the syntax or functions, with a link to the example that shows each one (`none` if no example shows it).
+4. The main table, with a link to the example that shows each row (`none` if no example shows it). Name the section by what its rows are:
+
+   | Section | Rows are | Topics |
+   | --- | --- | --- |
+   | `## API` | functions and types from a package | `sync`, `context`, errgroup, `encoding/json` |
+   | `## Syntax` | parts of the language itself: keywords, operators, built-ins | fundamentals, goroutines, channels, select |
+   | `## Idioms` | known ways to put syntax together, not a library | patterns |
+
    - Every row says what kind of thing it is. Either add a `Kind` column, or, when there are several of each kind, use one table per kind (like context/README.md: Type, Method, Variable, Function).
    - Syntax tables (fundamentals, channels, select) have four columns: Syntax, Kind, What it does, Example. Kinds: `keyword` (`go`, `default:`), `statement` (`select`, `for range`), `operator` (`&x`, `ch <- v`, `v.(T)`), `built-in` (`make`, `close`, `len`, `new`), `type` (`*T`, `chan<- T`, `any`), `declaration` (`type T struct`, `func (r T) M()`), `literal` (`T{a, b}`), `field`, `tag`, `value` (`nil`), `function`, `method`, and `rule` for a behaviour rather than code you write ("several cases ready", "`ch <- v` when full"). Join two with `+` when a row mixes them.
    - When a topic has both a built-in way (no import) and a package way, use one table for each, with a short heading like "Built in: a buffered channel" and "`golang.org/x/sync/semaphore`".
-   - Pattern tables (patterns/) name the first column `Idiom` instead of adding a Kind column. Every row is an idiom.
+   - Idiom tables (patterns/) name the first column `Idiom` instead of adding a Kind column. Every row is an idiom.
    - Package function tables add `Kind`, `Returns` and `Go` (the version it was added in). `Kind` goes right after the API column and says what each row is: `type` (including `var x T`), `function` (called on the package, like `sync.OnceFunc`), `method` (called on a value, like `once.Do`), or `variable` (like `context.DeadlineExceeded`). Use `built-in` or `syntax` for rows like `make(chan T, n)`. Show newer APIs too, even ones this repo can't use yet: `x.NewThing() | 1.27 | ... | none (newer than this repo's Go version)`.
 5. `## Examples`: a table with Example, Run, and What it shows.
 6. `## X or Y?`, only when the topic has a tool people mix it up with, like "`once.Do` or `OnceFunc`?", "singleflight or `Once`?" and "Atomic or `Mutex`?". One short line on what they share, a comparison table, and a line on which to pick. Optional.
