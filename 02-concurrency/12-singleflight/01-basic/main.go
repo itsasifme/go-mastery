@@ -1,28 +1,18 @@
 // Basic: many callers ask for the same thing, and the work runs once.
 //
-// A popular user's profile gets several requests at the same moment. Each
-// one calls g.Do with the same key. The first caller runs loadProfile.
-// The others don't start their own load. They wait for the first one and
-// get its result. shared is true when the result went to more than one
-// caller.
+// A popular profile gets several requests at the same moment. Each calls
+// g.Do with the same key. The first runs loadProfile. The others wait for
+// it and get its result. shared is true when the result went to more than
+// one caller. Once the call ends, the key is free again. singleflight
+// joins calls that happen at the same time. It isn't a cache.
 //
-// Once the call is finished, the key is free again. A later request for
-// the same key runs loadProfile again. singleflight joins calls that
-// overlap in time. It isn't a cache.
-//
-// g.Do only takes a func() (any, error), so each call is a one-line
-// closure that calls a named function.
-//
-// Note: the group lives in this server's memory. With many servers, each
-// one makes its own call, so the database gets one call per server. That's
-// only extra work, not a wrong answer, so it's usually fine. If it must be
-// one call for the whole app, use a Redis lock, or send each key to one
-// server.
+// Note: this only works inside one server. Each server makes its own call.
+// That's only extra work, so it's usually fine. If it must be one call for
+// the whole app, use a Redis lock.
 //
 // Real use:
-//   - an API where a viral post or a popular product gets many requests
-//     at once: one db.QueryRowContext instead of hundreds.
-//   - fetching the same remote file or token for many goroutines at once.
+//   - a viral post gets many requests at once: one db.QueryRowContext
+//     instead of hundreds.
 //
 // Run: go run ./02-concurrency/12-singleflight/01-basic
 package main
