@@ -1,20 +1,16 @@
 // Drop: when the buffer is full, throw the new value away.
 //
 // An app records a metric sample on every request. The exporter that
-// sends them out is slower. Losing a few samples is fine, but slowing
-// down requests isn't. So record uses select with default: if the buffer
-// has room, the sample goes in. If not, it's dropped right away and
-// counted.
+// sends them out is slower. Losing a few samples is fine, but slow
+// requests aren't. So record uses select with default. If the buffer is
+// full, the sample is dropped right away and counted.
 //
 // Note: compare with 01-blocking. There, the app waited and nothing was
-// lost. Here, the app never waits, and some data is lost. Choose on
-// purpose.
+// lost. Here, the app never waits, but some data is lost.
 //
 // Real use:
-//   - metrics, traces or debug logs, where a dropped sample is better
-//     than a slow request. Count the drops, so you know it's happening.
-//   - click tracking or other analytics events sent to an outside API,
-//     where losing a few events is better than a slow page.
+//   - metrics, traces or debug logs, where a dropped sample beats a slow
+//     request. Count the drops, so you know it's happening.
 //
 // Run: go run ./02-concurrency/15-patterns/05-backpressure/02-drop
 package main
