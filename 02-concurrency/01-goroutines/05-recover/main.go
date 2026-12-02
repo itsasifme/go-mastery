@@ -1,24 +1,18 @@
 // Recover in a goroutine: catch a panic so the program keeps running.
 //
-// How it works (like try/catch in other languages):
-//   - panic stops the function right away, like "throw".
-//   - defer runs a function when the current function ends, even during
-//     a panic, like "finally".
-//   - recover, called inside that deferred function, stops the panic and
-//     returns the panic value, like "catch". With no panic, it returns nil.
+// panic stops the function, like "throw". defer runs a function when the
+// current one ends, even during a panic. recover, inside that deferred
+// function, stops the panic, like "catch". Each job has its own defer and
+// recover, so when one job panics, the other jobs and main keep going.
 //
-// Each job has its own defer + recover. When job 2 panics, the recover
-// runs in that same goroutine, so the other jobs and main keep going.
-//
-// Note: recover only works inside a deferred function, and only for a
-// panic in the same goroutine (see 04-panic). Use it as a safety net for
-// bugs. For normal failures, return an error instead.
+// Note: recover only works for a panic in the same goroutine (see
+// 04-panic). Use it as a safety net for bugs. For normal failures, return
+// an error.
 //
 // Real use:
 //   - net/http recovers a panic per request, so one broken handler doesn't
 //     kill the server.
-//   - background job runners recover per job, log the stack trace, and
-//     move on to the next job.
+//   - job runners recover per job, log the stack trace, and move on.
 //
 // Run: go run ./02-concurrency/01-goroutines/05-recover
 package main
