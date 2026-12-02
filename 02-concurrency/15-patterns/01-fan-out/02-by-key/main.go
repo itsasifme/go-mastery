@@ -1,30 +1,21 @@
 // By key: keep the order of events that belong together.
 //
 // A shop sends status events for each order: created, then paid, then
-// shipped. Three workers share the work, and some are slower than others.
+// shipped. A few workers share the work, and some are slower than others.
 //
 // Problem: with plain fan-out (see 01-basic), any free worker takes the
-// next event. The events of one order go to different workers, and a slow
-// worker can finish "created" after a fast one already applied "paid".
-// The store counts every event that arrived out of order.
+// next event. So a slow worker can apply "created" after "paid".
 //
-// Fix: give each worker its own channel. Send every event of an order to
-// the same worker, and let order % workerCount pick it. One worker handles an
-// order's events one by one, so they stay in order. Different orders still
-// run in parallel on different workers. Use the "fix:" line instead of the
-// line above it.
+// Fix: send all of an order's events to one worker, on its own channel.
+// order % workerCount picks it, so the events stay in order. Use the
+// "fix:" line instead of the line above it.
 //
-// Note: for string keys like user IDs, hash the key first with hash/fnv.
-// Then take that modulo workerCount. One very busy key can keep its
-// worker busy while the others sit idle.
+// Note: for string keys like user IDs, hash the key with hash/fnv first.
+// One very busy key can keep its worker busy while the others sit idle.
 //
 // Real use:
-//   - Kafka sends every message with the same key to the same partition.
-//     One consumer reads each partition. So one user's or one account's
-//     events are handled in order.
-//   - a bank account's transactions, a chat room's messages, or an
-//     order's status changes. Different keys run in parallel, but each
-//     key's items stay in order.
+//   - Kafka sends messages with the same key to the same partition, so
+//     one account's events stay in order.
 //
 // Run: go run ./02-concurrency/15-patterns/01-fan-out/02-by-key
 package main
