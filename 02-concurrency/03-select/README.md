@@ -8,7 +8,25 @@
 
 **Solution:** `select` waits on several channel operations at once and runs whichever is ready first.
 
-## API
+```mermaid
+flowchart TB
+  subgraph Problem["Problem: one receive, one channel"]
+    direction LR
+    R1([result]) -->|"waits here only"| G1[goroutine]
+    T1([timeout]) -.->|not seen| G1
+    X1([stop]) -.->|not seen| G1
+  end
+  subgraph Fix["Fix: select"]
+    direction LR
+    R2([result]) --> S2{select}
+    T2([timeout]) --> S2
+    X2([stop]) --> S2
+    S2 -->|"runs the first ready case"| G2[goroutine]
+  end
+  Problem ~~~ Fix
+```
+
+## Syntax
 
 | Syntax | Kind | What it does | Example |
 | --- | --- | --- | --- |
