@@ -1,29 +1,20 @@
 // Errors: stop the whole pipeline when one step fails.
 //
-// A product import reads a CSV file, parses each row, and saves it:
-//
-//	readRows -> parse -> save
-//
-// Each step runs with errgroup's g.Go. One row has a bad price. So parse
-// returns an error, and errgroup cancels ctx. readRows sees ctx.Done() and
-// stops sending. save stops when parse closes its output. g.Wait returns
-// the parse error.
-//
-// The import is all or nothing. save writes into a transaction. main
-// commits only when g.Wait returns nil. Otherwise it rolls back, so half
-// an import never reaches the database.
-//
-// Note: compare with 02-cancel. There, main stopped the pipeline when it
-// had enough. Here, a failing step stops it (see errgroup/03-with-context).
+// A product import runs readRows -> parse -> save, each with errgroup's
+// g.Go. One row has a bad price, so parse returns an error and errgroup
+// cancels ctx. readRows sees ctx.Done() and stops. save stops when parse
+// closes its output. main commits only when g.Wait returns nil.
+// If not, it rolls back, so half an import never reaches the database.
 //
 // Try: change "N/A" in csvFile to a number. Every row is saved and the
 // import is committed.
 //
+// Note: compare with 02-cancel. There, main stopped the pipeline. Here, a
+// failing step stops it (see errgroup/03-with-context).
+//
 // Real use:
-//   - importing a CSV or JSON file in one transaction: db.BeginTx, then
-//     tx.Commit if every row worked, or tx.Rollback if one failed.
-//   - a report built from several steps, where one failed step makes the
-//     whole report wrong.
+//   - importing a CSV file in one transaction: db.BeginTx, then tx.Commit
+//     if every row worked, or tx.Rollback if one failed.
 //
 // Run: go run ./02-concurrency/15-patterns/04-pipeline/04-errors
 package main
