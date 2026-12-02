@@ -1,18 +1,17 @@
 // Basic: several workers read from one channel to share the work.
 //
-// A warehouse has a stream of orders and three packers. All packers read
+// A warehouse has a stream of orders and a few packers. All packers read
 // from the same orders channel. Each order goes to exactly one packer,
-// whichever is free first. Nobody assigns the work. A faster packer just
-// comes back for more sooner, so it ends up packing more orders.
+// the first one that's free. Nobody assigns the work. A faster packer comes
+// back for more sooner, so it packs more orders.
 //
 // Try: in pack, set packTime to packTimeUnit, so every packer has the
 // same speed. The orders split about evenly.
 //
 // Real use:
-//   - several consumers on one queue, like workers reading the same SQS
-//     queue, or a Kafka consumer group. Each message is handled once.
-//   - spreading CPU-heavy work, like hashing or compressing, over
-//     runtime.NumCPU() goroutines.
+//   - workers reading the same SQS queue, or a Kafka consumer group. Each
+//     message is handled once.
+//   - sharing CPU-heavy work across runtime.NumCPU() goroutines.
 //
 // Run: go run ./02-concurrency/15-patterns/01-fan-out/01-basic
 package main
