@@ -1,11 +1,11 @@
 // Ping-pong: main and a goroutine take strict turns.
 //
-// Each send waits until the other side receives, so the output is always
+// Each send waits until the other side receives. So the output is always
 // in the same order: ping 1, pong 2, ping 3, pong 4, ping 5, pong 6.
 //
 // Real use:
-//   - one goroutine owns a resource (a connection, a cache) and serves
-//     requests one at a time: send a request, wait for its reply.
+//   - one goroutine owns a connection or a cache, and serves requests one
+//     at a time. You send a request and wait for its reply.
 //
 // Run: go run ./02-concurrency/02-channels/03-unbuffered/04-ping-pong
 package main
