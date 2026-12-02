@@ -1,20 +1,17 @@
 // Compare: the same read-only work with a Mutex and with an RWMutex.
 //
-// Several readers each do some lookups. Each lookup holds the lock for a
-// short time, like copying a big value out of a cache. With a Mutex, only
-// one reader can hold the lock, so the lookups run one after another. With
-// an RWMutex, every reader can hold RLock at once, so they overlap.
-//
-// Note: here every goroutine only reads, which is the best case for
-// RWMutex. With many writes, or with very short lookups, RWMutex can be
-// slower than a Mutex. It has more bookkeeping to do. Measure your own
-// case with a benchmark (go test -bench) before you switch.
+// Several readers do lookups, and each lookup holds the lock for a short
+// time. With a Mutex, the lookups run one after another. With an RWMutex,
+// every reader can hold RLock at once, so they run together. main runs
+// both, so you can compare.
 //
 // Try: set holdTime to 0. Both take almost no time, and the gap is gone.
 //
+// Note: this is the best case for RWMutex. With many writes or very short
+// lookups, it can be slower. Measure with go test -bench before you switch.
+//
 // Real use:
-//   - deciding between Mutex and RWMutex for a cache that every request
-//     reads. Only switch if the numbers show it helps.
+//   - picking Mutex or RWMutex for a cache that every request reads.
 //
 // Run: go run ./02-concurrency/08-rwmutex/02-compare
 // Race check: go run -race ./02-concurrency/08-rwmutex/02-compare
