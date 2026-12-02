@@ -1,4 +1,4 @@
-// Blocked receive: a receive on a buffered channel waits when the buffer is empty.
+// Blocked receive: a receive waits when the buffer is empty.
 //
 // Problem: the 1st receive gets the value in the buffer, but the 2nd finds
 // it empty and nobody sends. Every goroutine is blocked, so Go stops with
