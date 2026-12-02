@@ -1,29 +1,20 @@
-// Nested RLock: a method that holds RLock calls another method that takes
-// RLock again.
+// Nested RLock: a method holding RLock calls a method that takes RLock.
 //
-// A shop keeps feature flags in memory. CheckoutPage holds RLock while it
-// builds the page. Then it calls IsEnabled, which takes RLock again.
-// Readers share the lock, so this usually works. But here a refresh job
-// calls Lock in between. A writer that's waiting blocks new readers. So
-// the second RLock waits for the writer, and the writer waits for our
-// first RLock.
+// CheckoutPage holds RLock, then calls IsEnabled, which takes RLock again.
+// In between, a refresh job calls Lock. A waiting writer blocks new
+// readers. So the second RLock waits for the writer, which waits for us.
 //
-// Problem: the page and the refresh wait for each other forever. Nothing
-// else is running, so Go stops with "fatal error: all goroutines are
-// asleep - deadlock!". In a real server, requests just hang.
+// Problem: the page and the refresh wait for each other forever. Go stops
+// with a deadlock error. In a real server, requests just hang.
 //
-// Fix: same as mutex/04-nested-lock. Use a helper that doesn't lock
-// (isEnabledLocked) when you already hold the lock. Comment out the line
-// marked "problem", then uncomment the "fix:" line.
+// Fix: call a helper that doesn't lock (see mutex/04-nested-lock). Comment
+// out the "problem" line, then uncomment the "fix:" line.
 //
-// Try: set refreshDelay to 150ms, so the refresh comes after the page is
-// built. The problem line works fine. That's why tests rarely catch this
-// bug. It only happens when a write lands in the small gap between the
-// two RLocks.
+// Try: make refreshDelay longer than buildTime. The problem line works,
+// which is why tests rarely catch this bug.
 //
 // Real use:
-//   - a config, flags or permissions type where one method reads several
-//     values and calls other public methods that also lock.
+//   - a config type whose methods call other methods that also lock.
 //
 // Run: go run ./02-concurrency/08-rwmutex/04-nested-rlock
 // Race check: go run -race ./02-concurrency/08-rwmutex/04-nested-rlock
