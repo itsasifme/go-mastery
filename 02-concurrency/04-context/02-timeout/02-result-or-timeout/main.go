@@ -1,25 +1,18 @@
 // Result or timeout: wait for goroutine results, but give up in time.
 //
-// main starts two fetches that share one ctx with a timeout, and selects
-// on the results and on ctx.Done():
+// main starts a fast fetch and a slow fetch that share one ctx with a
+// timeout. It selects on the results and on ctx.Done(). The fast fetch
+// finishes in time. The slow one is still working, so main gives up.
 //
-//	fast fetch   finishes before the timeout   main gets the data
-//	slow fetch   still working at the timeout  main gives up, fetch stops too
+// fetch watches the same ctx, so it stops too. Its send also selects on
+// ctx.Done(). So it never gets stuck sending a result nobody reads, even
+// on an unbuffered channel (see select/07-nil-or-stop).
 //
-// fetch watches the same ctx, so when main gives up, fetch stops too. Its
-// send also selects on ctx.Done(), so it never gets stuck sending a result
-// nobody reads. That works even with an unbuffered channel (see
-// select/07-nil-or-stop).
-//
-// main waits on done for every fetch, so a stuck fetch would show up as a
-// deadlock instead of a silent leak.
-//
-// Try: change the timeout to 3 * time.Second. Now both fetches send data.
+// Try: make timeout longer than slowTime. Now both fetches send data.
 //
 // Real use:
 //   - a handler calls another service in the background and waits for
-//     the answer. If it takes more than 1 second, the handler answers the
-//     user with an error.
+//     the answer. If it's too slow, the handler returns an error.
 //
 // Run: go run ./02-concurrency/04-context/02-timeout/02-result-or-timeout
 package main
