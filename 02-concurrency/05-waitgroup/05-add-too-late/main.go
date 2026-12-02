@@ -11,8 +11,8 @@
 //
 // Real use:
 //   - a handler that starts background jobs in a loop and calls Add inside
-//     each job. Under load, Wait sometimes returns too early, so the bug
-//     only shows up now and then. Always call Add before "go".
+//     each job. Under load, Wait sometimes returns too early. Always call
+//     Add before "go".
 //
 // Run: go run ./02-concurrency/05-waitgroup/05-add-too-late
 package main
