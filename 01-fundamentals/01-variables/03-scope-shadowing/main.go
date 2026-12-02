@@ -1,25 +1,18 @@
 // Scope and shadowing: := inside a block can hide an outer variable.
 //
-// A variable exists only inside the { } block where it's declared. A block
-// can declare a new variable with the same name as an outer one. Inside
-// the block, the new one hides the outer one. That's called shadowing.
+// A variable exists only inside the { } block where it's declared. A new
+// variable with the same name hides the outer one. That's shadowing.
+// checkout books a courier for express orders inside an if block.
 //
-// checkout validates the cart into err. For express orders it also books a
-// courier, inside an if block.
+// Problem: "err := bookCourier()" makes a new err that only lives inside
+// the if. The outer err stays nil, so the order looks placed with no
+// courier. It compiles, and "go vet" says nothing.
 //
-// Problem: "err := bookCourier()" declares a new err that only lives
-// inside the if. The courier error goes into that new err, and the outer
-// err is still nil. checkout returns nil, so the order looks placed even
-// though no courier was booked. The program compiles and "go vet" says
-// nothing.
-//
-// Fix: use "=" instead of ":=", so the error goes into the outer err.
-// Use the "fix:" line instead of the line above it.
+// Fix: use "=" instead of ":=". Use the "fix:" line instead of the line
+// above it.
 //
 // Real use:
-//   - "if x, err := f(); err != nil" is fine when err is only needed
-//     inside the if. The bug is := on a variable you meant to keep, often
-//     err or a result like user or total.
+//   - "if x, err := f(); err != nil" is fine when err is only used inside.
 //
 // Run: go run ./01-fundamentals/01-variables/03-scope-shadowing
 package main
