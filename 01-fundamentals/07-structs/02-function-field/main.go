@@ -5,8 +5,8 @@
 // Real use:
 //   - hooks and callbacks, like http.Server's ConnState or
 //     http.Transport's Proxy field.
-//   - swapping behaviour in tests: a Clock struct with a Now func field
-//     that a test replaces with a fixed time.
+//   - changing what code does in tests. A Clock struct has a Now func
+//     field, and a test puts in one that returns a fixed time.
 //
 // Run: go run ./01-fundamentals/07-structs/02-function-field
 package main
