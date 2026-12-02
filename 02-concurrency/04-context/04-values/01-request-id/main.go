@@ -1,26 +1,20 @@
 // Request ID: carry request data down the call chain with context values.
 //
-// main starts two requests at the same time, each in its own goroutine,
-// like net/http does. Each request puts its own ID in its ctx once. Every
-// function below it gets ctx anyway, so logf can read the ID without a new
-// parameter on every function. The log lines of the two requests mix, but
-// each line still shows the right ID.
+// main runs requests at the same time, like net/http does. Each request
+// puts its own ID in its ctx once. logf reads it from ctx, so no function
+// needs a new parameter. The log lines mix, but each shows the right ID.
 //
-// The key is a private type, requestIDKey. No other package can create
-// the same key, so nobody can overwrite your value by accident. Don't use
-// a plain string like "id" as the key.
-//
-// Note: the user ID is still a normal parameter. Values are only for data
-// about the request (IDs, the logged-in user, tracing), never for normal
-// inputs a function needs.
+// The key is a private type, requestIDKey, not a plain string. No other
+// package can make the same key, so nobody can overwrite your value.
 //
 // Try: call logf with context.Background(). It prints "no-id".
 //
+// Note: the user ID is still a normal parameter. Values are only for data
+// about the request, never for inputs a function needs.
+//
 // Real use:
-//   - a request ID or trace ID in every log line, so you can find all
-//     logs for one request.
-//   - middleware that checks the login and stores the user in ctx for
-//     the handlers.
+//   - a request ID or trace ID in every log line.
+//   - middleware that checks the login and stores the user in ctx.
 //
 // Run: go run ./02-concurrency/04-context/04-values/01-request-id
 package main
