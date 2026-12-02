@@ -1,29 +1,19 @@
 // Strings and runes: a string is bytes, and a character can be several.
 //
 // Go stores a string as UTF-8 bytes. An English letter is one byte. A
-// Bangla letter is three. len(s) counts bytes, not characters. A rune is
-// one Unicode character, and utf8.RuneCountInString counts those.
-//
-// s[i] gives you one byte. "for i, r := range s" gives you one rune at a
-// time, and i is the byte where it starts.
-//
-// A profile page shows the first few characters of a user's name.
+// Bangla letter is three. len(s) counts bytes, and a rune is one
+// character. A profile page shows the first few characters of a name.
 //
 // Problem: shortByBytes cuts with name[:maxShown], so it cuts bytes. That
-// works for "Asif", so the bug hides in tests. For "আসিফ" it cuts a letter
-// in half, and the page shows a broken character.
+// works for "Asif". For "আসিফ" it cuts a letter in half.
 //
 // Fix: shortByRunes turns the string into []rune first, then cuts. main
 // runs both, so you can compare.
 //
-// Note: some letters on screen are more than one rune, like "সি", which is
-// স plus a vowel sign. Cutting by runes never breaks a rune, but it can
-// split those.
+// Note: a letter like "সি" is two runes. Cutting by runes can split it.
 //
 // Real use:
-//   - a "max 20 characters" check on a signup form: count runes with
-//     utf8.RuneCountInString, not len.
-//   - cutting display names, titles or SMS text to a length.
+//   - a "max 20 characters" check: use utf8.RuneCountInString, not len.
 //
 // Run: go run ./01-fundamentals/02-data-types/02-strings-runes
 package main
