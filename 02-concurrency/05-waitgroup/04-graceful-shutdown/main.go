@@ -1,23 +1,21 @@
 // Graceful shutdown: let running jobs finish before the program exits.
 //
-// Workers keep processing jobs one after another. When ctx times out,
-// each worker finishes the job it's on, then returns. It never cuts a job
-// in half. main calls wg.Wait, so it doesn't exit while a job is still
-// running.
+// Workers process jobs one after another. When ctx times out, each worker
+// finishes the job it's on, then returns. main calls wg.Wait, so it doesn't
+// exit while a job is still running.
 //
 // Try: comment out wg.Wait(). main exits right away, and the workers never
 // print "stopping".
 //
-// Note: here a timeout stands in for Ctrl+C. In a real program, ctx comes
-// from signal.NotifyContext(context.Background(), os.Interrupt) (see
-// context/01-cancellation/02-stop-workers). WithTimeoutCause works like in
-// context/02-timeout/03-timeout-cause: context.Cause says why it stopped.
+// Note: here a timeout stands in for Ctrl+C. Real code gets ctx from
+// signal.NotifyContext (see context/01-cancellation/02-stop-workers).
+// context.Cause says why it stopped (see
+// context/02-timeout/03-timeout-cause).
 //
 // Real use:
-//   - a queue consumer that finishes the current message, acks it, then
-//     exits, so no message is lost or handled twice.
-//   - http.Server.Shutdown(ctx), which waits for requests in progress the
-//     same way before the server stops.
+//   - a queue consumer that finishes and acks the current message, then
+//     exits. No message is lost or handled twice.
+//   - http.Server.Shutdown(ctx), which waits for requests in progress.
 //
 // Run: go run ./02-concurrency/05-waitgroup/04-graceful-shutdown
 package main
