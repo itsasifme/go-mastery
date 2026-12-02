@@ -8,7 +8,7 @@ A method is a function that belongs to a type.
 
 **Solution:** a method belongs to a type: `rect.Area()`. Methods are also how a type fits an interface ([09-interfaces](../09-interfaces/)).
 
-## API
+## Syntax
 
 | Syntax | Kind | What it does | Example |
 | --- | --- | --- | --- |
