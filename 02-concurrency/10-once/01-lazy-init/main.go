@@ -1,29 +1,18 @@
 // Lazy init: set something up on first use, only once.
 //
-// Opening a database pool and checking it with Ping is slow, so the app
-// does it the first time a request needs it, not at startup. Several
-// requests arrive at once and all call getDB. once.Do runs openPool only
-// for the first caller. The others wait until openPool is finished, then
-// all of them get the same pool.
+// Opening a database pool is slow, so the app does it when the first
+// request needs it, not at startup. Several requests call getDB at once.
+// once.Do runs openPool only for the first caller. The others wait, then
+// all get the same pool. Without Once, several might open their own pool.
 //
-// Without Once, each request would check "pool == nil" at the same time,
-// and several of them would open their own pool.
+// Note: "pool 1" in the output is the pool's ID, so every request got the
+// same pool. A real *sql.DB holds many connections inside.
 //
-// Note: the server shares one pool, not one connection. A real pool like
-// *sql.DB holds many connections. It lends one to each query, then takes
-// it back for the next query. "pool 1" in the output is the pool's ID, so
-// every request got the same pool. The fake pool here has no connections
-// inside, because this lesson is about Once.
-//
-// Note: "once" means once per running program. With many servers, each one
-// opens its own pool, and that's what you want. For something that must
-// happen once for the whole app, like sending a welcome email, use a
-// unique key in the database instead.
+// Note: once means once per program. Each server opens its own pool, which
+// is fine. For "once for the whole app", use a unique key in the database.
 //
 // Real use:
 //   - opening a sql.DB, a Redis client or an S3 client on first use.
-//   - compiling a big regexp.MustCompile or loading a template only when
-//     it's first needed.
 //
 // Run: go run ./02-concurrency/10-once/01-lazy-init
 package main
