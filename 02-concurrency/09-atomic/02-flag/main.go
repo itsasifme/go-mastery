@@ -1,19 +1,16 @@
 // Flag: turn a feature on and off while workers keep running.
 //
 // Workers process jobs in a loop. Before each job, they check paused with
-// Load. main turns maintenance mode on and off with Store. Workers don't
-// stop. They just skip jobs while paused, and pick up again right after.
+// Load. main turns maintenance mode on and off with Store. Workers skip
+// jobs while paused, and pick up again right after.
 //
-// Stopping uses ctx, because it's a one-time event that every worker must
-// notice. paused flips back and forth, and workers only need to read its
-// current value. That's what atomic.Bool is good at. A ctx can't do it:
-// once canceled, it stays canceled.
+// Stopping uses ctx, because it happens once and every worker must notice.
+// paused flips back and forth, and that's what atomic.Bool is good at. A
+// ctx can't do it. Once canceled, it stays canceled.
 //
 // Real use:
-//   - a "maintenance mode" or "read-only mode" switch that an admin
-//     endpoint flips while the server keeps running.
-//   - a ready flag that a /healthz handler reads, and that startup code
-//     sets once caches are warm.
+//   - a "maintenance mode" switch that an admin endpoint flips.
+//   - a ready flag that a /healthz handler reads.
 //
 // Run: go run ./02-concurrency/09-atomic/02-flag
 // Race check: go run -race ./02-concurrency/09-atomic/02-flag
