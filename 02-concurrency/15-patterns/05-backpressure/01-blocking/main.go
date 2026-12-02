@@ -1,26 +1,20 @@
 // Blocking: a small buffer makes the fast side wait for the slow side.
 //
-// An app writes log lines much faster than the shipper can send them to
-// the log server. Between them is a buffer of bufferSize lines. At first,
-// writes are instant, because the buffer has room. Once it's full, each
-// write waits until the shipper takes a line out. The app is slowed down
-// to the shipper's speed. That push back is called backpressure.
+// An app writes log lines much faster than the shipper can send them. A
+// buffer of bufferSize lines sits between them. Once it's full, each
+// write waits until the shipper takes a line out. The app slows down to
+// the shipper's speed. That push back is called backpressure. The
+// "waited" column shows it.
 //
-// The "waited" column shows it: zero while the buffer fills, then about
-// shipTime for each line.
+// Try: set bufferSize to logCount. The app never waits, but every line
+// must fit in memory. With no limit, memory would grow without end.
 //
-// Note: how a full buffer blocks is in channels/04-buffered/04-fast-producer.
-// Here the point is the choice: wait (this one), drop (02) or reject (03).
-//
-// Try: set bufferSize to logCount. The app never waits, but it needs room
-// for every line in memory. With no limit at all, a slow shipper would
-// let the buffer grow until the program runs out of memory.
+// Note: see channels/04-buffered/04-fast-producer for how a full buffer
+// blocks. This one waits. Compare with 02-drop and 03-reject.
 //
 // Real use:
-//   - a log or metrics shipper that must never lose data, so it's fine to
-//     slow the app down a little.
-//   - a job queue with a size limit, between an HTTP handler and
-//     background workers.
+//   - a log or metrics shipper that must never lose data.
+//   - a job queue with a size limit, between an HTTP handler and workers.
 //
 // Run: go run ./02-concurrency/15-patterns/05-backpressure/01-blocking
 package main
