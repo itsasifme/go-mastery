@@ -1,21 +1,19 @@
 // Timeout cause: say why a timeout happened with WithTimeoutCause.
 //
-// ctx.Err() after a timeout is always "context deadline exceeded", for
-// every timeout in the program. WithTimeoutCause takes an error, and
-// context.Cause(ctx) returns it once the time runs out. query reads rows
-// in its own goroutine. When the timeout stops it, it reports how far it
-// got and which limit was hit. Then it checks the cause with errors.Is.
-//
-// Note: the cancel function it returns takes no cause. If you call
-// cancel before the timeout, Cause is just context.Canceled.
+// After a timeout, ctx.Err() is always "context deadline exceeded".
+// WithTimeoutCause takes an error, and context.Cause(ctx) returns it once
+// the time runs out. query reads rows until the timeout stops it. Then it
+// prints how far it got and checks the cause with errors.Is.
 //
 // Try: call cancel() right after creating ctx. Cause becomes "context
 // canceled", not errSlowDB.
 //
+// Note: the cancel function it returns takes no cause.
+//
 // Real use:
-//   - logs and metrics that say "database too slow" or "payment API too
-//     slow", instead of the same "deadline exceeded" for every timeout.
-//   - returning a clear error to the user, like 504 for a slow upstream.
+//   - logs that say "database too slow" instead of the same "deadline
+//     exceeded" for every timeout.
+//   - a clear error for the user, like 504 for a slow upstream.
 //
 // Run: go run ./02-concurrency/04-context/02-timeout/03-timeout-cause
 package main
