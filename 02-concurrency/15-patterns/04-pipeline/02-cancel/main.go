@@ -4,26 +4,16 @@
 //
 //	readLines -> parse -> keepErrors -> main
 //
-// main only wants the first few errors. Once it has them, it calls cancel.
-// Every step sends with a select that also watches ctx.Done(). So each
-// one stops, instead of waiting forever on a send nobody reads. Each step
-// prints how many items it handled before it stopped.
+// main wants only the first few errors, then calls cancel. Each step sends
+// with a select that also watches ctx.Done(), so it stops instead of
+// waiting forever. A step waiting to receive stops when its input closes.
+// So parse sometimes prints "input closed", not "stopped". Both are fine.
 //
-// A step that's waiting to receive stops a different way: the step before
-// it closes its channel, so its range loop ends. That's why parse sometimes
-// prints "input closed" instead of "stopped". Both mean it stopped.
-//
-// main waits for every step with a WaitGroup. If one didn't stop, Go
-// would report a deadlock.
-//
-// Note: compare with 01-basic. There, the input ended on its own, so no
-// step had to be stopped.
+// Note: compare with 01-basic. There, the input ended on its own.
 //
 // Real use:
-//   - "find the first N matches" over a big file or a stream, like
-//     grep -m.
-//   - a pipeline started for one HTTP request. When the client leaves,
-//     r.Context() is done, and every step stops.
+//   - "find the first N matches" in a big file or stream, like grep -m.
+//   - a pipeline per HTTP request that stops when r.Context() is done.
 //
 // Run: go run ./02-concurrency/15-patterns/04-pipeline/02-cancel
 package main
