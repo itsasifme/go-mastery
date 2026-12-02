@@ -14,6 +14,23 @@ A `context.Context` tells goroutines when to stop. It can carry a cancel signal,
 
 **Solution:** one standard type for all of it. Google published it as `golang.org/x/net/context` in 2014, and it joined the standard library in Go 1.7 (2016). You pass `ctx` as the first parameter through the whole call chain. It carries the cancel signal, the deadline, and request values. The standard library uses it everywhere: `r.Context()` in net/http, `db.QueryContext`, `exec.CommandContext`.
 
+```mermaid
+flowchart TB
+  subgraph Problem["Problem: no stop signal"]
+    direction LR
+    C1[client] -->|leaves| H1[handler]
+    H1 --> D1["db query: keeps running"]
+    H1 --> A1["API call: keeps running"]
+  end
+  subgraph Fix["Fix: pass ctx down"]
+    direction LR
+    C2[client] -->|leaves| H2["handler: r.Context()"]
+    H2 -->|ctx| D2["db query: stops"]
+    H2 -->|ctx| A2["API call: stops"]
+  end
+  Problem ~~~ Fix
+```
+
 ## Import
 
 ```go
