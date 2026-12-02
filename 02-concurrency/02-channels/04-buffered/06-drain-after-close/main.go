@@ -1,10 +1,9 @@
 // Drain after close: values already in the buffer survive a close.
 //
-// main puts 3 values in a buffered channel and closes it. Closing only
-// means "no more sends". Receivers still get every value in the buffer.
-// Only then do they see the channel as closed: ok becomes false and the
-// value is the zero value. main keeps reading until ok is false, so it
-// doesn't need to know how many values are left.
+// main fills a buffered channel and closes it. Closing only means "no
+// more sends". Receivers still get every value in the buffer. Then ok
+// becomes false and the value is the zero value. main reads until ok is
+// false, so it doesn't need to know how many values are left.
 //
 // Try: uncomment "ch <- 4". Sending on a closed channel panics.
 //
