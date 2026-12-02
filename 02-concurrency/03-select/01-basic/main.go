@@ -1,15 +1,15 @@
-// Basic select: wait on two channels and take whichever is ready first.
+// Basic select: wait on two channels and take the one that's ready first.
 //
-// Two lookups run at the same time. One takes 100ms, the other 300ms.
-// select waits on both channels and runs the case that's ready first, so
-// the fast one always wins.
+// Two lookups run at the same time, one fast and one slow. select waits on
+// both channels and runs the case that's ready first. So the fast one
+// always wins.
 //
 // The channels have a buffer of 1. So the slow lookup can still send its
 // answer and exit after main stops listening. No goroutine is left stuck
 // (see channels/04-buffered/01-basic).
 //
 // Real use:
-//   - query two replicas or caches and use whichever answers first.
+//   - query two replicas or caches and use the first answer.
 //   - wait for a result and a shutdown signal at the same time.
 //
 // Run: go run ./02-concurrency/03-select/01-basic
