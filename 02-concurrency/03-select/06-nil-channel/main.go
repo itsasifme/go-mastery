@@ -1,18 +1,18 @@
 // Nil channel: turn off a select case once its channel is closed.
 //
-// printBoth reads from two channels until both are closed. A closed channel
-// is always ready, so after one closes, select would keep picking it
-// forever.
+// printBoth reads from two channels until both are closed. A closed
+// channel is always ready. So after one closes, select would keep picking
+// it forever.
 //
 // The trick: when a channel closes, set it to nil. A nil channel is never
 // ready, so select stops picking that case. When both are nil, the loop
 // ends.
 //
-// Try: comment out "a = nil". The loop never ends and burns CPU, because
-// the closed channel is always ready. Stop it with Ctrl+C.
+// Try: comment out "a = nil". The loop never ends and burns CPU. Stop it
+// with Ctrl+C.
 //
 // Real use:
-//   - combining events from several sources, like two message queues or
+//   - combine events from several sources, like two message queues or
 //     file watchers, until all of them are finished.
 //
 // Run: go run ./02-concurrency/03-select/06-nil-channel
