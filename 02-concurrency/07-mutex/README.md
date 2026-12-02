@@ -8,6 +8,21 @@
 
 **Solution:** `sync.Mutex`. Call `Lock` before you touch the data and `Unlock` after. While one goroutine holds the lock, the others wait at `Lock`.
 
+```mermaid
+flowchart TB
+  subgraph Problem["Problem: count++ at the same time"]
+    direction LR
+    A1[goroutine A] -->|"read 5, write 6"| N1[("count = 6, should be 7")]
+    B1[goroutine B] -->|"read 5, write 6"| N1
+  end
+  subgraph Fix["Fix: Lock, then Unlock"]
+    direction LR
+    A2[goroutine A] -->|"Lock: 5 to 6"| N2[("count = 7")]
+    B2[goroutine B] -->|"waits at Lock, then 6 to 7"| N2
+  end
+  Problem ~~~ Fix
+```
+
 ## Import
 
 ```go
