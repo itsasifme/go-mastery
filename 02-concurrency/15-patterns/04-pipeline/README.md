@@ -8,7 +8,22 @@ A chain of steps connected by channels. Each step takes values, changes them, an
 
 **Solution:** split the work into steps. Each step runs in its own goroutine, and channels connect them. Every step works on a different item at the same time. A slow step can get more workers without changing the others.
 
-## API
+```mermaid
+flowchart TB
+  subgraph Problem["Problem: one big loop"]
+    direction LR
+    R1["read item 1"] --> C1["change item 1"] --> S1["save item 1: slow"]
+    S1 -.->|"only then"| N1["read item 2"]
+  end
+  subgraph Fix["Fix: one goroutine per step"]
+    direction LR
+    R2["read item 3"] -->|channel| C2["change item 2"]
+    C2 -->|channel| S2["save item 1"]
+  end
+  Problem ~~~ Fix
+```
+
+## Idioms
 
 | Idiom | What it does | Example |
 | --- | --- | --- |
