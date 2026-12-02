@@ -8,7 +8,23 @@ Ways to stop a fast producer from flooding a slow consumer.
 
 **Solution:** put a buffer with a size limit between the two sides. Then decide what happens when it's full: the producer waits, the new value is dropped, or the caller is told "busy".
 
-## API
+```mermaid
+flowchart TB
+  subgraph Problem["Problem: no limit"]
+    direction LR
+    P1[fast producer] --> Q1["queue: grows until out of memory"]
+    Q1 --> C1[slow consumer]
+  end
+  subgraph Fix["Fix: a buffer with a size limit"]
+    direction LR
+    P2[fast producer] --> Q2["buffer: full at n"]
+    Q2 --> C2[slow consumer]
+    Q2 -->|"full: wait, drop or say busy"| P2
+  end
+  Problem ~~~ Fix
+```
+
+## Idioms
 
 | Idiom | What it does | Example |
 | --- | --- | --- |
