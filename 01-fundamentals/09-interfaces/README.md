@@ -8,7 +8,7 @@ An interface is a list of methods. Any type that has those methods fits the inte
 
 **Solution:** an interface lists methods. Any type that has them fits automatically, so one function works with all of them.
 
-## API
+## Syntax
 
 | Syntax | Kind | What it does | Example |
 | --- | --- | --- | --- |
