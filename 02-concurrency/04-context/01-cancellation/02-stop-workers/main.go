@@ -1,20 +1,16 @@
 // Stop workers: one cancel call stops every goroutine that shares the ctx.
 //
-// This is channels/02-closing/02-broadcast with a context instead of a stop
-// channel. Every worker gets the same ctx. cancel closes ctx.Done() once.
-// A closed channel wakes everyone waiting on it, so every worker stops.
+// This is channels/02-closing/02-broadcast with a ctx instead of a stop
+// channel. Every worker gets the same ctx. cancel closes ctx.Done() once,
+// and a closed channel wakes everyone waiting on it.
 //
-//	broadcast                 this example
-//	close(stop)               cancel()
-//	<-stop                    case <-ctx.Done():        (in a select, so it can work while it waits)
-//	for range workerCount {   for range workerCount {   (same: one done per worker)
-//		<-done                    <-done
-//	}                         }
+//	broadcast     this example
+//	close(stop)   cancel()
+//	<-stop        case <-ctx.Done():  (in a select, so it can work too)
 //
 // Real use:
 //   - graceful shutdown: signal.NotifyContext gives you a ctx that's
-//     cancelled on Ctrl+C or SIGTERM. Pass it to every worker, and they
-//     all stop together.
+//     cancelled on Ctrl+C or SIGTERM. Pass it to every worker.
 //
 // Run: go run ./02-concurrency/04-context/01-cancellation/02-stop-workers
 package main
