@@ -1,11 +1,9 @@
-// Close results: many workers send to one channel, close it when all are done.
+// Close results: close a shared channel once every worker is done.
 //
-// A health checker checks several sites at once. Each check runs in its own
-// goroutine and sends its result on one channel. main reads with range, so
-// someone must close the channel, but only after every check is finished.
-// closeWhenDone does that: it waits on the WaitGroup, then closes results.
-//
-// Results arrive in the order the checks finish, not the order of sites.
+// A health checker checks several sites at once. Each check sends its
+// result on one channel. main reads with range, so someone must close the
+// channel after every check is finished. closeWhenDone waits on the
+// WaitGroup, then closes results. Results come in the order checks finish.
 //
 // Note: compare with channels/02-closing/03-many-senders. There, a done
 // channel and a counting loop decided when to close. WaitGroup does the
@@ -14,8 +12,8 @@
 // Real use:
 //   - an uptime checker that runs http.Get on many URLs and prints each
 //     status as soon as it comes back.
-//   - resizing uploaded images in parallel and streaming each finished
-//     file name back to the client.
+//   - resizing uploaded images in parallel, and streaming each file name
+//     back to the client.
 //
 // Run: go run ./02-concurrency/05-waitgroup/03-close-results
 package main
