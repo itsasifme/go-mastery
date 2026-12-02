@@ -3,14 +3,14 @@
 // WithDeadline takes a point in time. WithTimeout(d) is the same as
 // WithDeadline(time.Now().Add(d)).
 //
-// main starts three workers that share one ctx. ctx.Deadline() tells each
-// worker when the deadline is. So a worker can skip a job that can't finish
-// in time, instead of starting it and failing halfway. The big job needs
-// more time than is left, so it's skipped. The others finish.
+// Workers share one ctx. ctx.Deadline() tells each one when the deadline
+// is. So a worker can skip a job that can't finish in time, instead of
+// failing halfway. The big job needs more time than is left, so it's
+// skipped. The others finish.
 //
 // Real use:
-//   - a request with a 2 second budget skips an optional slow step, like
-//     loading recommendations, instead of failing the whole page.
+//   - a request skips an optional slow step, like loading
+//     recommendations, when its deadline is too close.
 //   - gRPC sends the deadline to the next service, so it knows how much
 //     time is left too.
 //
