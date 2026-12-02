@@ -3,7 +3,7 @@
 // rect.length reads a field, and rect.breadth = 15 changes one.
 //
 // Real use:
-//   - modelling data: a User, an Order, a Config loaded at startup.
+//   - describing your data: a User, an Order, a Config loaded at startup.
 //   - request and response bodies in an HTTP API.
 //
 // Run: go run ./01-fundamentals/07-structs/01-basic-fields
