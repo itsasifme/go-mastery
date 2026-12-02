@@ -1,8 +1,8 @@
 // Ticker: do something every few milliseconds until told to stop.
 //
-// heartbeat prints a beat every 200ms. Its select waits on the ticker's
-// channel and on stop at the same time. After about 1 second, main closes
-// stop, and heartbeat ends. You see 4 or 5 beats, depending on timing.
+// heartbeat prints a beat on every tick. Its select waits on the ticker's
+// channel and on stop at the same time. After runFor, main closes stop,
+// and heartbeat ends. The number of beats can change by one between runs.
 //
 // Always call ticker.Stop when you're done with a ticker.
 //
