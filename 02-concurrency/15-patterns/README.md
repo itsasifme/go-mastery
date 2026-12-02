@@ -19,10 +19,15 @@ The topics before this one each teach one tool. This one puts them together.
 | [Worker pool](03-worker-pool/) | You have many jobs and want a fixed limit on how many run at once. It's fan-out plus fan-in |
 | [Pipeline](04-pipeline/) | The work has several steps, and each step can work on a different item at the same time |
 | [Backpressure](05-backpressure/) | A fast producer meets a slow consumer, and you must choose: wait, drop, or reject |
+| [Graceful shutdown](06-graceful-shutdown/) | The program gets stopped, like on a deploy, and must finish or save its work before it exits |
+| [Rate limit](07-rate-limit/) | Calls must stay under so many per second, like a partner API's limit or your API's limit per client |
+| [Pub/sub](08-pub-sub/) | Every subscriber must get its own copy of each event, not just one of them |
 
 ## Things to remember
 
 - **Every goroutine needs a clear way to stop.** Otherwise it leaks.
+- **Catch SIGTERM and shut down in order:** stop taking work, finish what's running, then exit (see [graceful-shutdown/01-drain-queue](06-graceful-shutdown/01-drain-queue/)).
 - Only the sender closes a channel, and only after all sending is done.
 - **Pass a `ctx` when the reader can stop early,** so every goroutine behind it stops too.
 - Use errgroup when one failure should stop the whole group (see [pipeline/04-errors](04-pipeline/04-errors/)).
+- **Fan-out shares the work. Pub/sub copies it** (see [pub-sub/01-broadcast](08-pub-sub/01-broadcast/)).
