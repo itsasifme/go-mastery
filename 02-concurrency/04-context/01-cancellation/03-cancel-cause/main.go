@@ -3,21 +3,17 @@
 // ctx.Err() only ever says "context canceled". With WithCancelCause, the
 // cancel function takes an error, and context.Cause(ctx) returns it.
 //
-// An export job can be stopped for two reasons, and each needs different
-// cleanup. On a server shutdown it saves its progress, so it can resume
-// after the restart. When the user cancels it, it deletes the partial file.
-// ctx.Err() can't tell these apart. The cause can.
+// An export job can be stopped for two reasons. On a server shutdown, it
+// saves its progress to resume later. When the user cancels it, it deletes
+// the partial file. Only the cause can tell these apart.
 //
 // Try: replace errShutdown with errUserCancelled in main.
 //
 // Note: WithTimeoutCause and WithDeadlineCause do the same for timeouts.
 //
 // Real use:
-//   - a SIGTERM handler cancels running jobs with "server shutting down",
-//     so they save their progress instead of throwing it away.
-//   - a DELETE /exports/{id} handler finds that job's cancel function and
-//     calls it with "cancelled by user".
-//   - logs that say why a job stopped, instead of just "context canceled".
+//   - on SIGTERM, cancel running jobs with "server shutting down".
+//   - a DELETE /exports/{id} handler cancels with "cancelled by user".
 //
 // Run: go run ./02-concurrency/04-context/01-cancellation/03-cancel-cause
 package main
