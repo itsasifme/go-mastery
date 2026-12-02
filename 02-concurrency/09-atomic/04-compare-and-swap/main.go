@@ -1,42 +1,20 @@
 // Compare and swap: take one from a limited stock, without going below zero.
 //
-// A shop gives away a few coupons, and many users try to claim one at
-// once. claimUnsafe checks that coupons are left, saves the coupon to the
-// user's account, then takes one from the stock with Add(-1). Each step is
-// atomic, but they're separate steps.
+// Many users claim a few coupons at once. claimUnsafe checks, saves, then
+// takes one with Add(-1). Each step is atomic, but they're separate.
 //
-// Problem: while the first users are saving, the others pass the same
-// check. More users get a coupon than there are coupons, and left goes
-// below zero. "go run -race" finds nothing, because every access is
-// atomic. If nothing slow sits between the check and the take, the gap is
-// tiny. Then the bug hides, until real work goes there.
+// Problem: while some users save, others pass the same check. Too many get
+// a coupon, and left goes below zero. "go run -race" finds nothing.
 //
-// Fix: takeOne reads left. If it's zero, it gives up. If not, it calls
-// CompareAndSwap(n, n-1): "set it to n-1, but only if it's still n". If
-// another user took one in between, the swap fails. Then takeOne tries
-// again with the new value. claimSafe takes the coupon first, then saves
-// it. Use the "fix:" line instead of the line above it.
+// Fix: takeOne calls CompareAndSwap(n, n-1): "set it to n-1, only if it's
+// still n". If that fails, it tries again, up to maxTries. claimSafe takes
+// first, then saves. Use the "fix:" line instead of the line above it.
 //
-// A swap only fails when another user just got a coupon, so the loop
-// always ends. But one unlucky user can lose many times in a row, and
-// nobody should wait forever. So takeOne gives up after maxTries and
-// returns errBusy. The user sees "try again" instead of waiting with no
-// answer.
-//
-// Note: compare with mutex/03-check-then-act. There, a mutex kept the
-// check and the change together. Here, CompareAndSwap does the same for
-// one value. This works inside one server. With many servers, let the
-// database do it:
-// UPDATE coupons SET left = left - 1 WHERE id = $1 AND left > 0.
-//
-// Note: CompareAndSwap promises that one user wins each round. It doesn't
-// promise that you do. If every user must get a fair turn, use a mutex.
-// When a goroutine waits too long for Go's mutex, the mutex switches to
-// first come, first served.
+// Note: compare with mutex/03-check-then-act. This only works inside one
+// server. With many servers, use the database UPDATE shown there.
 //
 // Real use:
 //   - limited coupons, free trial slots, or "first 100 users" offers.
-//   - a simple rate limiter or connection counter with a maximum.
 //
 // Run: go run ./02-concurrency/09-atomic/04-compare-and-swap
 // Race check: go run -race ./02-concurrency/09-atomic/04-compare-and-swap
