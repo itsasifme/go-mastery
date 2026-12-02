@@ -1,7 +1,7 @@
 // Many goroutines: they don't run in a fixed order.
 //
-// main starts 5 goroutines, and the print order changes on every run.
-// runtime.NumGoroutine shows how many are still running.
+// main starts goroutineCount goroutines, and the print order changes on
+// every run. runtime.NumGoroutine shows how many are still running.
 //
 // Real use:
 //   - net/http runs every incoming request in its own goroutine.
