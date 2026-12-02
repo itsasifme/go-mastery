@@ -1,25 +1,18 @@
 // With context: stop the whole pool early.
 //
-// A newsletter goes out to many subscribers through a pool of workers.
-// The job has a time budget. When ctx is done, queueEmails stops adding
-// emails, and each worker stops after the email it's sending now. Every
-// worker reports how far it got, so you can see what's left to send.
+// A newsletter goes out through a pool of workers, with a time budget.
+// When ctx is done, queueEmails stops adding emails, and each worker stops
+// after its current email. Each worker reports how far it got. Both sides
+// watch ctx.Done() in a select, so nobody blocks on a send forever.
 //
-// Both sides watch ctx.Done() in a select. Without that, queueEmails
-// would block forever on a send that no worker will take.
+// queueEmails also closes emails, so both select cases can be ready. Each
+// worker then prints "stopped" or "no more emails". Both mean it stopped.
 //
-// When ctx is done, queueEmails also closes emails. Then both cases in a
-// worker's select are ready, and Go picks one at random. So each worker
-// prints "stopped" or "no more emails", and it changes between runs. Both
-// mean it stopped.
-//
-// Note: compare with 01-basic. There, the pool always ran until jobs was
-// empty.
+// Note: compare with 01-basic. There, the pool ran until jobs was empty.
 //
 // Real use:
-//   - a batch job with a deadline, or one that stops on Ctrl+C with
-//     signal.NotifyContext(ctx, os.Interrupt).
-//   - a pool started per request that must stop when r.Context() is done.
+//   - a batch job that stops on Ctrl+C with signal.NotifyContext.
+//   - a pool per request that stops when r.Context() is done.
 //
 // Run: go run ./02-concurrency/15-patterns/03-worker-pool/02-with-context
 package main
