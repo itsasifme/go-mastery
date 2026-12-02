@@ -1,26 +1,18 @@
 // Constants and iota: values that never change, numbered for you.
 //
-// const makes a value that's fixed when the program is compiled. Trying to
-// change it is a compile error.
-//
-// iota counts the lines in one const block, starting at 0. The order
-// statuses below get 0, 1, 2, 3 without writing a number. A line with no
-// "= ..." repeats the line above it with the next iota. "_" skips a value
-// you don't want.
-//
-// The byte sizes use <<, the left shift: 1 << n means 2 to the power n. So
-// 1 << 10 is 1024 (KB), 1 << 20 is 1024 * 1024 (MB), and so on.
+// const makes a value that's fixed when the program is compiled. iota
+// counts the lines in one const block, starting at 0. A line with no
+// "= ..." repeats the line above it with the next iota. "_" skips a value.
+// The byte sizes use 1 << n, which means 2 to the power n.
 //
 // Try: add statusRefunded between statusPaid and statusShipped. Every
-// status after it moves up by one. That's why values that are saved in a
-// database or sent to another service should be written out by hand, like
-// http.StatusNotFound = 404, not made with iota.
+// status after it moves up by one. So values saved in a database or sent
+// to another service should be written by hand, not made with iota.
 //
 // Real use:
-//   - a fixed list of states that only lives inside the program, like
-//     order statuses or log levels. time.Weekday (Sunday = 0) uses iota.
-//   - size and time limits built from other constants, like
-//     maxUploadSize = 10 * MB.
+//   - a fixed list of states inside the program, like order statuses or
+//     log levels. time.Weekday (Sunday = 0) uses iota.
+//   - limits built from other constants, like maxUploadSize = 10 * MB.
 //
 // Run: go run ./01-fundamentals/01-variables/02-constants-iota
 package main
