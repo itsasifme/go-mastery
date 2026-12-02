@@ -1,13 +1,13 @@
 // Goroutine leak: stuck goroutines don't cause any error.
 //
 // Problem: main takes the first result and moves on. The other workers
-// wait forever. Go doesn't complain, because main is still running.
+// wait forever. Go shows no error, because main is still running.
 //
 // Fix: give the channel room for every worker, so they can all finish.
 // Change the channel as shown in the "fix:" comment.
 //
 // Real use:
-//   - "first response wins": ask several replicas or mirrors and use the
+//   - "first response wins": ask several copies of a service and use the
 //     fastest. With an unbuffered channel, the slower ones leak on every
 //     request, and memory grows until the server crashes.
 //
