@@ -1,24 +1,17 @@
 // Numbers: int sizes, overflow, and float precision.
 //
-// Go has integers of fixed sizes, like int8 (-128 to 127) and int64. Plain
-// int is 64 bits on most computers today, and 32 bits on some small ones.
-//
-// When an integer goes past its biggest value, it wraps around to the
-// smallest one. There's no error. An unsigned integer (uint) can't go
-// below zero, so 0 - 1 wraps around to its biggest value.
-//
-// A float64 stores most decimals only approximately. So 0.1 + 0.2 isn't
-// exactly 0.3, and == says false. That's why money is usually stored as
-// whole cents in an int64.
+// Go has integers of fixed sizes, like int8 (-128 to 127) and int64. When
+// an integer goes past its biggest value, it wraps around with no error.
+// An unsigned integer (uint) can't go below zero, so 0 - 1 wraps to its
+// biggest value. A float64 can't store most decimals exactly. So
+// 0.1 + 0.2 isn't exactly 0.3, and == says false.
 //
 // Try: change stock to an int. Now 0 - 1 is -1, and you can check for it.
 //
 // Real use:
 //   - prices as whole cents in an int64. Payment APIs like Stripe take
 //     amounts this way: 1099 means 10.99.
-//   - a uint size or count that goes below zero turns into a huge number.
-//     That's why Go uses int for len and most counts.
-//   - comparing floats with a small tolerance, never with ==.
+//   - comparing floats by allowing a tiny difference, never with ==.
 //
 // Run: go run ./01-fundamentals/02-data-types/01-numbers
 package main
