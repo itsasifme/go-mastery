@@ -1,25 +1,19 @@
 // Type switch: handle each type an interface can hold in its own case.
 //
-// switch v := x.(type) checks x against several types in one go. Inside
-// each case, v already has that case's type, so you can use it right away
-// with no extra assertion. case nil catches an empty interface, and
-// default catches every type you didn't list.
+// switch v := x.(type) checks x against several types. Inside each case,
+// v already has that case's type. case nil catches an empty interface,
+// and default catches the rest. A settings page shows text, numbers and
+// on/off switches in different ways.
 //
-// A settings page shows each setting. Text, numbers and on/off switches
-// each need a different look.
-//
-// Note: when one case lists two types, like case int, int64, v stays any,
-// because Go can't know which of the two it is.
+// Note: when one case lists two types, like case int, int64, v stays any.
 //
 // Note: compare with 04-type-assertion. One assertion checks one type. A
 // type switch is shorter once there are two or more.
 //
 // Real use:
-//   - json.Unmarshal into an any gives map[string]any, []any, string,
-//     float64, bool or nil. A type switch walks through it.
-//   - a logger like log/slog formats each field by its type.
-//   - a message handler that does something different for each kind of
-//     message it receives.
+//   - walking a value from json.Unmarshal into an any: map[string]any,
+//     []any, string, float64, bool or nil.
+//   - log/slog formats each field by its type.
 //
 // Run: go run ./01-fundamentals/09-interfaces/05-type-switch
 package main
