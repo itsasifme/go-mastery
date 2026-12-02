@@ -1,28 +1,20 @@
 // Load or store: get a key's value, or add it if the key is missing.
 //
-// A gateway calls partner APIs. It keeps one client per partner host, and
-// makes it the first time that host is needed. Here, several requests for
-// the same new host arrive at once.
+// A gateway keeps one client per partner host. Several requests for the
+// same new host arrive at once. LoadOrStore does "get it, or add it" in
+// one step. Load, then Store, would be two steps, and several requests
+// could each add their own (see mutex/03-check-then-act).
 //
-// LoadOrStore does "get it, or add it" in one step. The first caller adds
-// its client, and everyone after gets that same client back. Load, then
-// Store, would be two steps. Several requests could all see "missing" and
-// each add their own (see mutex/03-check-then-act).
+// Problem: you must build the client before you call LoadOrStore. So
+// every request builds one, but only one is kept. The rest are wasted.
 //
-// Problem: you must build the client before you call LoadOrStore. So every
-// request builds one, but only one is kept. The rest are thrown away. A
-// real client opens connections, so those are wasted.
-//
-// Fix: store a sync.OnceValue instead (see once/02-once-value). It's a
-// small func that builds the client the first time it's called. Making the
-// func costs almost nothing. Only the stored one is ever called, so only
-// one client is built, and the other requests wait for it. It also calls
-// Load first, so once the host is stored, no new func is made at all. Use
-// the "fix:" line instead of the line above it.
+// Fix: store a sync.OnceValue that builds the client (see
+// once/02-once-value). Only the stored one is ever called, so only one
+// client is built. ClientOnce also calls Load first, so a stored host
+// makes nothing new. Use the "fix:" line instead of the line above it.
 //
 // Real use:
-//   - one HTTP or gRPC client per upstream host, one DB pool per tenant,
-//     or one compiled template per name, made on first use.
+//   - one HTTP or gRPC client per upstream host, or one DB pool per tenant.
 //
 // Run: go run ./02-concurrency/13-sync-map/02-load-or-store
 // Race check: go run -race ./02-concurrency/13-sync-map/02-load-or-store
