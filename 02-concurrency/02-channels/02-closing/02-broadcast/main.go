@@ -1,23 +1,18 @@
 // Broadcast: closing a channel wakes every goroutine waiting on it.
 //
-// Every worker waits on <-stop. main closes stop once, and they all wake up
-// and finish. A receive from a closed channel never waits, so every waiting
-// receiver gets through.
+// Every worker waits on <-stop. main closes stop once, and they all wake
+// up. A receive from a closed channel never waits. That's why later
+// examples use close(done) to say "I'm finished".
 //
-// This is why the later examples use close(done) to say "I'm finished".
-//
-// Here the workers do nothing but wait for stop. To keep working and
-// still listen for stop, a worker needs select (see select/05-for-select).
+// Note: these workers only wait. To keep working and still listen for
+// stop, a worker needs select (see select/05-for-select).
 //
 // Try: replace close(stop) with stop <- struct{}{}. A send reaches only
-// one receiver, so only one worker stops. The other workers wait forever,
-// and the program deadlocks.
+// one worker. The others wait forever, and the program deadlocks.
 //
 // Real use:
 //   - graceful shutdown: on SIGTERM, close one stop channel and every
-//     worker stops.
-//   - context cancellation works the same way. ctx.Done() is a channel
-//     that gets closed.
+//     worker stops. ctx.Done() is a channel that gets closed the same way.
 //
 // Run: go run ./02-concurrency/02-channels/02-closing/02-broadcast
 package main
