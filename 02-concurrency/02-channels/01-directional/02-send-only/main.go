@@ -4,8 +4,8 @@
 // from it. sendData gets stuck, and main ends without getting a value.
 //
 // Fix: make a normal channel, pass it in as send-only, and receive in
-// main. Comment out the 2 lines marked "problem", then uncomment the
-// "fix:" lines.
+// main. Comment out the lines marked "problem", then uncomment the "fix:"
+// lines.
 //
 // Real use:
 //   - producer functions like func produce(out chan<- Event). The
