@@ -8,7 +8,24 @@ A fixed number of workers take jobs from one channel and send results to another
 
 **Solution:** start a set number of workers. They all read from one jobs channel, so each job goes to the next free worker. The number of workers is your limit, however many jobs there are.
 
-## API
+```mermaid
+flowchart TB
+  subgraph Problem["Problem: one goroutine per job"]
+    direction LR
+    J1["a million jobs"] -->|"go for each"| G1["a million goroutines"]
+    G1 --> S1["service: overloaded"]
+  end
+  subgraph Fix["Fix: a set number of workers"]
+    direction LR
+    J2([jobs channel]) --> W2a[worker 1]
+    J2 --> W2b[worker 2]
+    J2 --> W2c[worker 3]
+    W2a & W2b & W2c --> S2["service: 3 calls at most"]
+  end
+  Problem ~~~ Fix
+```
+
+## Idioms
 
 | Idiom | What it does | Example |
 | --- | --- | --- |
