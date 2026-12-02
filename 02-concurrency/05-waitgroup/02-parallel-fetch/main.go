@@ -1,21 +1,19 @@
 // Parallel fetch: load a page's data from several services at once.
 //
-// A dashboard needs the user's profile, orders and settings. Each one comes
-// from a different service and takes some time. Calling them one by one
-// adds up all the waits. Here each call runs in its own goroutine, and
-// wg.Wait blocks until all of them are back. The total time is close to the
+// A dashboard needs the user's profile, orders and settings. Each comes
+// from a different service. Here each call runs in its own goroutine, and
+// wg.Wait blocks until all are back. The total time is close to the
 // slowest call, not the sum.
 //
-// Each goroutine writes to its own field of dashboard, so they never touch
-// the same memory and no lock is needed. main only reads after wg.Wait.
+// Each goroutine writes to its own field of dashboard. They never touch
+// the same memory, so no lock is needed. main only reads after wg.Wait.
 //
 // Try: make settingsTime the longest and see the total time follow it.
 //
 // Real use:
 //   - an API handler that calls userSvc.Get, orderSvc.List and
 //     settingsSvc.Get at once, then writes one JSON response.
-//   - a product page that runs several db.QueryContext calls in parallel
-//     (details, reviews, stock) before rendering the template.
+//   - a product page that runs several db.QueryContext calls in parallel.
 //
 // Run: go run ./02-concurrency/05-waitgroup/02-parallel-fetch
 package main
