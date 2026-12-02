@@ -1,27 +1,20 @@
 // Registry: track who's online with sync.Map.
 //
-// A chat server keeps one entry per connected user. Each user connects
-// and leaves in their own goroutine, and only touches their own key. A
-// broadcast walks over everyone who's online with Range. This code needs
-// no mutex: sync.Map is safe to use from many goroutines.
+// A chat server keeps one entry per user. Each user connects and leaves in
+// their own goroutine, and only touches their own key. A broadcast uses
+// Range to visit everyone online. Range has no fixed order.
 //
-// This is one of the two cases sync.Map is built for: goroutines that
-// read and write different keys. The other is a key that's written once
-// and read many times (see 02-load-or-store). For anything else, a plain
-// map with a Mutex or RWMutex is simpler (see rwmutex/01-cache).
+// sync.Map fits goroutines that use different keys, or a key written once
+// and read many times (see 02-load-or-store). For anything else, a map
+// with a Mutex is simpler (see rwmutex/01-cache).
 //
-// The sync.Map is kept inside a registry type, and only its methods touch
-// it. Callers can only add a *session, so the type assertion in Broadcast
-// can't fail. This is how production code usually uses sync.Map, because
-// its keys and values are any.
-//
-// Range visits the keys in no fixed order, so the broadcast order can
-// change between runs.
+// The sync.Map sits inside a registry type, because its keys and values
+// are any. Only the methods touch it, and they only store *session. So
+// the type assertion in Broadcast can't fail.
 //
 // Real use:
-//   - a WebSocket hub that maps user IDs to their connections, and sends
-//     a message to everyone who's online.
-//   - tracking running jobs by ID, so an admin page can list them.
+//   - a WebSocket hub that maps user IDs to connections, and sends a
+//     message to everyone online.
 //
 // Run: go run ./02-concurrency/13-sync-map/01-registry
 // Race check: go run -race ./02-concurrency/13-sync-map/01-registry
