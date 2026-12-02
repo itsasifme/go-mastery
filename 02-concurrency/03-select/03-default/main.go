@@ -3,8 +3,8 @@
 // A select with a default case never blocks. If no other case is ready,
 // default runs right away. That gives you "try" operations:
 //
-//	trySend     send if there's room, otherwise give up
-//	tryReceive  take a value if one is waiting, otherwise move on
+//	trySend     send if there's room, or give up
+//	tryReceive  take a value if one is waiting, or move on
 //
 // Note: don't put a default case in a loop that only waits. The loop
 // spins and burns CPU. Leave default out, so select waits properly.
