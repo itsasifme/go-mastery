@@ -15,7 +15,22 @@ Directional channels and closing come first. Every example after them passes cha
 
 **Solution:** "Don't communicate by sharing memory; share memory by communicating." A channel passes a value from one goroutine to another, and makes them wait for each other.
 
-## API
+```mermaid
+flowchart TB
+  subgraph Problem["Problem: share a variable"]
+    direction LR
+    A1[goroutine A] -->|write| V1[("shared variable")]
+    B1[goroutine B] -->|"write at the same time"| V1
+  end
+  subgraph Fix["Fix: pass it on a channel"]
+    direction LR
+    A2[goroutine A] -->|"ch <- v"| C2([channel])
+    C2 -->|"v := <-ch"| B2[goroutine B]
+  end
+  Problem ~~~ Fix
+```
+
+## Syntax
 
 | Syntax | Kind | What it does | Example |
 | --- | --- | --- | --- |
