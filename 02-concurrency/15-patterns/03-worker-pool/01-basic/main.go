@@ -1,30 +1,20 @@
 // Basic: a fixed number of workers share a queue of jobs.
 //
 // An upload service makes thumbnails. Images go into the jobs channel.
-// workerCount workers take them one at a time, make the thumbnail, and
-// send a result. However many images there are, only workerCount run at
-// once.
+// workerCount workers take them one at a time and send a result. Even
+// with many images, only workerCount run at once. queueImages closes
+// jobs, and closeWhenDone closes results (see waitgroup/03-close-results).
 //
-// Who closes what:
-//   - queueImages closes jobs after the last image, so the workers' range
-//     loops end.
-//   - closeWhenDone closes results after every worker has returned, so
-//     main's range loop ends (see waitgroup/03-close-results).
-//
-// Workers sharing one jobs channel is fan-out (see fan-out/01-basic).
-// Every result going to one results channel is fan-in (see
-// fan-in/01-merge). A worker pool puts them together with a fixed number
-// of workers.
+// It's fan-out (see fan-out/01-basic) and fan-in (see fan-in/01-merge)
+// put together, with a fixed number of workers.
 //
 // Try: set workerCount to 1. One worker does every job, and it takes
 // longer.
 //
 // Real use:
-//   - processing uploads, sending emails, or resizing images with a set
-//     number of workers, so a burst of work doesn't start thousands of
-//     goroutines.
-//   - a queue consumer (SQS, RabbitMQ, Kafka) with N workers reading from
-//     one channel of messages.
+//   - resizing images or sending emails with a set number of workers. A
+//     burst of work doesn't start thousands of goroutines.
+//   - a queue consumer (SQS, RabbitMQ, Kafka) with N workers.
 //
 // Run: go run ./02-concurrency/15-patterns/03-worker-pool/01-basic
 package main
