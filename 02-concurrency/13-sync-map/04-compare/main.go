@@ -1,42 +1,23 @@
-// Compare: the same work with a map + Mutex, a map + RWMutex, and
-// sync.Map.
+// Compare: time the same work on map + Mutex, map + RWMutex and sync.Map.
 //
-// Each round runs three times, once with each map, and prints how long it
-// took. All three maps have the same Load and Store methods, so the same
-// code drives them.
-//
-// Round 1: keys are stored once at the start, then every goroutine reads
-// them, like a product list that doesn't change.
+// Round 1: keys are stored once, then every goroutine reads them.
 //   - Mutex: readers take turns on one lock, so it's the slowest.
-//   - RWMutex: readers can hold RLock together, but it's only a little
-//     faster. Every RLock still updates one shared reader count, and the
-//     CPU cores fight over it.
-//   - sync.Map: reads take no lock at all, so it's the fastest. This is
-//     the case sync.Map is built for.
+//   - RWMutex: only a little faster. Every RLock still updates one shared
+//     reader count, and the CPU cores fight over it.
+//   - sync.Map: reads take no lock, so it's the fastest.
 //
-// Round 2: every goroutine writes the same key again and again, like "who
-// opened the home page last". Writers take turns on all three, so nothing
-// helps here. sync.Map is the slowest, because it does more work per
-// write. RWMutex can be a little faster than Mutex, even though its Lock
-// does more work. With many writers waiting, most of the time goes into
-// waking them up, and that depends on the machine and the Go version.
+// Round 2: every goroutine writes the same key. Writers take turns on all
+// three. sync.Map is the slowest, because each write does more work.
+// RWMutex can be a little faster than Mutex. That depends on the machine.
 //
-// sync.Map's other case, goroutines that each write their own keys, is
-// in between. It's a little faster, and the gap changes a lot between
-// runs, so it isn't shown here.
+// Try: set workerCount to 1. Round 1 takes about the same time on all
+// three, and sync.Map is clearly the slowest in round 2.
 //
-// Note: the times depend on your machine and how many CPU cores it has.
-// Measure your own case with a benchmark (go test -bench) before you
-// switch.
-//
-// Try: set workerCount to 1. Nothing waits on a lock now. Round 1 takes
-// about the same time on all three, and sync.Map is clearly the slowest
-// in round 2.
+// Note: the times depend on your machine. Measure your own case with
+// go test -bench before you switch.
 //
 // Real use:
-//   - deciding how to store a product catalog, a feature flag list, or a
-//     per-host client registry that every request reads. Only switch from
-//     a map with a Mutex if the numbers show it helps.
+//   - picking a store for a product catalog that every request reads.
 //
 // Run: go run ./02-concurrency/13-sync-map/04-compare
 // Race check: go run -race ./02-concurrency/13-sync-map/04-compare
