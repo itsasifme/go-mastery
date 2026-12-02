@@ -1,24 +1,19 @@
 // Basic: run several jobs at once and get the first error back.
 //
-// At startup, an app checks that the database, cache and queue are
-// reachable. Each check runs in g.Go. g.Wait waits for all of them, like a
+// At startup, an app checks that the database, cache and queue are up.
+// Each check runs in g.Go. g.Wait waits for all of them, like a
 // WaitGroup, and returns the first error. Here the cache check fails, so
 // the app doesn't start.
-//
-// g.Go only takes a func() error, so each call is a one-line closure that
-// calls a named function. All the work stays in the named function.
-//
-// Note: compare with waitgroup/02-parallel-fetch. A WaitGroup can't return
-// an error, so you'd need your own error variable and a lock.
 //
 // Try: change the cache's error to nil, and remove the "errors" import.
 // Wait returns nil and the app starts.
 //
+// Note: compare with waitgroup/02-parallel-fetch. A WaitGroup can't return
+// an error, so you'd need your own error variable and a lock.
+//
 // Real use:
-//   - startup checks: db.PingContext, a Redis PING and a queue connection,
-//     all at once, so a slow one doesn't add to the others.
-//   - deleting a user's files from several storage buckets and reporting
-//     the first one that failed.
+//   - startup checks like db.PingContext and a Redis PING, all at once.
+//   - delete a user's files from several buckets, report the first error.
 //
 // Run: go run ./02-concurrency/06-errgroup/01-basic
 package main
