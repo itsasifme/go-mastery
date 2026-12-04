@@ -46,13 +46,13 @@ func (a author) details() {
 func (a author) articles() {
 
 	pendingArticles := a.totalArticles - a.publishedArticles
-	fmt.Printf("\nPending articles: %d", pendingArticles)
+	fmt.Printf("\nPending articles: %d\n", pendingArticles)
 }
 
 func main() {
 
 	// Fill in an author by field name
-	author := author{
+	a := author{
 		name:              "Mickey",
 		branch:            "Computer science",
 		college:           "XYZ",
@@ -63,7 +63,7 @@ func main() {
 	}
 
 	// One Author variable can call both methods
-	var i Author = author
+	var i Author = a
 	i.details()
 	i.articles()
 }
