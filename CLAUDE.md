@@ -6,7 +6,7 @@ Rules for working on this repo. The goal: learn Go from basic to advanced, with 
 
 - One Go module (`github.com/itsasifme/go-mastery`) at the root. The Go version is set in `go.mod`. No third-party packages unless there's no other way.
 - Three parts: `01-fundamentals/`, `02-concurrency/`, `03-standard-library/`.
-- Every folder starts with a 2-digit number in learning order. Numbers start at `01` in every folder and have no gaps. Planned topics already have a folder, so numbers never change.
+- Every folder starts with a 2-digit number in learning order. Numbers start at `01` in every folder and have no gaps. Planned topics already have a folder. A new topic can still be added in the middle: then renumber the folders after it and fix every link.
 - Each example is its own folder with one `main.go`, run with `go run ./<path>`.
 - `_playground/` is private and gitignored. Never touch it.
 
