@@ -52,13 +52,13 @@ func (a author) details() {
 func (a author) articles() {
 
 	pendingArticles := a.totalArticles - a.publishedArticles
-	fmt.Printf("\n\nPending articles: %d", pendingArticles)
+	fmt.Printf("\n\nPending articles: %d\n", pendingArticles)
 }
 
 func main() {
 
 	// Fill in an author by field name
-	author := author{
+	a := author{
 		name:              "Mickey",
 		branch:            "Computer science",
 		college:           "XYZ",
@@ -69,11 +69,11 @@ func main() {
 	}
 
 	// i1 only sees details()
-	var i1 AuthorDetails = author
+	var i1 AuthorDetails = a
 	i1.details()
 
 	// i2 only sees articles()
-	var i2 AuthorArticles = author
+	var i2 AuthorArticles = a
 	i2.articles()
 
 }
