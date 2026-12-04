@@ -38,4 +38,3 @@ An interface is a list of methods. Any type that has those methods fits the inte
 - **`x.(T)` panics when you're wrong.** Use `v, ok := x.(T)` unless you're sure, like when only your own code puts values in (`04`).
 - A missing map key gives `nil`, and asserting `nil` to any type gives `ok == false` (`04`).
 - **Use a type switch when there are two or more types to check** (`05`). In a case with two types, like `case int, int64`, `v` stays `any`.
-- The two author examples don't print a new line at the end.
