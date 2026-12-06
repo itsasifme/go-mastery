@@ -23,7 +23,7 @@ I'm a backend engineer, and I use this repo to learn Go step by step. It starts 
 | 02 | [Data types](01-fundamentals/02-data-types/) | ✅ |
 | 03 | [Functions](01-fundamentals/03-functions/) | ✅ |
 | 04 | [Pointers](01-fundamentals/04-pointers/) | ✅ |
-| 05 | [Arrays and slices](01-fundamentals/05-arrays-slices/) | 📝 |
+| 05 | [Arrays and slices](01-fundamentals/05-arrays-slices/) | ✅ |
 | 06 | [Maps](01-fundamentals/06-maps/) | 📝 |
 | 07 | [Structs](01-fundamentals/07-structs/) | ✅ |
 | 08 | [Methods](01-fundamentals/08-methods/) | ✅ |
