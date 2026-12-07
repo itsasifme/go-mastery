@@ -19,18 +19,22 @@ type Rectangle struct {
 	length, breadth int
 }
 
+// ChangeLength sets a new length. The pointer receiver means it changes
+// the caller's Rectangle, not a copy.
 func (rect *Rectangle) ChangeLength(length int) {
 	rect.length = length
 }
 
+// Area returns length times breadth. It only reads, so a value receiver
+// is enough.
 func (rect Rectangle) Area() int {
 	return rect.length * rect.breadth
 }
 
 func main() {
-	rect := Rectangle{10, 20}
-	rect.ChangeLength(20)
+	rect := Rectangle{length: 10, breadth: 20}
+	fmt.Println("before:", rect, "area", rect.Area())
 
-	fmt.Println("Length and Width are:", rect)
-	fmt.Println("Area of Rectangle: ", rect.Area())
+	rect.ChangeLength(20) // Go passes &rect for you
+	fmt.Println("after: ", rect, "area", rect.Area())
 }
