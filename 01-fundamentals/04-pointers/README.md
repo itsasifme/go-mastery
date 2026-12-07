@@ -27,4 +27,5 @@ A pointer holds the memory address of a value. You can use it to read or change 
 ## Things to remember
 
 - The printed addresses are different on every run.
-- The last line turns the pointer into a `uintptr` using `unsafe`. That's only to look at the raw address. Normal Go code shouldn't do this.
+- **Changing `*p` changes the original variable**, because `p` points at it (`01`).
+- `p.field` works on a struct pointer. Go reads it as `(*p).field` (`01`).

@@ -14,50 +14,29 @@
 // Run: go run ./01-fundamentals/04-pointers/01-basic
 package main
 
-import (
-	"fmt"
-	"unsafe"
-)
+import "fmt"
+
+// Person is a small struct to point at.
+type Person struct {
+	name string
+	age  int
+}
 
 func main() {
-	// A plain integer value
 	value := 10
-	fmt.Println(value)
+	ptr := &value // the same as: var ptr *int = &value
+	fmt.Printf("value=%d  ptr=%p  *ptr=%d\n", value, ptr, *ptr)
 
-	// Make a pointer to an int that holds the address of value
-	// var ptr *int
-	// ptr = &value
-	// OR
-	ptr := &value
-	fmt.Println(ptr)
-	fmt.Printf("Memory address of ptr: %v: %v\n", ptr, *ptr)
-
-	// Change the value through the pointer. The address stays the same.
+	// Change the value through the pointer. value changes too, because
+	// ptr points at it. The address stays the same.
 	*ptr = 20
-	fmt.Printf("Memory address of ptr: %v: %v\n", ptr, *ptr)
-	// ------------------------------------------------
+	fmt.Printf("value=%d  ptr=%p  *ptr=%d\n", value, ptr, *ptr)
 
-	// Declare a Person struct
-	type Person struct {
-		name string
-		age  int
-	}
+	person := Person{name: "John", age: 25}
+	personPtr := &person
+	fmt.Printf("person=%v  personPtr=%p\n", person, personPtr)
 
-	// A Person value
-	person := Person{"John", 25}
-	fmt.Println(person)
-
-	// A pointer to a Person that holds the address of person
-	var ptr2 *Person
-	ptr2 = &person
-	fmt.Println(ptr2)
-
-	// Print the address, and the value it points to (*ptr2)
-	fmt.Printf("Memory address of ptr2: %p: %v\n", ptr2, *ptr2)
-
-	// Change the value through the pointer. The address stays the same.
-	*ptr2 = Person{"Asif", 30}
-	fmt.Printf("Memory address of ptr2: %p: %v\n", ptr2, *ptr2)
-
-	fmt.Printf("Exact memory address (uintptr): %x: %v\n", uintptr(unsafe.Pointer(ptr2)), *ptr2)
+	// Go lets you write personPtr.age instead of (*personPtr).age.
+	personPtr.age = 30
+	fmt.Printf("person=%v  personPtr=%p\n", person, personPtr)
 }
