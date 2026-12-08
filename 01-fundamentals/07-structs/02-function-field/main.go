@@ -1,6 +1,8 @@
 // Function field: a struct field can hold a function.
 //
-// rect holds a function that computes the area, and s.rect(...) calls it.
+// Shape's area field holds a function. s.area(s.length, s.breadth) calls
+// it. Put a different function in, and the same struct works out a
+// different area.
 //
 // Real use:
 //   - hooks and callbacks, like http.Server's ConnState or
@@ -13,29 +15,31 @@ package main
 
 import "fmt"
 
-// Rectangle is a function type. It takes a length and a breadth and
+// AreaFunc is a function type. It takes a length and a breadth and
 // returns the area.
-type Rectangle func(int, int) int
+type AreaFunc func(length, breadth int) int
 
-// Shapes holds a size, and a function that works out the area.
-type Shapes struct {
+// Shape holds a size, and a function that works out its area.
+type Shape struct {
 	length  int
 	breadth int
-
-	// A field that holds a function
-	rect Rectangle
+	area    AreaFunc // a field that holds a function
 }
 
 func main() {
+	rect := Shape{length: 10, breadth: 20, area: rectangleArea}
+	triangle := Shape{length: 10, breadth: 20, area: triangleArea}
 
-	// Set the fields by name. rect gets a function that multiplies the sides.
-	s := Shapes{
-		length:  10,
-		breadth: 20,
-		rect: func(length int, breadth int) int {
-			return length * breadth
-		},
-	}
+	fmt.Println("rectangle area:", rect.area(rect.length, rect.breadth))
+	fmt.Println("triangle area: ", triangle.area(triangle.length, triangle.breadth))
+}
 
-	fmt.Println("Area of Rectangle: ", s.rect(s.length, s.breadth))
+// rectangleArea multiplies the two sides.
+func rectangleArea(length, breadth int) int {
+	return length * breadth
+}
+
+// triangleArea is half the base times the height.
+func triangleArea(base, height int) int {
+	return base * height / 2
 }
