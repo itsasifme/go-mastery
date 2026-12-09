@@ -1,6 +1,6 @@
 # Pipeline
 
-A chain of steps connected by channels. Each step takes values, changes them, and passes them on.
+The work is split into steps joined by channels, and each step changes a value and passes it on.
 
 ## Why
 
