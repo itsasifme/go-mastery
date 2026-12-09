@@ -35,7 +35,7 @@ flowchart TB
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-basic` | `go run ./02-concurrency/15-patterns/01-fan-out/01-basic` | Packers share a stream of orders. The fastest one packs the most |
+| `01-basic` | `go run ./02-concurrency/15-patterns/01-fan-out/01-basic` | Problem: one packer packs every order alone and is slow. Fix: several packers share the orders, and the fastest packs the most |
 | `02-by-key` | `go run ./02-concurrency/15-patterns/01-fan-out/02-by-key` | Problem: an order's status events finish out of order. Fix: send each order's events to the same worker |
 
 ## Things to remember
