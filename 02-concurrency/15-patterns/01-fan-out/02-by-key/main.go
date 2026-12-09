@@ -11,7 +11,9 @@
 // "fix:" line instead of the line above it.
 //
 // Note: for string keys like user IDs, hash the key with hash/fnv first.
-// One very busy key can keep its worker busy while the others sit idle.
+//
+// Note: one very busy key, like a big customer, always goes to the same
+// worker. That worker can fall behind while the others sit idle.
 //
 // Real use:
 //   - Kafka sends messages with the same key to the same partition, so
