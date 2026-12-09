@@ -33,7 +33,7 @@ Not in the standard library. It comes from the `golang.org/x/sync` module. `go.m
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-basic` | `go run ./02-concurrency/06-errgroup/01-basic` | Startup checks run at once, and `Wait` returns the one that failed |
+| `01-basic` | `go run ./02-concurrency/06-errgroup/01-basic` | Problem: with a WaitGroup, a failed startup check is lost and the app starts anyway. Fix: errgroup's `Wait` returns the error |
 | `02-limit` | `go run ./02-concurrency/06-errgroup/02-limit` | Resize photos two at a time with `SetLimit` |
 | `03-with-context` | `go run ./02-concurrency/06-errgroup/03-with-context` | One download fails, so the others stop early |
 | `04-collect-results` | `go run ./02-concurrency/06-errgroup/04-collect-results` | Fetch every cart price at once, write each to its own slice index, or fail as a whole |
