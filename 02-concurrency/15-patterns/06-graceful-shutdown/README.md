@@ -1,6 +1,6 @@
 # Graceful Shutdown
 
-Stop a program cleanly: stop taking new work, finish or save what's running, then exit.
+When the program is told to stop, it stops taking new work and finishes or saves what's running before it exits.
 
 ## Why
 
