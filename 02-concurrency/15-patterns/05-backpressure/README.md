@@ -1,6 +1,6 @@
 # Backpressure
 
-Ways to stop a fast producer from flooding a slow consumer.
+When a producer is faster than its consumer, it has to wait, drop the extra, or say no.
 
 ## Why
 
