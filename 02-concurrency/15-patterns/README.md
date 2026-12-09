@@ -15,11 +15,11 @@ The topics before this one each teach one tool. This one puts them together.
 | Pattern | Use it when |
 | --- | --- |
 | [Fan-out](01-fan-out/) | One stream of work is too slow for one goroutine, so several goroutines share it |
-| [Fan-in](02-fan-in/) | Values come from several channels and you want to read them in one loop |
+| [Fan-in](02-fan-in/) | Values come from several channels, and you want to read them in one loop |
 | [Worker pool](03-worker-pool/) | You have many jobs and want a fixed limit on how many run at once. It's fan-out plus fan-in |
 | [Pipeline](04-pipeline/) | The work has several steps, and each step can work on a different item at the same time |
 | [Backpressure](05-backpressure/) | A fast producer meets a slow consumer, and you must choose: wait, drop, or reject |
-| [Graceful shutdown](06-graceful-shutdown/) | The program gets stopped, like on a deploy, and must finish or save its work before it exits |
+| [Graceful shutdown](06-graceful-shutdown/) | The program gets stopped, like during a deploy, and must finish or save its work before it exits |
 | [Rate limit](07-rate-limit/) | Calls must stay under so many per second, like a partner API's limit or your API's limit per client |
 | [Pub/sub](08-pub-sub/) | Every subscriber must get its own copy of each event, not just one of them |
 
