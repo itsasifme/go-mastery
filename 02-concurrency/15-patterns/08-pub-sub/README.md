@@ -1,6 +1,6 @@
 # Pub/Sub
 
-Publish an event once, and every subscriber gets its own copy.
+An event is published once, and every subscriber gets its own copy.
 
 ## Why
 
