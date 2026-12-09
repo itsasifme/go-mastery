@@ -1,6 +1,6 @@
 # Worker Pool
 
-A fixed number of workers take jobs from one channel and send results to another.
+A fixed number of workers take jobs from one channel and send their results to another.
 
 ## Why
 
