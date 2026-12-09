@@ -1,6 +1,6 @@
 # Fan-In
 
-Merge many channels into one.
+Several channels are merged into one, so you can read them all in one loop.
 
 ## Why
 
