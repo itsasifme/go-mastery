@@ -1,6 +1,6 @@
 # Rate Limit
 
-Allow only so many calls per second.
+Calls are kept under a set number per second, whether you make them or receive them.
 
 ## Why
 
