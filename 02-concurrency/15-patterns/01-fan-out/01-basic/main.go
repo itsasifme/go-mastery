@@ -1,12 +1,12 @@
-// Basic: several workers read from one channel to share the work.
+// Basic: several workers share the work from one channel.
 //
-// A warehouse has a stream of orders and a few packers. All packers read
-// from the same orders channel. Each order goes to exactly one packer,
-// the first one that's free. Nobody assigns the work. A faster packer comes
-// back for more sooner, so it packs more orders.
+// A warehouse gets orders, and a few packers pack them. All packers take
+// orders from the same channel. Each order goes to one packer only: the
+// first one that's free. A fast packer is free more often, so it packs
+// more orders.
 //
-// Try: in pack, set packTime to packTimeUnit, so every packer has the
-// same speed. The orders split about evenly.
+// Try: in pack, set packTime to packTimeUnit. Now all packers are equally
+// fast, and each packs about the same number of orders.
 //
 // Real use:
 //   - workers reading the same SQS queue, or a Kafka consumer group. Each
