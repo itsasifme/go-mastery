@@ -156,6 +156,7 @@ package main
 
 - Add a `Race check:` line right after `Run:` in every example about avoiding races (`mutex`, `rwmutex`, `atomic`), and in any other example where `go run -race` reports a race (like goroutines/03-loop-variable). Problem examples that show a race should say in the header that `-race` reports it. Fixed and safe examples should run clean.
 
+- An example needs `Problem:` and `Fix:` when it exists to solve a problem: most concurrency tools, and basics that prevent a bug (like shadowing or int division). A plain "how it works" example, like declaring a struct, doesn't need one.
 - Problem examples show the problem and the fix. Pick the way that fits:
   - **Both run:** when the problem doesn't stop the program, put the problem and the fix in two functions with clear names (like `averageIntDivide` and `averageFloatDivide`), and run both in `main`. One run shows the wrong result next to the right one. The header says "main runs both, so you can compare."
   - **Comment toggle:** when the problem stops the program (deadlock, panic, a hang) or can't run next to the fix, ship **showing the problem**. The fix stays commented out with a `// fix:` marker on the line. If lines must be removed, mark them `// problem`.
