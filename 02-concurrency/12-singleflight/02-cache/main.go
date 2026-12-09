@@ -1,11 +1,13 @@
 // Cache: stop a crowd of cache misses from hitting the database.
 //
 // When a cached product expires, every request that comes in at that
-// moment misses at once. Without singleflight, each one queries the
-// database for the same row. This is called a cache stampede.
+// moment misses at once.
 //
-// Get wraps "miss, then load" in group.Do. The first miss loads the row
-// and fills the cache, and the other misses join that load. main runs
+// Problem: GetNoDedup lets each miss query the database for the same row
+// by itself. This is called a cache stampede.
+//
+// Fix: Get wraps "miss, then load" in group.Do. The first miss loads the
+// row and fills the cache, and the other misses join that load. main runs
 // both, so you can compare how many queries reach the database.
 //
 // Real use:
