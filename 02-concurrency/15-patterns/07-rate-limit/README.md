@@ -35,7 +35,7 @@ flowchart TB
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-ticker` | `go run ./02-concurrency/15-patterns/07-rate-limit/01-ticker` | SMS workers with no limit get most calls rejected. With a shared ticker, every SMS is sent |
+| `01-ticker` | `go run ./02-concurrency/15-patterns/07-rate-limit/01-ticker` | Problem: SMS workers with no limit get most calls rejected. Fix: wait for a shared ticker, and every SMS is sent |
 | `02-token-bucket` | `go run ./02-concurrency/15-patterns/07-rate-limit/02-token-bucket` | A client's burst gets 200 for the first few requests and 429 for the rest. After a pause, it can send again |
 
 ## Rate limit or semaphore?
