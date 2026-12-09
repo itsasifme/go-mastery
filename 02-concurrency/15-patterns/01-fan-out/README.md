@@ -1,6 +1,6 @@
 # Fan-Out
 
-Many goroutines read from the same channel to share the work.
+Several goroutines read from the same channel, so they share the work.
 
 ## Why
 
