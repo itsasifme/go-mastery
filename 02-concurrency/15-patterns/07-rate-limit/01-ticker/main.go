@@ -1,9 +1,14 @@
 // Ticker: stay under a partner API's rate limit.
 //
 // An SMS provider allows one call per minGap, and rejects faster ones with
-// 429. main sends the same messages twice. First with no limit, then
-// with workers that wait for a shared ticker before each call. Each tick goes
-// to one worker, so together they make one call per tick.
+// 429. A few workers send the same messages.
+//
+// Problem: with no limit, the workers call as fast as they can, and the
+// provider rejects almost every message.
+//
+// Fix: each worker waits for a tick from one shared ticker before each
+// call. Each tick goes to one worker, so together they make one call per
+// tick, and every message is sent. main runs both, so you can compare.
 //
 // Note: this only works inside one server. With 3 servers, you call 3
 // times as often. For a limit on your whole account, count in Redis.
@@ -52,11 +57,11 @@ const (
 var errTooMany = errors.New("429 too many requests")
 
 func main() {
-	fmt.Println("no limit:  ", sendAll(nil))
+	fmt.Println("problem, no limit:", sendAll(nil))
 
 	ticker := time.NewTicker(interval)
 	defer ticker.Stop()
-	fmt.Println("with limit:", sendAll(ticker.C))
+	fmt.Println("fix, with ticker: ", sendAll(ticker.C))
 }
 
 // sendAll sends every message through a pool of workers, and says how
