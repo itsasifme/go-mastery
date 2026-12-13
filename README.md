@@ -1,5 +1,7 @@
 # Go Mastery
 
+[![Go](https://github.com/itsasifme/go-mastery/actions/workflows/go.yml/badge.svg)](https://github.com/itsasifme/go-mastery/actions/workflows/go.yml)
+
 > Learn Go from the basics to advanced topics, with small examples, experiments, and coding exercises.
 
 I'm a backend engineer, and I use this repo to learn Go step by step. It starts with the basics, then moves to concurrency and the standard library. Every example is small, runs on its own, and shows one idea.
