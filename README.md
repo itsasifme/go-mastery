@@ -8,7 +8,6 @@ Learn Go from the basics to advanced topics, with small examples, experiments, a
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)
 ![Race detector](https://img.shields.io/badge/tested%20with-go%20test%20--race-00ADD8)
-![golang.org/x/sync](https://img.shields.io/badge/uses-golang.org%2Fx%2Fsync-555)
 
 </div>
 
