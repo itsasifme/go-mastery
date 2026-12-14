@@ -1,8 +1,18 @@
-# Go Mastery
+<div align="center">
 
-[![Go](https://github.com/itsasifme/go-mastery/actions/workflows/go.yml/badge.svg)](https://github.com/itsasifme/go-mastery/actions/workflows/go.yml)
+# go-mastery
 
-> Learn Go from the basics to advanced topics, with small examples, experiments, and coding exercises.
+Learn Go from the basics to advanced topics, with small examples, experiments, and coding exercises.
+
+[![Tests](https://github.com/itsasifme/go-mastery/actions/workflows/tests.yml/badge.svg)](https://github.com/itsasifme/go-mastery/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)
+![Race detector](https://img.shields.io/badge/tested%20with-go%20test%20--race-00ADD8)
+![golang.org/x/sync](https://img.shields.io/badge/uses-golang.org%2Fx%2Fsync-555)
+
+</div>
+
+---
 
 I'm a backend engineer, and I use this repo to learn Go step by step. It starts with the basics, then moves to concurrency and the standard library. Every example is small, runs on its own, and shows one idea.
 
