@@ -48,11 +48,9 @@ func query(ctx context.Context, done chan<- struct{}) {
 	defer close(done) // tells main we're finished, however we return
 
 	start := time.Now()
-	rows := 0
-	for rows < totalRows {
+	for rows := range totalRows { // rows is how many were read so far
 		select {
 		case <-time.After(rowTime): // simulate reading one row
-			rows++
 		case <-ctx.Done(): // closed when the timeout fires
 			err := ctx.Err()
 			fmt.Println("query: read", rows, "of", totalRows, "rows")
