@@ -7,7 +7,7 @@
 // Note: this works like a semaphore (a limit on how many run at once),
 // with error handling built in (see semaphore/01-channel).
 //
-// Try: set maxParallel to len(photos). Every photo starts at 0s.
+// Try: set maxParallel to the number of photos. Every photo starts at 0s.
 //
 // Real use:
 //   - resizing uploaded images or videos without running out of memory.
