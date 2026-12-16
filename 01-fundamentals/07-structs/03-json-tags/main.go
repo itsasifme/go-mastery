@@ -19,11 +19,14 @@ import (
 	"fmt"
 )
 
+// Address is where a user lives. The tags set the JSON key names.
 type Address struct {
 	Street string `json:"street"`
 	City   string `json:"city"`
 }
 
+// User has its own fields, plus Address embedded. Embedded fields show
+// up at the top level of the JSON, not under an "Address" key.
 type User struct {
 	Name  string `json:"name"`
 	Email string `json:"email"`
