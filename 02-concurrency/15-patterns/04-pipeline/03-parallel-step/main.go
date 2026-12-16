@@ -1,13 +1,18 @@
 // Parallel step: give the slow step more workers.
 //
-// A delivery app turns addresses into map points, then saves them. A
-// pipeline is only as fast as its slowest step. So geocode, which calls a
-// slow map API, gets geocodeWorkers goroutines (see fan-out/01-basic).
-// The results come out of order. If order matters, carry an index with
-// each item and sort at the end.
+// A delivery app turns addresses into map points, then saves them.
+// geocode calls a slow map API.
 //
-// Try: set geocodeWorkers to 1. It takes about as long as all the API
-// calls added up.
+// Problem: with one geocode goroutine, every address waits for the one
+// before it. A pipeline is only as fast as its slowest step, so it takes
+// about as long as all the API calls added up.
+//
+// Fix: give geocode geocodeWorkers goroutines that share the addresses
+// (see fan-out/01-basic). The API calls overlap, so it finishes much
+// sooner. main runs both, so you can compare.
+//
+// Note: with several workers, the results come out of order. If order
+// matters, carry an index with each item and sort at the end.
 //
 // Note: compare with 01-basic, where every step had one goroutine.
 //
@@ -49,6 +54,16 @@ var coords = map[string][2]float64{
 func main() {
 	const geocodeWorkers = 3
 
+	fmt.Print("problem, 1 geocode worker: ")
+	runPipeline(1)
+
+	fmt.Print("fix, several geocode workers: ")
+	runPipeline(geocodeWorkers)
+}
+
+// runPipeline reads every address, geocodes it with workerCount
+// goroutines, saves the points, and prints how long it all took.
+func runPipeline(workerCount int) {
 	start := time.Now()
 
 	addresses := make(chan string) // readAddresses -> geocode workers
@@ -57,16 +72,17 @@ func main() {
 	go readAddresses(addresses)
 
 	var wg sync.WaitGroup
-	wg.Add(geocodeWorkers)
-	for range geocodeWorkers {
+	wg.Add(workerCount)
+	for range workerCount {
 		go geocode(addresses, points, &wg)
 	}
 	go closeWhenDone(&wg, points)
 
-	for p := range points {
-		fmt.Printf("saved %-13s %.4f, %.4f\n", p.address, p.lat, p.lng)
+	saved := 0
+	for range points {
+		saved++ // stands in for saving the point to the database
 	}
-	fmt.Println("all addresses saved in", time.Since(start).Round(roundTo))
+	fmt.Println("saved", saved, "addresses in", time.Since(start).Round(roundTo))
 }
 
 // readAddresses sends every address, then closes out.
