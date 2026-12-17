@@ -4,11 +4,11 @@
 // up. A receive from a closed channel never waits. That's why later
 // examples use close(done) to say "I'm finished".
 //
-// Note: these workers only wait. To keep working and still listen for
-// stop, a worker needs select (see select/05-for-select).
-//
 // Try: replace close(stop) with stop <- struct{}{}. A send reaches only
 // one worker. The others wait forever, and the program deadlocks.
+//
+// Note: these workers only wait. To keep working and still listen for
+// stop, a worker needs select (see select/05-for-select).
 //
 // Real use:
 //   - graceful shutdown: on SIGTERM, close one stop channel and every
