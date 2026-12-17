@@ -5,11 +5,11 @@
 // ctx.Done() between rows. So it stops itself and reports ctx.Err():
 // "context deadline exceeded".
 //
-// Compare with select/04-timeout: there, main stopped waiting, but the
-// slow work kept running. Here the work itself stops.
-//
 // Try: make timeout longer than totalRows * rowTime. query reads every row
 // and finishes with no error.
+//
+// Note: compare with select/04-timeout. There, main stopped waiting, but the
+// slow work kept running. Here the work itself stops.
 //
 // Real use:
 //   - give db.QueryContext or http.NewRequestWithContext a ctx with a
