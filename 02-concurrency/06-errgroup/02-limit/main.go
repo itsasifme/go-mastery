@@ -4,10 +4,10 @@
 // can run at once. After g.SetLimit, g.Go waits for a free slot before it
 // starts the next job. The start times show the photos going in groups.
 //
+// Try: set maxParallel to the number of photos. Every photo starts at 0s.
+//
 // Note: this works like a semaphore (a limit on how many run at once),
 // with error handling built in (see semaphore/01-channel).
-//
-// Try: set maxParallel to the number of photos. Every photo starts at 0s.
 //
 // Real use:
 //   - resizing uploaded images or videos without running out of memory.
