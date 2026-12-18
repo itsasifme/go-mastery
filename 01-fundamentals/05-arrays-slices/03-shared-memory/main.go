@@ -7,13 +7,12 @@
 // to the end of orders. So append on the page doesn't make a new array.
 // It writes into the next slot of orders and overwrites an order.
 //
-// main runs both, so you can compare.
-//
 // Problem: firstPageShared appends a "coupon" line to the page. It
 // overwrites the next real order in orders.
 //
 // Fix: firstPageCopy copies the page into its own slice first, with make
-// and the built-in copy. Now append can't reach orders.
+// and the built-in copy. Now append can't reach orders. main runs both,
+// so you can compare.
 //
 // Try: in firstPageShared, slice with orders[:pageSize:pageSize]. The third
 // number sets cap, so append has to make a new array. orders stays safe.
