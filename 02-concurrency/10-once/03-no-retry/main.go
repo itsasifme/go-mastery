@@ -1,12 +1,15 @@
 // No retry: Once keeps a failure forever.
 //
 // The first time the app connects to a payment API, the network is down.
-// A moment later it's fine again. With sync.OnceValues, the first result
-// is final, even an error. Every later call gets the same error. sync.Once
-// is the same, even if the function panics.
+// A moment later it's fine again.
 //
-// lazyClient uses a mutex instead. It saves the client only when connect
-// works, so the next call tries again. main runs both, so you can compare.
+// Problem: with sync.OnceValues, the first result is final, even an error.
+// Every later call gets the same error, so no payment ever goes through.
+// sync.Once is the same, even if the function panics.
+//
+// Fix: lazyClient uses a mutex instead. It saves the client only when
+// connect works, so the next call tries again. main runs both, so you can
+// compare.
 //
 // Real use:
 //   - connecting to a database or API on first use, where the first try
@@ -72,7 +75,7 @@ const (
 )
 
 func main() {
-	fmt.Println("with sync.OnceValues:")
+	fmt.Println("problem, with sync.OnceValues:")
 	// (&connector{}).connect makes a new connector and gives back its connect
 	// method, tied to it. So each run starts with 0 attempts.
 	onceGet := sync.OnceValues((&connector{}).connect)
@@ -80,7 +83,7 @@ func main() {
 	go pay(onceGet, done)
 	<-done
 
-	fmt.Println("with lazyClient:")
+	fmt.Println("fix, with lazyClient:")
 	lazy := &lazyClient{connect: (&connector{}).connect}
 	done = make(chan struct{})
 	go pay(lazy.Get, done)
