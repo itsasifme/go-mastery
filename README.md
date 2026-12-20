@@ -7,7 +7,6 @@ Learn Go from the basics to advanced topics, with small examples, experiments, a
 [![Tests](https://github.com/itsasifme/go-mastery/actions/workflows/tests.yml/badge.svg)](https://github.com/itsasifme/go-mastery/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)
-![Race detector](https://img.shields.io/badge/tested%20with-go%20test%20--race-00ADD8)
 
 </div>
 
