@@ -15,18 +15,21 @@ import (
 	"time"
 )
 
+// workTime is how long produce works before it sends.
+const workTime = time.Second
+
 func main() {
 	ch := make(chan int)
 
 	go produce(ch)
 
-	x := <-ch // blocks ~1s until the send
+	x := <-ch // blocks until produce sends, about workTime later
 	fmt.Println(x)
 }
 
 // produce does some work, then sends the result.
 // chan<- int means produce can only send on it (see channels/01-directional).
 func produce(out chan<- int) {
-	time.Sleep(time.Second) // simulate work
+	time.Sleep(workTime) // simulate work
 	out <- 5
 }
