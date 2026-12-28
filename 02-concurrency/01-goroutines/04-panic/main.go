@@ -17,6 +17,9 @@ import (
 	"time"
 )
 
+// waitTime is how long main waits, so the goroutine has time to panic.
+const waitTime = time.Second
+
 func main() {
 	defer func() {
 		if r := recover(); r != nil {
@@ -26,7 +29,7 @@ func main() {
 
 	go worker()
 
-	time.Sleep(time.Second) // hack: give the goroutine time to panic
+	time.Sleep(waitTime) // hack: give the goroutine time to panic
 }
 
 // worker panics, and nothing in its own goroutine recovers it.
