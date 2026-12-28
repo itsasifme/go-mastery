@@ -18,13 +18,17 @@ import (
 	"time"
 )
 
+// waitTime is how long main waits for the goroutines. A hack for a demo:
+// real code waits with a WaitGroup (see waitgroup/01-basic).
+const waitTime = time.Second
+
 func main() {
 	ch := make(chan int) // can send and receive
 
 	go sendData(ch)
 	go readData(ch)
 
-	time.Sleep(time.Second) // hack: wait for the goroutines
+	time.Sleep(waitTime) // hack: wait for the goroutines
 }
 
 // sendData sends one value on ch.
