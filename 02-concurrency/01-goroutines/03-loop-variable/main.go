@@ -25,15 +25,19 @@ import (
 	"time"
 )
 
+const (
+	count    = 3           // goroutines per loop
+	waitTime = time.Second // a hack: long enough for each loop's goroutines to print
+)
+
 func main() {
-	count := 3 // goroutines per loop
 
 	for i := 0; i < count; i++ {
 		go func() {
 			fmt.Println("new:", i) // own i: copied from the last round, then i++
 		}()
 	}
-	time.Sleep(time.Second) // hack: wait for them
+	time.Sleep(waitTime) // hack: wait for them
 
 	// Declared outside the loop: one variable, reused every round.
 	// This is how "for i := ..." worked before Go 1.22.
@@ -44,5 +48,5 @@ func main() {
 		}()
 		// go func(n int) { fmt.Println("fixed:", n) }(shared) // fix: pass a copy
 	}
-	time.Sleep(time.Second)
+	time.Sleep(waitTime)
 }
