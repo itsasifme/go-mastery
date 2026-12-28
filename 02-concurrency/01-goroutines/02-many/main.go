@@ -17,6 +17,10 @@ import (
 	"time"
 )
 
+// waitTime is how long main waits for the goroutines. A hack for a demo:
+// real code waits with a WaitGroup (see waitgroup/01-basic).
+const waitTime = time.Second
+
 func main() {
 	const goroutineCount = 5
 
@@ -25,7 +29,7 @@ func main() {
 	}
 
 	fmt.Println("running:", runtime.NumGoroutine()) // main + the ones not done yet
-	time.Sleep(time.Second)                         // hack: wait for them (real fix: WaitGroup)
+	time.Sleep(waitTime)                            // hack: wait for them
 }
 
 // printID prints which goroutine is running.
