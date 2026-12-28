@@ -23,8 +23,9 @@ import (
 )
 
 const (
-	jobCount   = 3 // how many jobs main starts
-	failingJob = 2 // the id of the job that panics
+	jobCount   = 3           // how many jobs main starts
+	failingJob = 2           // the id of the job that panics
+	waitTime   = time.Second // a hack: long enough for every job to finish
 )
 
 func main() {
@@ -32,7 +33,7 @@ func main() {
 		go job(i)
 	}
 
-	time.Sleep(time.Second) // hack: wait for them (real fix: WaitGroup)
+	time.Sleep(waitTime) // hack: wait for them (real fix: WaitGroup)
 	fmt.Println("main still running")
 }
 
