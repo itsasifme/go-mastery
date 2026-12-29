@@ -31,7 +31,6 @@ const (
 )
 
 func main() {
-
 	for i := 0; i < count; i++ {
 		go func() {
 			fmt.Println("new:", i) // own i: copied from the last round, then i++
@@ -44,7 +43,7 @@ func main() {
 	var shared int
 	for shared = 0; shared < count; shared++ {
 		go func() {
-			fmt.Println("old:", shared) // same variable, usually 3 by the time it prints
+			fmt.Println("old:", shared) // same variable, usually count by the time it prints
 		}()
 		// go func(n int) { fmt.Println("fixed:", n) }(shared) // fix: pass a copy
 	}
