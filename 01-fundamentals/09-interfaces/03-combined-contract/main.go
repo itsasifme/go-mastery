@@ -33,24 +33,20 @@ type author struct {
 
 // details prints the author's info.
 func (a author) details() {
-
-	fmt.Printf("Author Name: %s", a.name)
-	fmt.Printf("\nBranch: %s and passing year: %d", a.branch, a.year)
-	fmt.Printf("\nCollege Name: %s", a.college)
-	fmt.Printf("\nSalary: %d", a.salary)
-	fmt.Printf("\nPublished articles: %d", a.publishedArticles)
-
+	fmt.Printf("Author Name: %s\n", a.name)
+	fmt.Printf("Branch: %s and passing year: %d\n", a.branch, a.year)
+	fmt.Printf("College Name: %s\n", a.college)
+	fmt.Printf("Salary: %d\n", a.salary)
+	fmt.Printf("Published articles: %d\n", a.publishedArticles)
 }
 
 // articles prints how many articles are still pending.
 func (a author) articles() {
-
 	pendingArticles := a.totalArticles - a.publishedArticles
-	fmt.Printf("\nPending articles: %d\n", pendingArticles)
+	fmt.Printf("Pending articles: %d\n", pendingArticles)
 }
 
 func main() {
-
 	// Fill in an author by field name
 	a := author{
 		name:              "Mickey",
