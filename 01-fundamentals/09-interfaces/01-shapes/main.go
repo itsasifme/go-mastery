@@ -43,7 +43,6 @@ func (t Triangle) area() float32 {
 }
 
 func main() {
-
 	// Make one of each shape
 	r := Rectangle{7, 4}
 	t := Triangle{8, 12}
