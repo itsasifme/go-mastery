@@ -3,10 +3,14 @@
 // WithDeadline takes a point in time. WithTimeout(d) is the same as
 // WithDeadline(time.Now().Add(d)).
 //
-// Workers share one ctx. ctx.Deadline() tells each one when the deadline
-// is. So a worker can skip a job that can't finish in time, instead of
-// failing halfway. The big job needs more time than is left, so it's
-// skipped. The others finish.
+// Workers share one ctx. The big job needs more time than is left.
+//
+// Problem: a job that starts too late fails halfway, and the work so far
+// is wasted.
+//
+// Fix: ctx.Deadline() tells each worker when the deadline is. So a worker
+// can skip a job that can't finish in time. The big job is skipped. The
+// others finish.
 //
 // Real use:
 //   - a request skips an optional slow step, like loading
