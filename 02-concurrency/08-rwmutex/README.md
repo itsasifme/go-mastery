@@ -32,7 +32,7 @@ Standard library, so there is nothing to download.
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-cache` | `go run ./02-concurrency/08-rwmutex/01-cache` | Exchange rates read by many requests and updated by one job |
+| `01-cache` | `go run ./02-concurrency/08-rwmutex/01-cache` | Problem: with a `Mutex`, readers of exchange rates wait for each other. Fix: `RLock` lets them read at once |
 | `02-compare` | `go run ./02-concurrency/08-rwmutex/02-compare` | The same read-only work timed with a `Mutex` and an `RWMutex` |
 | `03-upgrade` | `go run ./02-concurrency/08-rwmutex/03-upgrade` | Problem: taking `Lock` while holding `RLock` gets stuck. Fix: drop it, lock, look again |
 | `04-nested-rlock` | `go run ./02-concurrency/08-rwmutex/04-nested-rlock` | Problem: taking `RLock` twice gets stuck when a refresh calls `Lock` in between |
