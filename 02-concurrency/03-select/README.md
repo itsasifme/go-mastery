@@ -46,10 +46,10 @@ flowchart TB
 | `01-basic` | `go run ./02-concurrency/03-select/01-basic` | Wait on two channels and take whichever is ready first |
 | `02-random-pick` | `go run ./02-concurrency/03-select/02-random-pick` | When several cases are ready, the pick is random |
 | `03-default` | `go run ./02-concurrency/03-select/03-default` | `trySend` and `tryReceive` that never block |
-| `04-timeout` | `go run ./02-concurrency/03-select/04-timeout` | Give up after a fixed time with `time.After` |
+| `04-timeout` | `go run ./02-concurrency/03-select/04-timeout` | Problem: a plain receive waits as long as the slow call takes. Fix: `select` with `time.After` |
 | `05-for-select` | `go run ./02-concurrency/03-select/05-for-select` | A worker loop that handles jobs until it's told to stop |
-| `06-nil-channel` | `go run ./02-concurrency/03-select/06-nil-channel` | Read two channels until both close, turning off a closed one with `nil` |
-| `07-nil-or-stop` | `go run ./02-concurrency/03-select/07-nil-or-stop` | Read two channels until both close, or stop early when told |
+| `06-nil-channel` | `go run ./02-concurrency/03-select/06-nil-channel` | Problem: a closed channel is always ready, so `select` keeps picking it. Fix: set it to `nil` |
+| `07-nil-or-stop` | `go run ./02-concurrency/03-select/07-nil-or-stop` | Problem: after an early stop, the producer gets stuck sending. Fix: it watches stop too |
 | `08-ticker` | `go run ./02-concurrency/03-select/08-ticker` | Do something on a timer until it's told to stop |
 | `09-priority` | `go run ./02-concurrency/03-select/09-priority` | `select` has no priority. How to make urgent jobs go first |
 
