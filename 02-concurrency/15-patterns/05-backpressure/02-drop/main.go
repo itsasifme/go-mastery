@@ -1,12 +1,14 @@
 // Drop: when the buffer is full, throw the new value away.
 //
 // An app records a metric sample on every request. The exporter that
-// sends them out is slower. Losing a few samples is fine, but slow
-// requests aren't. So record uses select with default. If the buffer is
-// full, the sample is dropped right away and counted.
+// sends them out is slower.
 //
-// Note: compare with 01-blocking. There, the app waited and nothing was
-// lost. Here, the app never waits, but some data is lost.
+// Problem: in 01-blocking, the app waits when the buffer is full. Losing a
+// few samples is fine, but slow requests aren't.
+//
+// Fix: record uses select with default. If the buffer is full, the sample
+// is dropped right away and counted. The app never waits, but some data is
+// lost.
 //
 // Real use:
 //   - metrics, traces or debug logs, where a dropped sample beats a slow
