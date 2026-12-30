@@ -1,9 +1,14 @@
 // Basic: a fixed number of workers share a queue of jobs.
 //
-// An upload service makes thumbnails. Images go into the jobs channel.
-// workerCount workers take them one at a time and send a result. Even
-// with many images, only workerCount run at once. queueImages closes
-// jobs, and closeWhenDone closes results (see waitgroup/03-close-results).
+// An upload service makes thumbnails.
+//
+// Problem: one goroutine per image means a burst of uploads starts
+// thousands of goroutines at once.
+//
+// Fix: images go into the jobs channel. workerCount workers take them one
+// at a time and send a result. Even with many images, only workerCount run
+// at once. queueImages closes jobs, and closeWhenDone closes results (see
+// waitgroup/03-close-results).
 //
 // It's fan-out (see fan-out/01-basic) and fan-in (see fan-in/01-merge)
 // put together, with a fixed number of workers.
