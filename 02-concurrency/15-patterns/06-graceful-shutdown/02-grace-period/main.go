@@ -1,10 +1,15 @@
 // Grace period: after SIGTERM, wait for running jobs, but not forever.
 //
-// Kubernetes waits 30 seconds after SIGTERM, then kills the program. So
-// main waits up to gracePeriod, then cancels workCtx. Encodes still
+// main sends itself SIGTERM after runFor. On Windows, press Ctrl+C
+// instead.
+//
+// Problem: Kubernetes waits 30 seconds after SIGTERM, then kills the
+// program. If main waits for a long encode to finish, it's killed halfway,
+// and its progress is lost.
+//
+// Fix: main waits up to gracePeriod, then cancels workCtx. Encodes still
 // running stop and save their progress. SIGTERM only ends stopCtx, so a
-// short encode still finishes. main sends itself SIGTERM after runFor. On
-// Windows, press Ctrl+C instead.
+// short encode still finishes.
 //
 // Try: set gracePeriod longer than movieSteps * stepTime. Both videos
 // finish.
