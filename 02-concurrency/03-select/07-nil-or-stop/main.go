@@ -4,8 +4,10 @@
 // (see 06-nil-channel). It also quits early when stop closes (see
 // 05-for-select). Here b is slow, so stop closes before b is done.
 //
-// After stop, nobody reads b. So produce watches stop too, and gives up
-// its send instead of leaking (see channels/03-unbuffered/05-leak).
+// Problem: after stop, nobody reads b. A plain send in produce would wait
+// forever and leak (see channels/03-unbuffered/05-leak).
+//
+// Fix: produce watches stop too, and gives up its send.
 //
 // Try: comment out "close(stop)". The loop ends by itself once b closes.
 // Or replace the select in produce with a plain "out <- v". b's producer
