@@ -1,8 +1,13 @@
 // Limit: run only a few jobs at a time with SetLimit.
 //
-// Photos need resizing. Resizing uses a lot of memory, so only maxParallel
-// can run at once. After g.SetLimit, g.Go waits for a free slot before it
-// starts the next job. The start times show the photos going in groups.
+// Photos need resizing.
+//
+// Problem: resizing uses a lot of memory. Resizing every photo at once can
+// run out of it.
+//
+// Fix: after g.SetLimit, only maxParallel run at once. g.Go waits for a
+// free slot before it starts the next job. The start times show the photos
+// going in groups.
 //
 // Try: set maxParallel to the number of photos. Every photo starts at 0s.
 //
