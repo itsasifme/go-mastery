@@ -1,12 +1,14 @@
 // Pointer: swap a whole config at once while requests keep reading it.
 //
-// Handlers read the config on every request. When the file changes, main
-// builds a new config and swaps it in with Store. Handlers call Load and
-// get the old config or the new one, never a mix. No lock, so readers
-// never wait.
+// Handlers read the config on every request, and the file can change.
 //
-// Never change a config after it's stored. Handlers may still use it.
-// Build a new one and Store it.
+// Problem: changing the config's fields while handlers read them is a data
+// race. A handler could see half the old config and half the new.
+//
+// Fix: main builds a new config and swaps it in with Store. Handlers call
+// Load and get the old config or the new one, never a mix. No lock, so
+// readers never wait. Never change a config after it's stored. Handlers
+// may still use it. Build a new one and Store it.
 //
 // Note: each server reloads its own config, so servers can differ for a
 // moment. That's usually fine. If not, keep it in one place like etcd.
