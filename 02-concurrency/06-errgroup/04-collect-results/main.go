@@ -1,8 +1,13 @@
 // Collect results: fetch many values at once, or fail as a whole.
 //
-// A checkout page needs the price of every item in the cart. All prices
-// are fetched at once. Each goroutine writes to its own index of prices,
-// so no lock is needed. main reads prices only after Wait returns nil.
+// A checkout page needs the price of every item in the cart.
+//
+// Problem: fetching prices one by one is slow, and a total with one
+// missing price is wrong.
+//
+// Fix: all prices are fetched at once with errgroup. Each goroutine writes
+// to its own index of prices, so no lock is needed. main reads prices only
+// after Wait returns nil.
 //
 // Try: add "ghost" to the cart. It isn't in the catalog, so it fails right
 // away. ctx is cancelled, the other fetches print "stopped", and Wait
