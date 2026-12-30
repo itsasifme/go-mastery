@@ -1,10 +1,14 @@
 // Result or timeout: wait for goroutine results, but give up in time.
 //
 // main starts a fast fetch and a slow fetch that share one ctx with a
-// timeout. It selects on the results and on ctx.Done(). The fast fetch
-// finishes in time. The slow one is still working, so main gives up.
+// timeout.
 //
-// fetch watches the same ctx, so it stops too. Its send also selects on
+// Problem: the slow fetch takes too long. Waiting for it hangs main, and
+// once main gives up, nobody reads its result.
+//
+// Fix: main selects on the results and on ctx.Done(). The fast fetch
+// finishes in time. The slow one is still working, so main gives up. fetch
+// watches the same ctx, so it stops too. Its send also selects on
 // ctx.Done(). So it never gets stuck sending a result nobody reads, even
 // on an unbuffered channel (see select/07-nil-or-stop).
 //
