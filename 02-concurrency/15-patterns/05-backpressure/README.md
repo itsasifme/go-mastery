@@ -36,9 +36,9 @@ flowchart TB
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-blocking` | `go run ./02-concurrency/15-patterns/05-backpressure/01-blocking` | A full log buffer slows the app down to the shipper's speed |
-| `02-drop` | `go run ./02-concurrency/15-patterns/05-backpressure/02-drop` | Metric samples are dropped and counted when the exporter can't keep up |
-| `03-reject` | `go run ./02-concurrency/15-patterns/05-backpressure/03-reject` | Uploads wait a little for room in the queue, then get a 503 |
+| `01-blocking` | `go run ./02-concurrency/15-patterns/05-backpressure/01-blocking` | Problem: with no limit, log lines pile up in memory. Fix: a full buffer slows the app down to the shipper's speed |
+| `02-drop` | `go run ./02-concurrency/15-patterns/05-backpressure/02-drop` | Problem: waiting on a full buffer makes requests slow. Fix: drop metric samples and count them |
+| `03-reject` | `go run ./02-concurrency/15-patterns/05-backpressure/03-reject` | Problem: waiting forever hangs the client, and dropping loses the upload. Fix: wait a little, then answer 503 |
 
 ## Things to remember
 
