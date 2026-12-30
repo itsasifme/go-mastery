@@ -38,7 +38,7 @@ flowchart TB
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-merge` | `go run ./02-concurrency/15-patterns/02-fan-in/01-merge` | Logs from three services merged into one stream |
+| `01-merge` | `go run ./02-concurrency/15-patterns/02-fan-in/01-merge` | Problem: logs come on three channels, but one loop reads one channel. Fix: merge them into one stream |
 
 ## Things to remember
 
