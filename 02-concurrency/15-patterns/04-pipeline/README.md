@@ -38,9 +38,9 @@ flowchart TB
 | Example | Run | What it shows |
 | --- | --- | --- |
 | `01-basic` | `go run ./02-concurrency/15-patterns/04-pipeline/01-basic` | An order report: generate → add tax → format → print |
-| `02-cancel` | `go run ./02-concurrency/15-patterns/04-pipeline/02-cancel` | Search an endless log, stop after three errors, and every step shuts down |
+| `02-cancel` | `go run ./02-concurrency/15-patterns/04-pipeline/02-cancel` | Problem: when main stops reading an endless log, every step gets stuck. Fix: each step watches `ctx.Done()` |
 | `03-parallel-step` | `go run ./02-concurrency/15-patterns/04-pipeline/03-parallel-step` | Problem: one slow geocoding step holds up the whole pipeline. Fix: give that step several workers |
-| `04-errors` | `go run ./02-concurrency/15-patterns/04-pipeline/04-errors` | A CSV import hits a bad row: every step stops, and the import rolls back |
+| `04-errors` | `go run ./02-concurrency/15-patterns/04-pipeline/04-errors` | Problem: a bad CSV row could leave half an import in the database. Fix: errgroup stops every step, and the import rolls back |
 
 ## Things to remember
 
