@@ -1,9 +1,13 @@
 // Close results: close a shared channel once every worker is done.
 //
 // A health checker checks several sites at once. Each check sends its
-// result on one channel. main reads with range, so someone must close the
-// channel after every check is finished. closeWhenDone waits on the
-// WaitGroup, then closes results. Results come in the order checks finish.
+// result on one channel.
+//
+// Problem: main reads with range, so someone must close the channel after
+// every check is finished. No single check knows it's the last one.
+//
+// Fix: closeWhenDone waits on the WaitGroup, then closes results. Results
+// come in the order checks finish.
 //
 // Note: compare with channels/02-closing/03-many-senders. There, a done
 // channel and a counting loop decided when to close. WaitGroup does the
