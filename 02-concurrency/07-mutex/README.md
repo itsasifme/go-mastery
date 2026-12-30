@@ -47,7 +47,7 @@ Standard library, so there is nothing to download.
 | Example | Run | What it shows |
 | --- | --- | --- |
 | `01-race` | `go run ./02-concurrency/07-mutex/01-race` | Problem: a page view counter loses updates without a lock |
-| `02-safe-type` | `go run ./02-concurrency/07-mutex/02-safe-type` | A wallet that locks inside its own methods, so callers can't forget to lock |
+| `02-safe-type` | `go run ./02-concurrency/07-mutex/02-safe-type` | Problem: when every caller locks by hand, one can forget. Fix: a wallet that locks inside its own methods |
 | `03-check-then-act` | `go run ./02-concurrency/07-mutex/03-check-then-act` | Problem: locking each step still sells the last ticket five times |
 | `04-nested-lock` | `go run ./02-concurrency/07-mutex/04-nested-lock` | Problem: a method that locks calls another that locks, and gets stuck |
 | `05-try-lock` | `go run ./02-concurrency/07-mutex/05-try-lock` | Problem: several admins click "sync" at once, and each click runs its own sync. Fix: `TryLock` runs one, the others skip |
