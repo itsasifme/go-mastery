@@ -1,9 +1,12 @@
 // Parallel fetch: load a page's data from several services at once.
 //
 // A dashboard needs the user's profile, orders and settings. Each comes
-// from a different service. Here each call runs in its own goroutine, and
-// wg.Wait blocks until all are back. The total time is close to the
-// slowest call, not the sum.
+// from a different service.
+//
+// Problem: calling them one after another takes the sum of all the calls.
+//
+// Fix: each call runs in its own goroutine, and wg.Wait blocks until all
+// are back. The total time is close to the slowest call, not the sum.
 //
 // Each goroutine writes to its own field of dashboard. They never touch
 // the same memory, so no lock is needed. main only reads after wg.Wait.
