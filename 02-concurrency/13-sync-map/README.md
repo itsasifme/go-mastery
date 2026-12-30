@@ -45,7 +45,7 @@ Every `key`, `value`, `old` and `new` below is `any`. A blank **Returns** cell m
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-registry` | `go run ./02-concurrency/13-sync-map/01-registry` | Users connect and leave in their own goroutines, and a broadcast reaches everyone online |
+| `01-registry` | `go run ./02-concurrency/13-sync-map/01-registry` | Problem: a plain map crashes when goroutines write at once. Fix: a `sync.Map` of users online, with a broadcast to everyone |
 | `02-load-or-store` | `go run ./02-concurrency/13-sync-map/02-load-or-store` | Problem: every request builds a client, and all but one are thrown away. Fix: store a `sync.OnceValue` |
 | `03-lost-update` | `go run ./02-concurrency/13-sync-map/03-lost-update` | Problem: `Load` then `Store` loses page views, and `-race` finds nothing. Fix: one atomic counter per page |
 | `04-compare` | `go run ./02-concurrency/13-sync-map/04-compare` | The same work timed with a map + `Mutex`, a map + `RWMutex`, and `sync.Map`: `sync.Map` is much faster for reading keys stored once, and slowest for writing one key |
