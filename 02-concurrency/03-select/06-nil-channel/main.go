@@ -1,12 +1,12 @@
 // Nil channel: turn off a select case once its channel is closed.
 //
-// printBoth reads from two channels until both are closed. A closed
-// channel is always ready. So after one closes, select would keep picking
-// it forever.
+// printBoth reads from two channels until both are closed.
 //
-// The trick: when a channel closes, set it to nil. A nil channel is never
-// ready, so select stops picking that case. When both are nil, the loop
-// ends.
+// Problem: a closed channel is always ready. So after one closes, select
+// would keep picking it forever.
+//
+// Fix: when a channel closes, set it to nil. A nil channel is never ready,
+// so select stops picking that case. When both are nil, the loop ends.
 //
 // Try: comment out "a = nil". The loop never ends and burns CPU. Stop it
 // with Ctrl+C.
