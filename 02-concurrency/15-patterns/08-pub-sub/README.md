@@ -41,7 +41,7 @@ flowchart TB
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-broadcast` | `go run ./02-concurrency/15-patterns/08-pub-sub/01-broadcast` | Email, stock and analytics each get every order event |
+| `01-broadcast` | `go run ./02-concurrency/15-patterns/08-pub-sub/01-broadcast` | Problem: one shared channel gives each event to only one reader. Fix: each subscriber gets its own channel |
 | `02-slow-subscriber` | `go run ./02-concurrency/15-patterns/08-pub-sub/02-slow-subscriber` | Problem: a slow analytics subscriber makes email fall behind too. Fix: drop events for a full subscriber, and count them |
 
 ## Fan-out or pub/sub?
