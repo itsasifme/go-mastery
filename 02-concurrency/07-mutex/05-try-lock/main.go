@@ -1,11 +1,16 @@
 // Try lock: skip a job that's already running, instead of waiting for it.
 //
-// Several admins click "sync products" at once. TryLock lets the first one
-// run the sync. The others get false right away and skip. When the sync
-// ends, the lock is free, so a later click starts a new one. If TryLock
-// returns false, you don't hold the lock, so don't call Unlock.
+// Several admins click "sync products" at once.
 //
-// Try: use s.mu.Lock() instead. Every click waits and runs its own sync.
+// Problem: with Lock, each click waits for the one before it, then runs
+// its own sync. The same sync runs once per click.
+//
+// Fix: TryLock lets the first click run the sync. The others get false
+// right away and skip. When the sync ends, the lock is free, so a later
+// click starts a new one. If TryLock returns false, you don't hold the
+// lock, so don't call Unlock.
+//
+// Try: use s.mu.Lock() instead to see the problem.
 //
 // Note: this only works inside one server. Across servers, use a database
 // lock like PostgreSQL's pg_try_advisory_xact_lock. If the others need
