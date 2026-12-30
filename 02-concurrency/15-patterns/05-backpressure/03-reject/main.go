@@ -1,9 +1,13 @@
 // Reject: wait a little for room, then tell the caller "busy".
 //
-// An API puts each upload into a queue for a background worker. When the
-// queue is full, enqueue waits up to enqueueLimit for room. If none frees
-// up, it returns errBusy, and the handler answers 503. The client hears
-// about the overload right away, and can retry later.
+// An API puts each upload into a queue for a background worker.
+//
+// Problem: when the queue is full, waiting forever hangs the client, and
+// dropping the upload loses it without a word.
+//
+// Fix: enqueue waits up to enqueueLimit for room. If none frees up, it
+// returns errBusy, and the handler answers 503. The client hears about the
+// overload right away, and can retry later.
 //
 // Note: this sits between 01-blocking (wait forever) and 02-drop (don't
 // wait, don't tell). semaphore/03-acquire-timeout answers 503 the same
