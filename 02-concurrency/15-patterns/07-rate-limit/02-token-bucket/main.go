@@ -1,11 +1,14 @@
 // Token bucket: allow short bursts, but limit the average rate.
 //
-// The bucket is a buffered channel of tokens. Each request takes one, or
-// gets 429 if it's empty. refill adds one every refillEvery, until the
-// bucket is full. A client sends a burst, pauses, then sends more.
+// A client sends a burst, pauses, then sends more.
 //
-// Note: compare with 01-ticker. There, calls waited for their turn. Here,
-// extra requests are rejected right away.
+// Problem: with no limit, one client can send as many requests as it
+// likes. With 01-ticker, every call waits its turn, so a short burst is
+// slowed down too.
+//
+// Fix: the bucket is a buffered channel of tokens. Each request takes one,
+// or gets 429 if it's empty. refill adds one every refillEvery, until the
+// bucket is full.
 //
 // Note: this only works inside one server. With 3 servers, a client gets
 // 3 times the limit. Count in Redis, or in the API gateway.
