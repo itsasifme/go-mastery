@@ -31,9 +31,9 @@ Not in the standard library. It comes from the `golang.org/x/sync` module. `go.m
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-basic` | `go run ./02-concurrency/12-singleflight/01-basic` | Five requests for one profile, and the database is called once |
+| `01-basic` | `go run ./02-concurrency/12-singleflight/01-basic` | Problem: many requests for one profile each call the database. Fix: `g.Do` calls it once |
 | `02-cache` | `go run ./02-concurrency/12-singleflight/02-cache` | Problem: a cache stampede sends 20 queries to the database. Fix: singleflight lets 1 query through |
-| `03-dochan-timeout` | `go run ./02-concurrency/12-singleflight/03-dochan-timeout` | Each caller waits with its own time limit, and the work goes on for the others |
+| `03-dochan-timeout` | `go run ./02-concurrency/12-singleflight/03-dochan-timeout` | Problem: with `Do`, every caller waits as long as the call takes. Fix: `DoChan` with each caller's own time limit |
 
 ## singleflight or `Once`?
 
