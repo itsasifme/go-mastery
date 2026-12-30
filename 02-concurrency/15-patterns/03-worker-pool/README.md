@@ -39,9 +39,9 @@ flowchart TB
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-basic` | `go run ./02-concurrency/15-patterns/03-worker-pool/01-basic` | Three workers make thumbnails from a queue of uploads |
-| `02-with-context` | `go run ./02-concurrency/15-patterns/03-worker-pool/02-with-context` | A newsletter send with a time budget: the whole pool stops when it runs out |
-| `03-errors` | `go run ./02-concurrency/15-patterns/03-worker-pool/03-errors` | Charge invoices, keep going when cards are declined, list the failures at the end |
+| `01-basic` | `go run ./02-concurrency/15-patterns/03-worker-pool/01-basic` | Problem: one goroutine per upload starts thousands at once. Fix: a fixed number of workers share a queue |
+| `02-with-context` | `go run ./02-concurrency/15-patterns/03-worker-pool/02-with-context` | Problem: the pool keeps sending after the time is up. Fix: the whole pool stops when ctx is done |
+| `03-errors` | `go run ./02-concurrency/15-patterns/03-worker-pool/03-errors` | Problem: one declined card shouldn't stop the other invoices. Fix: keep going, and list the failures at the end |
 
 ## Things to remember
 
