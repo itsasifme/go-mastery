@@ -1,11 +1,14 @@
 // Cancel cause: say why a context was cancelled, and act on it.
 //
-// ctx.Err() only ever says "context canceled". With WithCancelCause, the
-// cancel function takes an error, and context.Cause(ctx) returns it.
-//
 // An export job can be stopped for two reasons. On a server shutdown, it
 // saves its progress to resume later. When the user cancels it, it deletes
-// the partial file. Only the cause can tell these apart.
+// the partial file.
+//
+// Problem: ctx.Err() only ever says "context canceled", so the job can't
+// tell these apart.
+//
+// Fix: with WithCancelCause, the cancel function takes an error, and
+// context.Cause(ctx) returns it.
 //
 // Try: replace errShutdown with errUserCancelled in main.
 //
