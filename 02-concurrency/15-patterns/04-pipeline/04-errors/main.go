@@ -1,10 +1,15 @@
 // Errors: stop the whole pipeline when one step fails.
 //
-// A product import runs readRows -> parse -> save, each with errgroup's
-// g.Go. One row has a bad price, so parse returns an error and errgroup
-// cancels ctx. readRows sees ctx.Done() and stops. save stops when parse
-// closes its output. main commits only when g.Wait returns nil.
-// If not, it rolls back, so half an import never reaches the database.
+// A product import runs readRows -> parse -> save. One row has a bad
+// price.
+//
+// Problem: if the other steps keep going, half an import reaches the
+// database.
+//
+// Fix: run each step with errgroup's g.Go. parse returns an error and
+// errgroup cancels ctx. readRows sees ctx.Done() and stops. save stops when
+// parse closes its output. main commits only when g.Wait returns nil. If
+// not, it rolls back.
 //
 // Try: change "N/A" in csvFile to a number. Every row is saved and the
 // import is committed.
