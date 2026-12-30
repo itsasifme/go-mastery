@@ -31,7 +31,7 @@ Standard library, so there is nothing to download.
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-request-id` | `go run ./02-concurrency/04-context/04-values/01-request-id` | Two requests run at the same time, and every log line gets the right request ID without an extra parameter |
+| `01-request-id` | `go run ./02-concurrency/04-context/04-values/01-request-id` | Problem: passing a request ID to every function. Fix: put it in ctx once, and every log line gets it |
 
 ## Things to remember
 
