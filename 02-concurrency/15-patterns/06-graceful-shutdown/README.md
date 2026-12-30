@@ -43,7 +43,7 @@ flowchart TB
 | Example | Run | What it shows |
 | --- | --- | --- |
 | `01-drain-queue` | `go run ./02-concurrency/15-patterns/06-graceful-shutdown/01-drain-queue` | Problem: the code only catches Ctrl+C, so SIGTERM kills it, and taken orders are lost. Fix: catch SIGTERM too, then ship every order already taken |
-| `02-grace-period` | `go run ./02-concurrency/15-patterns/06-graceful-shutdown/02-grace-period` | After SIGTERM, a short encode finishes. A long one is stopped when the grace period runs out, and it saves its progress |
+| `02-grace-period` | `go run ./02-concurrency/15-patterns/06-graceful-shutdown/02-grace-period` | Problem: Kubernetes kills a long job halfway after SIGTERM. Fix: wait up to a grace period, then stop it so it saves its progress |
 
 ## Things to remember
 
