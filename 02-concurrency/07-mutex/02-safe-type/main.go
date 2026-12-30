@@ -1,14 +1,16 @@
 // Safe type: a type that does its own locking, so callers can't forget.
 //
-// Many requests change a wallet's balance at once. The mutex lives inside
-// the wallet, right above the field it guards. Every method locks it, so
-// callers never touch the mutex. Withdraw checks and changes the balance
-// under one lock, so it can't go below zero.
+// Many requests change a wallet's balance at once.
+//
+// Problem: when every caller locks by hand (see 01-race), one caller that
+// forgets is a data race.
+//
+// Fix: the mutex lives inside the wallet, right above the field it guards.
+// Every method locks it, so callers never touch the mutex. Withdraw checks
+// and changes the balance under one lock, so it can't go below zero.
 //
 // Methods use a pointer receiver (*wallet). A value receiver would copy the
 // mutex, and go vet warns about it.
-//
-// Note: compare with 01-race. There, every caller had to lock by hand.
 //
 // Real use:
 //   - an in-memory session store: a struct with a sync.Mutex, a map, and
