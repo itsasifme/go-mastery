@@ -1,8 +1,13 @@
 // WaitGroup: wait until a group of goroutines is finished.
 //
-// wg.Add says how many goroutines to wait for. Each one calls wg.Done when
-// it ends. wg.Wait blocks main until the count is back to 0. The print
-// order can change between runs.
+// Problem: main doesn't wait for the goroutines it starts. When main
+// returns, the program ends, so they may never print (see
+// goroutines/01-basic).
+//
+// Fix: wg.Add says how many goroutines to wait for. Each one calls wg.Done
+// when it ends. wg.Wait blocks main until the count is back to 0.
+//
+// Note: the print order can change between runs.
 //
 // Real use:
 //   - call several services at once and wait for all of them (see
