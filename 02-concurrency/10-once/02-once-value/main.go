@@ -1,13 +1,13 @@
 // Once value: OnceValues and OnceFunc, without a separate Once variable.
 //
-// sync.OnceValues takes a function that returns a value and an error, and
-// gives back a new function. The first call runs yours. Later calls get
-// the same value and error. Here several goroutines ask for the config,
-// but the file is read once. sync.OnceFunc does the same for a function
-// that returns nothing. Here it prints a warning once.
+// Problem: with a plain Once (see 01-lazy-init), you need a Once and a
+// separate variable for the value. The two can get out of sync.
 //
-// Note: compare with 01-lazy-init. There, you needed a Once and a separate
-// variable for the pool. OnceValues keeps the value for you.
+// Fix: sync.OnceValues takes a function that returns a value and an error,
+// and gives back a new function. The first call runs yours. Later calls
+// get the same value and error. Here several goroutines ask for the
+// config, but the file is read once. sync.OnceFunc does the same for a
+// function that returns nothing. Here it prints a warning once.
 //
 // Real use:
 //   - var loadConfig = sync.OnceValues(readConfig), to read a config file
