@@ -1,8 +1,13 @@
 // Request ID: carry request data down the call chain with context values.
 //
-// main runs requests at the same time, like net/http does. Each request
-// puts its own ID in its ctx once. logf reads it from ctx, so no function
-// needs a new parameter. The log lines mix, but each shows the right ID.
+// main runs requests at the same time, like net/http does.
+//
+// Problem: every log line needs the request ID. Passing it as a parameter
+// means adding it to every function on the way down.
+//
+// Fix: each request puts its own ID in its ctx once. logf reads it from
+// ctx, so no function needs a new parameter. The log lines mix, but each
+// shows the right ID.
 //
 // The key is a private type, requestIDKey, not a plain string. No other
 // package can make the same key, so nobody can overwrite your value.
