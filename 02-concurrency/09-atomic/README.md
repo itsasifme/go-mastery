@@ -49,7 +49,7 @@ Call these on a variable of one of the types above, like `count.Add(1)`.
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-counter` | `go run ./02-concurrency/09-atomic/01-counter` | Request and byte counters updated by many handlers, with no lost updates |
+| `01-counter` | `go run ./02-concurrency/09-atomic/01-counter` | Problem: many handlers adding to one counter lose updates. Fix: atomic `Add` does it in one step |
 | `02-flag` | `go run ./02-concurrency/09-atomic/02-flag` | A maintenance mode switch that workers check before each job |
 | `03-pointer` | `go run ./02-concurrency/09-atomic/03-pointer` | Hot reload: swap a whole config while handlers keep reading it |
 | `04-compare-and-swap` | `go run ./02-concurrency/09-atomic/04-compare-and-swap` | Problem: checking, then taking, hands out more coupons than exist, and `-race` finds nothing. CompareAndSwap fixes it |
