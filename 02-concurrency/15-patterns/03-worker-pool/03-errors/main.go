@@ -1,13 +1,15 @@
 // Errors: keep going when some jobs fail, and collect what failed.
 //
-// A billing job charges a list of invoices. Some cards are declined. One
-// failure shouldn't stop the others, so each result holds its own err.
-// main collects the failures into a list to retry later or show to
-// support.
+// A billing job charges a list of invoices. Some cards are declined.
 //
-// Note: compare with errgroup/03-with-context. There, the first error
-// stopped everything. Pick what fits the job: "all or nothing" or "do as
-// many as you can".
+// Problem: one failure shouldn't stop the others. But with
+// errgroup/03-with-context, the first error stops everything.
+//
+// Fix: each result holds its own err. main collects the failures into a
+// list to retry later or show to support.
+//
+// Note: pick what fits the job: "all or nothing" or "do as many as you
+// can".
 //
 // Real use:
 //   - charging invoices, sending webhooks, or importing CSV rows, where
