@@ -33,7 +33,7 @@ Standard library, so there is nothing to download.
 | Example | Run | What it shows |
 | --- | --- | --- |
 | `01-lazy-init` | `go run ./02-concurrency/10-once/01-lazy-init` | Problem: requests that arrive together each open their own database pool. Fix: `once.Do` opens it only once |
-| `02-once-value` | `go run ./02-concurrency/10-once/02-once-value` | Read a config file once with `OnceValues`, and warn once with `OnceFunc` |
+| `02-once-value` | `go run ./02-concurrency/10-once/02-once-value` | Problem: a `Once` plus a separate variable can get out of sync. Fix: `OnceValues` and `OnceFunc` keep them together |
 | `03-no-retry` | `go run ./02-concurrency/10-once/03-no-retry` | Problem: `OnceValues` keeps a failed connect forever. Fix: a mutex version tries again |
 
 ## `once.Do` or `OnceFunc`?
