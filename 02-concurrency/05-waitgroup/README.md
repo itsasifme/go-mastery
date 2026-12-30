@@ -32,7 +32,7 @@ Standard library, so there is nothing to download.
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-basic` | `go run ./02-concurrency/05-waitgroup/01-basic` | Wait for two goroutines before the program ends |
+| `01-basic` | `go run ./02-concurrency/05-waitgroup/01-basic` | Problem: main ends before its goroutines print. Fix: `wg.Wait` waits for them |
 | `02-parallel-fetch` | `go run ./02-concurrency/05-waitgroup/02-parallel-fetch` | Load profile, orders and settings at once. The total time is the slowest call |
 | `03-close-results` | `go run ./02-concurrency/05-waitgroup/03-close-results` | Check many sites at once and close the results channel after the last one |
 | `04-graceful-shutdown` | `go run ./02-concurrency/05-waitgroup/04-graceful-shutdown` | Let running jobs finish before the program exits |
