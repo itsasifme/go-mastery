@@ -1,8 +1,13 @@
 // Merge: combine several channels into one.
 //
 // Three services each send log lines on their own channel, at their own
-// speed. merge starts one forward goroutine per input, and each copies
-// lines to the shared output. closeWhenDone closes the output after every
+// speed.
+//
+// Problem: main's range loop reads only one channel. Reading the channels
+// one after another waits on a slow service while the others pile up.
+//
+// Fix: merge starts one forward goroutine per input, and each copies lines
+// to the shared output. closeWhenDone closes the output after every
 // forward returns. Then main's range loop ends.
 //
 // Lines from different services mix in the order they arrive. Lines from
