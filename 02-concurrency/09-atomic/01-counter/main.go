@@ -1,15 +1,17 @@
 // Counter: count from many goroutines without a lock.
 //
 // A server counts requests and bytes sent for its metrics page. Every
-// handler adds to them. atomic.Int64's Add reads, adds and writes back in
-// one step, so no update is lost and no mutex is needed.
+// handler adds to them.
 //
-// Each counter is right on its own. But a reader might see the new
+// Problem: count++ is three steps: read, add, write back. Two handlers can
+// read the same value, and one update is lost (see mutex/01-race).
+//
+// Fix: atomic.Int64's Add does all three in one step, so no update is lost
+// and no mutex is needed.
+//
+// Note: each counter is right on its own. But a reader might see the new
 // requests next to the old bytes. If values must change together, use a
 // mutex (see mutex/02-safe-type).
-//
-// Note: compare with mutex/01-race. The same counter, without a lock, lost
-// updates.
 //
 // Real use:
 //   - request, error and byte counters behind a /metrics endpoint.
