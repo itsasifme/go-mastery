@@ -1,12 +1,14 @@
 // Cancellation: stop a goroutine with context.WithCancel.
 //
-// ctx.Done() is a channel that's closed when cancel is called, just like
-// the stop channel in select/05-for-select. The worker selects on it, and
-// ctx.Err() says why it stopped: "context canceled".
+// Problem: Go can't stop a goroutine for you. A worker that doesn't check
+// for a stop signal runs forever.
+//
+// Fix: ctx.Done() is a channel that's closed when cancel is called, just
+// like the stop channel in select/05-for-select. The worker selects on it,
+// and ctx.Err() says why it stopped: "context canceled".
 //
 // Try: comment out the ctx.Done() case. The worker never stops, main waits
-// on done forever, and you have to stop it with Ctrl+C. Go can't stop a
-// goroutine for you: it has to check ctx.Done() itself.
+// on done forever, and you have to stop it with Ctrl+C.
 //
 // Real use:
 //   - a user cancels a long export or upload, and the server stops the
