@@ -1,10 +1,13 @@
 // Buffer: reuse buffers with sync.Pool instead of making one per request.
 //
-// A server builds a log line for every request in a bytes.Buffer. Without
-// a pool, every request makes a new buffer for the garbage collector to
-// clean up. With a pool, a request takes a buffer with Get, uses it, and
-// gives it back with Put. New only runs when the pool is empty. Each
-// request calls Reset first (see 02-reset).
+// A server builds a log line for every request in a bytes.Buffer.
+//
+// Problem: without a pool, every request makes a new buffer for the
+// garbage collector to clean up.
+//
+// Fix: with a pool, a request takes a buffer with Get, uses it, and gives
+// it back with Put. New only runs when the pool is empty. Each request
+// calls Reset first (see 02-reset).
 //
 // Note: the pool can drop its buffers at any time, without telling you.
 // Pool only things that are cheap to lose, never connections or files.
