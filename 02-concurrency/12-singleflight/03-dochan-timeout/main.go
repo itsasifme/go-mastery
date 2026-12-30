@@ -1,13 +1,14 @@
 // DoChan timeout: join a shared call, but stop waiting when time runs out.
 //
 // A slow report is built once for everyone who asks at the same time.
-// Each caller has its own time limit. DoChan returns a channel, so each
-// caller can select on it and on its own ctx.Done(). A caller whose time
-// runs out gives up and shows "try again later". The others still get the
-// report.
+// Each caller has its own time limit.
 //
-// Note: with Do (see 01-basic), every caller waits as long as the call
+// Problem: with Do (see 01-basic), every caller waits as long as the call
 // takes, with no way out.
+//
+// Fix: DoChan returns a channel, so each caller can select on it and on
+// its own ctx.Done(). A caller whose time runs out gives up and shows "try
+// again later". The others still get the report.
 //
 // Real use:
 //   - a handler that joins a shared call, but stops at r.Context().Done().
