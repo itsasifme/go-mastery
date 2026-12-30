@@ -1,15 +1,17 @@
 // Weighted: jobs that take different amounts of a shared limit.
 //
 // A video server has a memory budget. A clip needs a little, a movie needs
-// more, and a 4K movie needs all of it. semaphore.Weighted lets each job
-// take the units it needs. Acquire blocks until there's room. Release
-// gives the units back.
+// more, and a 4K movie needs all of it.
+//
+// Problem: a channel semaphore (see 01-channel) gives every job exactly
+// one slot, no matter how much memory it needs.
+//
+// Fix: semaphore.Weighted lets each job take the units it needs. Acquire
+// blocks until there's room. Release gives the units back.
 //
 // main asks for units in loop order, so that's the start order you see.
 // When many goroutines wait, Weighted serves them in the order they asked.
 // So a big job isn't passed by small ones, and never waits forever.
-//
-// Note: compare with 01-channel. There, every job took exactly one slot.
 //
 // Real use:
 //   - limiting the total memory used by image or video jobs.
