@@ -31,7 +31,7 @@ Standard library, so there is nothing to download.
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-buffer` | `go run ./02-concurrency/14-pool/01-buffer` | 1000 log lines without a pool make 1000 buffers. With a pool, only a few |
+| `01-buffer` | `go run ./02-concurrency/14-pool/01-buffer` | Problem: every log line makes a new buffer for the GC. Fix: a pool reuses a few |
 | `02-reset` | `go run ./02-concurrency/14-pool/02-reset` | Problem: without `Reset`, one user's email shows up in the next user's response |
 | `03-big-buffer` | `go run ./02-concurrency/14-pool/03-big-buffer` | Problem: one big export leaves a 4 MB buffer in the pool for small requests. Fix: don't put big buffers back |
 
