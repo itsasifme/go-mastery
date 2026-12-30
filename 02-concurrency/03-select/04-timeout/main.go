@@ -1,8 +1,10 @@
 // Timeout: stop waiting after a fixed time with time.After.
 //
-// fetch takes longer than main wants to wait. time.After returns a
-// channel that gets a value once the time is up. So select can wait on
-// "the result" and "the deadline" at the same time.
+// Problem: fetch takes longer than main wants to wait. A plain receive
+// waits as long as fetch takes.
+//
+// Fix: time.After returns a channel that gets a value once the time is up.
+// So select can wait on "the result" and "the deadline" at the same time.
 //
 // The result channel has a buffer of 1. When main gives up, fetch can
 // still send its late result and exit, so it doesn't leak.
