@@ -1,11 +1,13 @@
 // Broadcast: every subscriber gets its own copy of every event.
 //
-// Email, stock and analytics each subscribe to a hub, and get their own
-// channel. Publish sends each event into every channel. Close closes them
-// all, so each subscriber's range loop ends.
+// Email, stock and analytics all need every event.
 //
-// Note: compare with fan-out/01-basic. There, one shared channel gave
-// each value to only one worker.
+// Problem: with one shared channel (see fan-out/01-basic), each event goes
+// to only one reader.
+//
+// Fix: each subscribes to a hub, and gets its own channel. Publish sends
+// each event into every channel. Close closes them all, so each
+// subscriber's range loop ends.
 //
 // Note: this only works inside one server. Between services, use Redis
 // pub/sub, NATS or Kafka.
