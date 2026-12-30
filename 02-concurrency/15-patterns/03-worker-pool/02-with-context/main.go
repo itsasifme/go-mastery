@@ -1,14 +1,16 @@
 // With context: stop the whole pool early.
 //
 // A newsletter goes out through a pool of workers, with a time budget.
-// When ctx is done, queueEmails stops adding emails, and each worker stops
-// after its current email. Each worker reports how far it got. Both sides
-// watch ctx.Done() in a select, so nobody blocks on a send forever.
+//
+// Problem: a plain pool (see 01-basic) runs until jobs is empty, even
+// after the time is up.
+//
+// Fix: when ctx is done, queueEmails stops adding emails, and each worker
+// stops after its current email. Each worker reports how far it got. Both
+// sides watch ctx.Done() in a select, so nobody blocks on a send forever.
 //
 // queueEmails also closes emails, so both select cases can be ready. Each
 // worker then prints "stopped" or "no more emails". Both mean it stopped.
-//
-// Note: compare with 01-basic. There, the pool ran until jobs was empty.
 //
 // Real use:
 //   - a batch job that stops on Ctrl+C with signal.NotifyContext.
