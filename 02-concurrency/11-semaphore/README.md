@@ -43,8 +43,8 @@ The channel semaphore needs no import. It is plain Go.
 | Example | Run | What it shows |
 | --- | --- | --- |
 | `01-channel` | `go run ./02-concurrency/11-semaphore/01-channel` | Problem: starting every download at once gets most of them refused. Fix: a buffered channel lets only a few run at a time |
-| `02-weighted` | `go run ./02-concurrency/11-semaphore/02-weighted` | Videos of different sizes share a memory budget |
-| `03-acquire-timeout` | `go run ./02-concurrency/11-semaphore/03-acquire-timeout` | Requests wait a short time for a slot to call a partner API, then answer 503 |
+| `02-weighted` | `go run ./02-concurrency/11-semaphore/02-weighted` | Problem: a channel semaphore gives every video one slot, whatever its size. Fix: `Weighted` lets each take what it needs |
+| `03-acquire-timeout` | `go run ./02-concurrency/11-semaphore/03-acquire-timeout` | Problem: a request waiting for a slot can hang. Fix: wait a short time, then answer 503 |
 
 ## Things to remember
 
