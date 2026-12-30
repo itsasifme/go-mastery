@@ -2,11 +2,15 @@
 //
 // panic stops the function, like "throw". defer runs a function when the
 // current one ends, even during a panic. recover, inside that deferred
-// function, stops the panic, like "catch". Each job has its own defer and
-// recover, so when one job panics, the other jobs and main keep going.
+// function, stops the panic, like "catch".
 //
-// Note: recover only works for a panic in the same goroutine (see
-// 04-panic). Use it as a safety net for bugs. For normal failures, return
+// Problem: a panic in one goroutine crashes the whole program, and recover
+// only works in the same goroutine (see 04-panic).
+//
+// Fix: each job has its own defer and recover, so when one job panics, the
+// other jobs and main keep going.
+//
+// Note: use recover as a safety net for bugs. For normal failures, return
 // an error.
 //
 // Real use:
