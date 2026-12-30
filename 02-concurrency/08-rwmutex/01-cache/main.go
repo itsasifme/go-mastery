@@ -1,12 +1,14 @@
 // Cache: many readers at once, one writer at a time.
 //
 // A shop shows prices in the visitor's currency, so every request reads an
-// exchange rate. The rates change only now and then. RLock lets all the
-// readers in at once. Lock waits for them to leave, then lets one writer
-// in alone. Readers never see a half-written map.
+// exchange rate. The rates change only now and then.
 //
-// Note: with a plain Mutex (see mutex/02-safe-type), readers would wait for
+// Problem: with a plain Mutex (see mutex/02-safe-type), readers wait for
 // each other, even though reading changes nothing.
+//
+// Fix: RLock lets all the readers in at once. Lock waits for them to
+// leave, then lets one writer in alone. Readers never see a half-written
+// map.
 //
 // Note: each server has its own copy, so servers may differ for a moment.
 // If that causes a mistake, like an old price, use Redis or the database.
