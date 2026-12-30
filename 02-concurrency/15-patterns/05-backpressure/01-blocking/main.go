@@ -1,9 +1,13 @@
 // Blocking: a small buffer makes the fast side wait for the slow side.
 //
-// An app writes log lines much faster than the shipper can send them. A
-// buffer of bufferSize lines sits between them. Once it's full, each
-// write waits until the shipper takes a line out. The app slows down to
-// the shipper's speed. That push back is called backpressure. The
+// An app writes log lines much faster than the shipper can send them.
+//
+// Problem: with no limit between them, the waiting lines pile up in memory
+// without end.
+//
+// Fix: a buffer of bufferSize lines sits between them. Once it's full,
+// each write waits until the shipper takes a line out. The app slows down
+// to the shipper's speed. That push back is called backpressure. The
 // "waited" column shows it.
 //
 // Try: set bufferSize to logCount. The app never waits, but every line
