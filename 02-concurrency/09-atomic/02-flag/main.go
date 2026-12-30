@@ -1,12 +1,17 @@
 // Flag: turn a feature on and off while workers keep running.
 //
-// Workers process jobs in a loop. Before each job, they check paused with
-// Load. main turns maintenance mode on and off with Store. Workers skip
-// jobs while paused, and pick up again right after.
+// Workers process jobs in a loop, and main turns maintenance mode on and
+// off.
 //
-// Stopping uses ctx, because it happens once and every worker must notice.
-// paused flips back and forth, and that's what atomic.Bool is good at. A
-// ctx can't do it. Once canceled, it stays canceled.
+// Problem: a plain bool that main writes and workers read is a data race.
+//
+// Fix: use atomic.Bool. Before each job, workers check paused with Load.
+// main flips it with Store. Workers skip jobs while paused, and pick up
+// again right after.
+//
+// Note: stopping uses ctx, because it happens once and every worker must
+// notice. paused flips back and forth, and that's what atomic.Bool is good
+// at. A ctx can't do it. Once canceled, it stays canceled.
 //
 // Real use:
 //   - a "maintenance mode" switch that an admin endpoint flips.
