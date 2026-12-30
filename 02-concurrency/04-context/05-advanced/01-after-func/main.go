@@ -1,10 +1,13 @@
 // AfterFunc: run a function when a context is done.
 //
-// Some blocking calls don't take a ctx, like Read on an old-style
-// connection. readMessages handles the messages already there. Then
-// conn.Read waits, because no more come. context.AfterFunc runs c.Close
-// once ctx times out. Closing the connection makes Read return, so the
-// loop stops on time anyway.
+// readMessages handles the messages already there. Then conn.Read waits,
+// because no more come.
+//
+// Problem: some blocking calls don't take a ctx, like Read on an
+// old-style connection. A timeout on ctx doesn't wake them.
+//
+// Fix: context.AfterFunc runs c.Close once ctx times out. Closing the
+// connection makes Read return, so the loop stops on time anyway.
 //
 // stop cancels the hook if it hasn't run yet, like when the work finishes
 // first.
