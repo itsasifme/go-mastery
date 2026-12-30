@@ -1,9 +1,13 @@
 // Timeout cause: say why a timeout happened with WithTimeoutCause.
 //
-// After a timeout, ctx.Err() is always "context deadline exceeded".
-// WithTimeoutCause takes an error, and context.Cause(ctx) returns it once
-// the time runs out. query reads rows until the timeout stops it. Then it
-// prints how far it got and checks the cause with errors.Is.
+// query reads rows until the timeout stops it. Then it prints how far it
+// got and checks the cause with errors.Is.
+//
+// Problem: after a timeout, ctx.Err() is always "context deadline
+// exceeded". Every timeout looks the same.
+//
+// Fix: WithTimeoutCause takes an error, and context.Cause(ctx) returns it
+// once the time runs out.
 //
 // Try: call cancel() right after creating ctx. Cause becomes "context
 // canceled", not errSlowDB.
