@@ -1,12 +1,15 @@
 // Acquire timeout: wait for a slot, but not forever.
 //
 // A partner's API allows only maxCalls calls at once from us. Requests
-// arrive together, and each one waits for a slot up to waitLimit. If no
-// slot frees up in time, Acquire returns the ctx error. The request then
-// answers "busy, try again" (HTTP 503) instead of hanging. TryAcquire
-// doesn't wait at all.
+// arrive together.
 //
-// Note: compare with 02-weighted. There, jobs waited as long as needed.
+// Problem: a request that waits for a slot with no limit can hang (see
+// 02-weighted, where jobs waited as long as needed).
+//
+// Fix: each request waits for a slot up to waitLimit. If no slot frees up
+// in time, Acquire returns the ctx error. The request then answers "busy,
+// try again" (HTTP 503) instead of hanging. TryAcquire doesn't wait at
+// all.
 //
 // Note: maxCalls counts calls from this server only. For a limit shared by
 // every server, keep the count in Redis or use a shared rate limiter.
