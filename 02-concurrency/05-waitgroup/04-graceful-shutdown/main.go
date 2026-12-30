@@ -1,8 +1,12 @@
 // Graceful shutdown: let running jobs finish before the program exits.
 //
 // Workers process jobs one after another. When ctx times out, each worker
-// finishes the job it's on, then returns. main calls wg.Wait, so it doesn't
-// exit while a job is still running.
+// finishes the job it's on, then returns.
+//
+// Problem: if main exits while a job is still running, the job is cut off
+// halfway.
+//
+// Fix: main calls wg.Wait, so it doesn't exit until every worker returns.
 //
 // Try: comment out wg.Wait(). main exits right away, and the workers never
 // print "stopping".
