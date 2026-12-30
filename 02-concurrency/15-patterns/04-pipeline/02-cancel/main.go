@@ -4,12 +4,16 @@
 //
 //	readLines -> parse -> keepErrors -> main
 //
-// main wants only the first few errors, then calls cancel. Each step sends
-// with a select that also watches ctx.Done(), so it stops instead of
-// waiting forever. A step waiting to receive stops when its input closes.
-// So parse sometimes prints "input closed", not "stopped". Both are fine.
+// main wants only the first few errors, then stops reading.
 //
-// Note: compare with 01-basic. There, the input ended on its own.
+// Problem: the log never ends, so the input never closes (unlike
+// 01-basic). Once main stops reading, every step gets stuck on its send
+// forever.
+//
+// Fix: main calls cancel. Each step sends with a select that also watches
+// ctx.Done(), so it stops instead of waiting forever. A step waiting to
+// receive stops when its input closes. So parse sometimes prints "input
+// closed", not "stopped". Both are fine.
 //
 // Real use:
 //   - "find the first N matches" in a big file or stream, like grep -m.
