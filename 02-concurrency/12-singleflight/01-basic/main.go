@@ -1,10 +1,14 @@
 // Basic: many callers ask for the same thing, and the work runs once.
 //
-// A popular profile gets several requests at the same moment. Each calls
-// g.Do with the same key. The first runs loadProfile. The others wait for
-// it and get its result. shared is true when the result went to more than
-// one caller. Once the call ends, the key is free again. singleflight
-// joins calls that happen at the same time. It isn't a cache.
+// A popular profile gets several requests at the same moment.
+//
+// Problem: each request loads the same profile from the database, so the
+// same work runs once per request.
+//
+// Fix: each calls g.Do with the same key. The first runs loadProfile. The
+// others wait for it and get its result. shared is true when the result
+// went to more than one caller. Once the call ends, the key is free again.
+// singleflight joins calls that happen at the same time. It isn't a cache.
 //
 // Note: this only works inside one server. Each server makes its own call.
 // That's only extra work, so it's usually fine. If it must be one call for
