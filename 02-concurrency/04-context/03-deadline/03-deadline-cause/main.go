@@ -1,8 +1,11 @@
 // Deadline cause: say why a deadline stopped the work.
 //
 // batch runs jobs in a goroutine until a fixed time, when maintenance
-// starts. ctx.Err() then only says "context deadline exceeded".
-// context.Cause(ctx) returns the error given to WithDeadlineCause. So
+// starts.
+//
+// Problem: ctx.Err() then only says "context deadline exceeded".
+//
+// Fix: context.Cause(ctx) returns the error given to WithDeadlineCause. So
 // batch can report the real reason it stopped.
 //
 // Note: like WithTimeoutCause, the cancel function takes no cause.
