@@ -1,6 +1,10 @@
 // Fast producer: a buffer lets a fast sender run ahead of a slow receiver.
 //
-// The receiver takes 200ms per value, and the buffer holds 3:
+// Problem: with no buffer, the producer waits on every send until the slow
+// receiver is free.
+//
+// Fix: a buffer lets it run ahead. The receiver takes 200ms per value, and
+// the buffer holds 3:
 //
 //	0ms     sent 1      the receiver is already waiting, so 1 goes straight to it
 //	0ms     sent 2-4    no receiver free, so 2, 3, 4 go into the buffer (now full)
