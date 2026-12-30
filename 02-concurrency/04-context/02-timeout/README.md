@@ -32,9 +32,9 @@ Standard library, so there is nothing to download.
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-basic` | `go run ./02-concurrency/04-context/02-timeout/01-basic` | A query goroutine reads rows until the timeout hits, then stops itself |
-| `02-result-or-timeout` | `go run ./02-concurrency/04-context/02-timeout/02-result-or-timeout` | Two fetches share one timeout: the fast one sends its data, the slow one is cancelled and stops |
-| `03-timeout-cause` | `go run ./02-concurrency/04-context/02-timeout/03-timeout-cause` | Say which timeout was hit with `WithTimeoutCause` |
+| `01-basic` | `go run ./02-concurrency/04-context/02-timeout/01-basic` | Problem: giving up on a slow query leaves it running. Fix: the query checks `ctx.Done()` and stops itself |
+| `02-result-or-timeout` | `go run ./02-concurrency/04-context/02-timeout/02-result-or-timeout` | Problem: a slow fetch hangs the caller and gets stuck sending. Fix: both sides select on `ctx.Done()` |
+| `03-timeout-cause` | `go run ./02-concurrency/04-context/02-timeout/03-timeout-cause` | Problem: every timeout says "deadline exceeded". Fix: `WithTimeoutCause` says which one was hit |
 
 ## Things to remember
 
