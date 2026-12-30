@@ -1,15 +1,17 @@
 // Timeout: stop a slow function with context.WithTimeout.
 //
 // query reads rows in its own goroutine. Reading every row takes longer
-// than the timeout. query takes ctx as its first parameter and checks
-// ctx.Done() between rows. So it stops itself and reports ctx.Err():
-// "context deadline exceeded".
+// than the timeout.
+//
+// Problem: stopping the wait isn't enough. In select/04-timeout, main
+// stopped waiting, but the slow work kept running.
+//
+// Fix: query takes ctx as its first parameter and checks ctx.Done()
+// between rows. So it stops itself and reports ctx.Err(): "context
+// deadline exceeded".
 //
 // Try: make timeout longer than totalRows * rowTime. query reads every row
 // and finishes with no error.
-//
-// Note: compare with select/04-timeout. There, main stopped waiting, but the
-// slow work kept running. Here the work itself stops.
 //
 // Real use:
 //   - give db.QueryContext or http.NewRequestWithContext a ctx with a
