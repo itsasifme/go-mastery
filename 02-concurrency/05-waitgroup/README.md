@@ -33,11 +33,11 @@ Standard library, so there is nothing to download.
 | Example | Run | What it shows |
 | --- | --- | --- |
 | `01-basic` | `go run ./02-concurrency/05-waitgroup/01-basic` | Problem: main ends before its goroutines print. Fix: `wg.Wait` waits for them |
-| `02-parallel-fetch` | `go run ./02-concurrency/05-waitgroup/02-parallel-fetch` | Load profile, orders and settings at once. The total time is the slowest call |
-| `03-close-results` | `go run ./02-concurrency/05-waitgroup/03-close-results` | Check many sites at once and close the results channel after the last one |
-| `04-graceful-shutdown` | `go run ./02-concurrency/05-waitgroup/04-graceful-shutdown` | Let running jobs finish before the program exits |
+| `02-parallel-fetch` | `go run ./02-concurrency/05-waitgroup/02-parallel-fetch` | Problem: calling services one after another takes the sum of all calls. Fix: call them at once, so it takes the slowest one |
+| `03-close-results` | `go run ./02-concurrency/05-waitgroup/03-close-results` | Problem: no single check knows it's the last, so who closes the results channel? Fix: close it after `wg.Wait` |
+| `04-graceful-shutdown` | `go run ./02-concurrency/05-waitgroup/04-graceful-shutdown` | Problem: main exits and cuts off running jobs. Fix: `wg.Wait` lets them finish |
 | `05-add-too-late` | `go run ./02-concurrency/05-waitgroup/05-add-too-late` | Problem: `Add` inside the goroutine lets `Wait` return too early |
-| `06-wg-go` | `go run ./02-concurrency/05-waitgroup/06-wg-go` | `wg.Go` does `Add`, `go` and `Done` in one call, so `Add` can't come too late |
+| `06-wg-go` | `go run ./02-concurrency/05-waitgroup/06-wg-go` | Problem: `Add` and `Done` by hand are easy to get wrong. Fix: `wg.Go` does `Add`, `go` and `Done` in one call |
 
 ## Things to remember
 
