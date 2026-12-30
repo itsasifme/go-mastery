@@ -1,7 +1,12 @@
 // Registry: track who's online with sync.Map.
 //
 // A chat server keeps one entry per user. Each user connects and leaves in
-// their own goroutine, and only touches their own key. A broadcast uses
+// their own goroutine, and only touches their own key.
+//
+// Problem: a plain map crashes when goroutines write to it at the same
+// time.
+//
+// Fix: sync.Map is safe to use from many goroutines. A broadcast uses
 // Range to visit everyone online. Range has no fixed order.
 //
 // sync.Map fits goroutines that use different keys, or a key written once
