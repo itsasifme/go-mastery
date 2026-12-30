@@ -34,9 +34,9 @@ Standard library, so there is nothing to download.
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-basic` | `go run ./02-concurrency/04-context/01-cancellation/01-basic` | A goroutine that stops when `ctx.Done()` closes |
+| `01-basic` | `go run ./02-concurrency/04-context/01-cancellation/01-basic` | Problem: Go can't stop a goroutine for you. Fix: the goroutine stops when `ctx.Done()` closes |
 | `02-stop-workers` | `go run ./02-concurrency/04-context/01-cancellation/02-stop-workers` | One `cancel` call stops many workers |
-| `03-cancel-cause` | `go run ./02-concurrency/04-context/01-cancellation/03-cancel-cause` | Say why it was cancelled with `WithCancelCause`, and clean up differently for each reason |
+| `03-cancel-cause` | `go run ./02-concurrency/04-context/01-cancellation/03-cancel-cause` | Problem: `ctx.Err()` only says "canceled", so a job can't tell why. Fix: `WithCancelCause` |
 | `04-parent-child` | `go run ./02-concurrency/04-context/01-cancellation/04-parent-child` | Cancelling a parent stops its children, not the other way |
 
 ## Things to remember
