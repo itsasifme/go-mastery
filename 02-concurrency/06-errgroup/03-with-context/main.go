@@ -1,12 +1,14 @@
 // With context: stop the other jobs when one fails.
 //
-// errgroup.WithContext gives a ctx that's cancelled as soon as any job
-// returns an error. Several regions download their part of a report in
-// chunks. "eu" fails early, so ctx is cancelled and the others stop.
-// Wait returns eu's error, not the context.Canceled the others return.
+// Several regions download their part of a report in chunks. "eu" fails
+// early.
 //
-// Note: compare with 01-basic. There, the other jobs kept running until
-// they finished.
+// Problem: with a plain errgroup (see 01-basic), the other jobs keep
+// running until they finish, even though the report already failed.
+//
+// Fix: errgroup.WithContext gives a ctx that's cancelled as soon as any job
+// returns an error, so the others stop. Wait returns eu's error, not the
+// context.Canceled the others return.
 //
 // Real use:
 //   - build one report from several regions with
