@@ -24,8 +24,8 @@ See the [full syntax overview](../README.md#syntax).
 | Example | Run | What it shows |
 | --- | --- | --- |
 | `01-bidirectional` | `go run ./02-concurrency/02-channels/01-directional/01-bidirectional` | A normal channel passed to a sender and a reader |
-| `02-send-only` | `go run ./02-concurrency/02-channels/01-directional/02-send-only` | A send-only channel type |
-| `03-receive-only` | `go run ./02-concurrency/02-channels/01-directional/03-receive-only` | A receive-only channel type |
+| `02-send-only` | `go run ./02-concurrency/02-channels/01-directional/02-send-only` | Problem: a channel made send-only can never be received from. Fix: make a normal channel and pass it in as send-only |
+| `03-receive-only` | `go run ./02-concurrency/02-channels/01-directional/03-receive-only` | Problem: a channel made receive-only can never be sent on. Fix: make a normal channel and pass it in as receive-only |
 | `04-conversion` | `go run ./02-concurrency/02-channels/01-directional/04-conversion` | A sender sees one channel as send-only, and a reader sees it as receive-only. Converted by hand, then automatically |
 
 ## Things to remember
