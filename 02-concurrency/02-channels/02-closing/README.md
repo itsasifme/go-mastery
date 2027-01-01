@@ -26,7 +26,7 @@ See the [full syntax overview](../README.md#syntax).
 | --- | --- | --- |
 | `01-range` | `go run ./02-concurrency/02-channels/02-closing/01-range` | Send five values, close, and read them with `range` |
 | `02-broadcast` | `go run ./02-concurrency/02-channels/02-closing/02-broadcast` | One `close` wakes every waiting goroutine. A send wakes only one |
-| `03-many-senders` | `go run ./02-concurrency/02-channels/02-closing/03-many-senders` | Many workers send on one channel, and one separate goroutine closes it once |
+| `03-many-senders` | `go run ./02-concurrency/02-channels/02-closing/03-many-senders` | Problem: the first worker to finish closes the channel, and the others panic. Fix: one separate goroutine closes it once |
 
 [`04-buffered/06-drain-after-close`](../04-buffered/06-drain-after-close/) shows what happens to values still in a buffer after `close`.
 
