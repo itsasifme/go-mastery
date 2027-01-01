@@ -21,10 +21,10 @@ A goroutine is a function that runs at the same time as the rest of the program.
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-basic` | `go run ./02-concurrency/01-goroutines/01-basic` | Start a goroutine without waiting for it |
+| `01-basic` | `go run ./02-concurrency/01-goroutines/01-basic` | Problem: main ends before the goroutine prints. Fix: a quick sleep for the demo, a WaitGroup in real code |
 | `02-many` | `go run ./02-concurrency/01-goroutines/02-many` | 5 goroutines print in a different order every run |
-| `03-loop-variable` | `go run ./02-concurrency/01-goroutines/03-loop-variable` | Since Go 1.22, each loop round gets its own variable |
-| `04-panic` | `go run ./02-concurrency/01-goroutines/04-panic` | A panic in a goroutine crashes the whole program |
+| `03-loop-variable` | `go run ./02-concurrency/01-goroutines/03-loop-variable` | Problem: goroutines that share one loop variable print wrong numbers, and it's a data race. Fix: pass a copy in |
+| `04-panic` | `go run ./02-concurrency/01-goroutines/04-panic` | Problem: a panic in a goroutine crashes the whole program, even with recover in main. Fix: recover inside the goroutine |
 | `05-recover` | `go run ./02-concurrency/01-goroutines/05-recover` | Problem: one panicking job crashes the whole program. Fix: recover inside each goroutine |
 
 ## Things to remember
