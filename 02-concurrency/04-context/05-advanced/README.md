@@ -36,7 +36,7 @@ Standard library, so there is nothing to download.
 | Example | Run | What it shows |
 | --- | --- | --- |
 | `01-after-func` | `go run ./02-concurrency/04-context/05-advanced/01-after-func` | Problem: a read with no ctx ignores the timeout. Fix: `AfterFunc` closes the connection, so the read returns |
-| `02-without-cancel` | `go run ./02-concurrency/04-context/05-advanced/02-without-cancel` | Background work that keeps the request's values but outlives it |
+| `02-without-cancel` | `go run ./02-concurrency/04-context/05-advanced/02-without-cancel` | Problem: an audit write using the request ctx is lost when the request ends. Fix: `context.WithoutCancel` keeps the values but not the cancel |
 
 ## Things to remember
 
