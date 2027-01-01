@@ -41,10 +41,10 @@ flowchart TB
 | Example | Run | What it shows |
 | --- | --- | --- |
 | `01-basic` | `go run ./02-concurrency/02-channels/04-buffered/01-basic` | Send two values with nobody receiving yet, then read them |
-| `02-blocked-send` | `go run ./02-concurrency/02-channels/04-buffered/02-blocked-send` | A worker's 2 sends fit. The 3rd finds the buffer full: deadlock |
-| `03-blocked-receive` | `go run ./02-concurrency/02-channels/04-buffered/03-blocked-receive` | 1 receive works. The 2nd finds the buffer empty: deadlock |
+| `02-blocked-send` | `go run ./02-concurrency/02-channels/04-buffered/02-blocked-send` | Problem: a worker sends one more value than the buffer holds: deadlock. Fix: receive one in main |
+| `03-blocked-receive` | `go run ./02-concurrency/02-channels/04-buffered/03-blocked-receive` | Problem: a second receive finds the buffer empty: deadlock. Fix: send one more value |
 | `04-fast-producer` | `go run ./02-concurrency/02-channels/04-buffered/04-fast-producer` | Problem: with no buffer, a fast sender waits for a slow receiver on every value. Fix: a buffer lets it run ahead |
-| `05-bigger-buffer` | `go run ./02-concurrency/02-channels/04-buffered/05-bigger-buffer` | A bigger buffer hides a deadlock. It doesn't fix it |
+| `05-bigger-buffer` | `go run ./02-concurrency/02-channels/04-buffered/05-bigger-buffer` | Problem: one goroutine sends everything, then reads, and gets stuck. A bigger buffer only hides it. Fix: send from its own goroutine |
 | `06-drain-after-close` | `go run ./02-concurrency/02-channels/04-buffered/06-drain-after-close` | Values in the buffer can still be read after `close` |
 
 ## Things to remember
