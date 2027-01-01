@@ -51,7 +51,7 @@ flowchart TB
 | `06-nil-channel` | `go run ./02-concurrency/03-select/06-nil-channel` | Problem: a closed channel is always ready, so `select` keeps picking it. Fix: set it to `nil` |
 | `07-nil-or-stop` | `go run ./02-concurrency/03-select/07-nil-or-stop` | Problem: after an early stop, the producer gets stuck sending. Fix: it watches stop too |
 | `08-ticker` | `go run ./02-concurrency/03-select/08-ticker` | Do something on a timer until it's told to stop |
-| `09-priority` | `go run ./02-concurrency/03-select/09-priority` | `select` has no priority. How to make urgent jobs go first |
+| `09-priority` | `go run ./02-concurrency/03-select/09-priority` | Problem: `select` has no priority, so urgent jobs mix with normal ones. Fix: check urgent first with its own `select` + `default` |
 
 ## Things to remember
 
