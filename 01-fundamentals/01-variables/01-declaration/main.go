@@ -30,14 +30,16 @@ func main() {
 	var weight float64 // 0
 	var coupon string  // ""
 	var giftWrap bool  // false
-	fmt.Printf("itemCount=%d weight=%v coupon=%q giftWrap=%t\n", itemCount, weight, coupon, giftWrap)
+	fmt.Printf("itemCount=%d weight=%v coupon=%q giftWrap=%t\n",
+		itemCount, weight, coupon, giftWrap)
 
 	// :=: declare and set in one step. Go picks the type from the value.
 	store := "Dhaka Books"
 	price := 1250             // int
 	bookWeight := 0.4         // float64
 	name, qty := "Go book", 2 // two at once
-	fmt.Printf("store=%T price=%T bookWeight=%T name=%T qty=%T\n", store, price, bookWeight, name, qty)
+	fmt.Printf("store=%T price=%T bookWeight=%T name=%T qty=%T\n",
+		store, price, bookWeight, name, qty)
 
 	// = changes a variable that already exists.
 	itemCount = qty
