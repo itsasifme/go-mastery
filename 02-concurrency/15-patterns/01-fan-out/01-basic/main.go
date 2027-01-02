@@ -28,8 +28,9 @@ import (
 )
 
 const (
-	orderCount   = 12
-	packTimeUnit = 20 * time.Millisecond // packer 1's time per order. Packer 2 takes twice as long, and so on
+	orderCount = 12
+	// packer 1's time per order. Packer 2 takes twice as long, and so on
+	packTimeUnit = 20 * time.Millisecond
 	roundTo      = 10 * time.Millisecond
 )
 
