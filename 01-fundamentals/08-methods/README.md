@@ -21,7 +21,7 @@ A method is a function that belongs to a type.
 | Example | Run | What it shows |
 | --- | --- | --- |
 | `01-value-receiver` | `go run ./01-fundamentals/08-methods/01-value-receiver` | Calculate an area with a value receiver |
-| `02-pointer-receiver` | `go run ./01-fundamentals/08-methods/02-pointer-receiver` | Change a field with a pointer receiver |
+| `02-pointer-receiver` | `go run ./01-fundamentals/08-methods/02-pointer-receiver` | Problem: a value receiver changes a copy, so the change is lost. Fix: a pointer receiver |
 
 ## Method or function?
 
@@ -50,7 +50,7 @@ Don't make something a method just to group it with a type. A method that never 
 
 ## Things to remember
 
-- A value receiver works on a copy, so **changes inside the method are lost**.
-- A pointer receiver changes the original value.
+- A value receiver works on a copy, so **changes inside the method are lost** (`02`).
+- A pointer receiver changes the original value (`02`).
 - You can call a pointer method on a normal variable (`rect.ChangeLength(20)`). Go takes the address for you.
 - **Make it a method only if it uses the type's data.** If it only uses its arguments, a plain function is better, and a method can call it.
