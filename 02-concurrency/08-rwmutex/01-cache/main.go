@@ -61,7 +61,8 @@ func main() {
 	)
 
 	cache := &rateCache{rates: map[string]float64{pair: 121.0}}
-	ctx, cancel := context.WithCancel(context.Background()) // cancel tells the readers and the updater to stop
+	// cancel tells the readers and the updater to stop
+	ctx, cancel := context.WithCancel(context.Background())
 
 	var wg sync.WaitGroup
 	wg.Add(readerCount + 1) // +1 for the updater
