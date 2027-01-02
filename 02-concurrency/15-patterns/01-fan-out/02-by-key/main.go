@@ -67,7 +67,8 @@ func (s *store) OutOfOrder() int {
 const (
 	workerCount = 3
 	orderCount  = 6
-	workUnit    = 10 * time.Millisecond // worker 1's time per event. Worker 2 takes twice as long, and so on
+	// worker 1's time per event. Worker 2 takes twice as long, and so on
+	workUnit = 10 * time.Millisecond
 )
 
 // steps is the order the statuses must happen in.
