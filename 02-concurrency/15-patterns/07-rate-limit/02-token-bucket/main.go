@@ -59,7 +59,8 @@ func main() {
 	const (
 		firstBurst  = 6
 		secondBurst = 3
-		pause       = 250 * time.Millisecond // shorter than burstSize * refillEvery, so the bucket isn't full again
+		// shorter than burstSize * refillEvery, so the bucket isn't full again
+		pause = 250 * time.Millisecond
 	)
 
 	ctx, cancel := context.WithCancel(context.Background())
