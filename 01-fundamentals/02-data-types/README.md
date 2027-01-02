@@ -30,7 +30,7 @@ Go's basic types: numbers, booleans, and strings.
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-numbers` | `go run ./01-fundamentals/02-data-types/01-numbers` | Integer sizes, overflow with no error, `0.1 + 0.2`, and money as whole cents |
+| `01-numbers` | `go run ./01-fundamentals/02-data-types/01-numbers` | Problem: integers overflow with no error, and `0.1 + 0.2` isn't `0.3`. Fix: compare floats with a tolerance, and keep money as whole cents |
 | `02-strings-runes` | `go run ./01-fundamentals/02-data-types/02-strings-runes` | Problem: cutting a Bangla name by bytes breaks a letter. Fix: cut by runes |
 | `03-conversions` | `go run ./01-fundamentals/02-data-types/03-conversions` | Problem: an average rating loses its fraction. Fix: convert to `float64` before you divide |
 
