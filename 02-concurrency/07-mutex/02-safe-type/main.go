@@ -12,6 +12,11 @@
 // Methods use a pointer receiver (*wallet). A value receiver would copy the
 // mutex, and go vet warns about it.
 //
+// Note: this only works inside one server. With many servers, each one has
+// its own wallet, and the balance is wrong. Keep the balance in the
+// database, and check and change it in one UPDATE with "WHERE balance >=
+// amount".
+//
 // Real use:
 //   - an in-memory session store: a struct with a sync.Mutex, a map, and
 //     methods like Get, Set and Delete.
