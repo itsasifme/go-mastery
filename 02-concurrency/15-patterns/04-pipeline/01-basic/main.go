@@ -72,6 +72,7 @@ func addTax(in <-chan order, out chan<- order) {
 func format(in <-chan order, out chan<- string) {
 	defer close(out)
 	for o := range in {
-		out <- fmt.Sprintf("%s  subtotal %5d  tax %4d  total %5d", o.id, o.subtotal, o.tax, o.subtotal+o.tax)
+		out <- fmt.Sprintf("%s  subtotal %5d  tax %4d  total %5d",
+			o.id, o.subtotal, o.tax, o.subtotal+o.tax)
 	}
 }
