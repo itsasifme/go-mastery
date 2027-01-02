@@ -41,8 +41,9 @@ var errShutdown = errors.New("shutdown requested")
 func main() {
 	const (
 		workerCount = 3
-		runTime     = 400 * time.Millisecond // not a multiple of jobTime, so the timeout lands mid-job
-		roundTo     = 10 * time.Millisecond
+		// not a multiple of jobTime, so the timeout lands mid-job
+		runTime = 400 * time.Millisecond
+		roundTo = 10 * time.Millisecond
 	)
 
 	// After runTime, ctx ends and every worker sees it.
