@@ -11,8 +11,12 @@
 // Try: in the fix, make countViews take "mu sync.Mutex" (no *) and pass mu.
 // Each call locks its own copy. The race is back, and go vet warns.
 //
-// Note: compare with 01-race, where nothing locked. Here everything locks.
-// Keep the mutex inside a type, next to its field (see 02-safe-type).
+// Note:
+//   - compare with 01-race, where nothing locked. Here everything locks.
+//     Keep the mutex inside a type, next to its field (see 02-safe-type).
+//   - two servers are like these two mutexes: neither sees the other's
+//     lock. For page views that's usually fine, because a metrics tool
+//     adds up each server's count.
 //
 // Real use:
 //   - a value receiver, like func (c counter) Inc(), copies the mutex.
