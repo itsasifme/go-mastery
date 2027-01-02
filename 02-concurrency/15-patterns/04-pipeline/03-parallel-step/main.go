@@ -11,10 +11,10 @@
 // (see fan-out/01-basic). The API calls overlap, so it finishes much
 // sooner. main runs both, so you can compare.
 //
-// Note: with several workers, the results come out of order. If order
-// matters, carry an index with each item and sort at the end.
-//
-// Note: compare with 01-basic, where every step had one goroutine.
+// Note:
+//   - with several workers, the results come out of order. If order
+//     matters, carry an index with each item and sort at the end.
+//   - compare with 01-basic, where every step had one goroutine.
 //
 // Real use:
 //   - a step that calls a slow API or does heavy CPU work, like resizing
