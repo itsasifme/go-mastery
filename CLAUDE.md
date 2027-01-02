@@ -160,6 +160,15 @@ package main
 - Problem examples show the problem and the fix. Pick the way that fits:
   - **Both run:** when the problem doesn't stop the program, put the problem and the fix in two functions with clear names (like `averageIntDivide` and `averageFloatDivide`), and run both in `main`. One run shows the wrong result next to the right one. The header says "main runs both, so you can compare."
   - **Comment toggle:** when the problem stops the program (deadlock, panic, a hang) or can't run next to the fix, ship **showing the problem**. The fix stays commented out with a `// fix:` marker on the line. If lines must be removed, mark them `// problem`.
+- Only one `Note:` per header. One short note goes right after `Note:`. When there's more to say, put each point under it as a sub point, the same way as `Real use:`:
+
+  ```go
+  // Note:
+  //   - compare with 01-basic, where every step had one goroutine.
+  //   - this only works inside one server. Across servers, use a database
+  //     lock.
+  ```
+
 - **Real use** gives concrete production cases that name real APIs: `r.Context()`, `db.QueryContext`, `signal.NotifyContext`, `json.Unmarshal(data, &user)`. Don't write vague bullets like "useful in servers".
 - When an example uses a tool that only works inside one program (mutex, atomic, Once, singleflight, semaphore, a cache in memory) for something that real apps run on many servers, add a `Note:` that says so. Decide with "what breaks if each server does this on its own?". If the result would be **wrong** (shared stock, a limit for the whole app, "only once ever"), name the shared fix: the database, Redis or a queue. If it's only **extra work** or copies that differ for a short time, say it's usually fine. Start with "This only works inside one server." or similar, like mutex/05-try-lock. The rule is explained in 02-concurrency/README.md ("One server or many?").
 - When an example builds on an earlier one, say what's different. For example: "Compare with select/04-timeout: there, main stopped waiting, but the work kept running." A small side-by-side table is fine too.
