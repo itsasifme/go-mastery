@@ -41,11 +41,13 @@ func main() {
 	const workerCount = 4
 
 	run(workerCount, logLineNew)
-	fmt.Println("without a pool:", buffersMade.Load(), "buffers made for", workerCount*requestsPerWorker, "requests")
+	fmt.Println("without a pool:", buffersMade.Load(), "buffers made for",
+		workerCount*requestsPerWorker, "requests")
 
 	buffersMade.Store(0)
 	run(workerCount, logLinePooled)
-	fmt.Println("with a pool:   ", buffersMade.Load(), "buffers made for", workerCount*requestsPerWorker, "requests")
+	fmt.Println("with a pool:   ", buffersMade.Load(), "buffers made for",
+		workerCount*requestsPerWorker, "requests")
 }
 
 // newBuffer makes a fresh buffer and counts it.
