@@ -5,10 +5,10 @@
 // and default catches the rest. A settings page shows text, numbers and
 // on/off switches in different ways.
 //
-// Note: when one case lists two types, like case int, int64, v stays any.
-//
-// Note: compare with 04-type-assertion. One assertion checks one type. A
-// type switch is shorter once there are two or more.
+// Note:
+//   - when one case lists two types, like case int, int64, v stays any.
+//   - compare with 04-type-assertion. One assertion checks one type. A
+//     type switch is shorter once there are two or more.
 //
 // Real use:
 //   - walking a value from json.Unmarshal into an any: map[string]any,
