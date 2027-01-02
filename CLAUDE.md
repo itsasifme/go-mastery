@@ -197,6 +197,8 @@ Each topic README has these sections, in this order:
    - Idiom tables (patterns/) name the first column `Idiom` instead of adding a Kind column. Every row is an idiom.
    - Package function tables add `Kind`, `Returns` and `Go` (the version it was added in). `Kind` goes right after the API column and says what each row is: `type` (including `var x T`), `function` (called on the package, like `sync.OnceFunc`), `method` (called on a value, like `once.Do`), or `variable` (like `context.DeadlineExceeded`). Use `built-in` or `syntax` for rows like `make(chan T, n)`. Show newer APIs too, even ones this repo can't use yet: `x.NewThing() | 1.27 | ... | none (newer than this repo's Go version)`.
 5. `## Examples`: a table with Example, Run, and What it shows.
+   - When the example's header has `Problem:` and `Fix:`, write the row the same way: "Problem: <what goes wrong>. Fix: <how it's fixed>". Keep both short.
+   - A syntax or basics example with no problem just says what it shows. Don't invent a problem for it.
 6. `## X or Y?`, only when the topic has a tool people mix it up with, like "`once.Do` or `OnceFunc`?", "singleflight or `Once`?" and "Atomic or `Mutex`?". One short line on what they share, a comparison table, and a line on which to pick. Optional.
 7. `## Things to remember`: short bullets. Bold the most important part of each.
 8. `## Go version notes` if something changed in a Go version.
