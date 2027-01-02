@@ -9,9 +9,13 @@
 // main flips it with Store. Workers skip jobs while paused, and pick up
 // again right after.
 //
-// Note: stopping uses ctx, because it happens once and every worker must
-// notice. paused flips back and forth, and that's what atomic.Bool is good
-// at. A ctx can't do it. Once canceled, it stays canceled.
+// Note:
+//   - stopping uses ctx, because it happens once and every worker must
+//     notice. paused flips back and forth, and that's what atomic.Bool is
+//     good at. A ctx can't do it. Once canceled, it stays canceled.
+//   - this only works inside one server. An admin endpoint flips the flag
+//     only on the server it hits. For every server, keep the flag in Redis
+//     or the database, and have each server read it.
 //
 // Real use:
 //   - a "maintenance mode" switch that an admin endpoint flips.
