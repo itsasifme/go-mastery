@@ -26,7 +26,7 @@ Rules for working on this repo. The goal: learn Go from basic to advanced, with 
 ## Go code
 
 - Run `gofmt` (or `goimports`). `go vet ./...` and `go build ./...` must pass.
-- Line length: wrap the header and doc comments at 80 characters. Keep every other line under 100 (Uber's soft limit, counting a tab as 4). When an inline comment makes a line too long, move it to its own line above. Break a long call or signature after a comma. The `Run:` and `Race check:` lines can be longer, because a command can't be split.
+- Line length: wrap the header and doc comments at 80 characters. Keep every other line under 100 (Uber's soft limit, counting a tab as 4). When an inline comment makes a line too long, move it to its own line above. Break a long call or signature after a comma. The `Run:` and `Race check:` lines can be longer, because a command can't be split. So can a commented-out `// fix:` line when the code alone is that long, because the marker must stay on that line. Keep its comment short, like `// fix: SIGTERM too`.
 - Keep the same order in every `main.go`, top to bottom:
   1. header comment, `package main`, imports
   2. package-level `type` (with its methods right after it), `const`, `var`
