@@ -76,10 +76,12 @@ func handle(ctx context.Context, id int, current *atomic.Pointer[config], wg *sy
 	for {
 		select {
 		case <-time.After(requestTime):
-			last = current.Load() // one Load per request: a request sees one config from start to end
+			// one Load per request: a request sees one config from start to end
+			last = current.Load()
 			perVersion[last.version]++
 		case <-ctx.Done():
-			fmt.Printf("handler %d: requests per config version %v, banner now %q\n", id, perVersion, last.banner)
+			fmt.Printf("handler %d: requests per config version %v, banner now %q\n",
+				id, perVersion, last.banner)
 			return
 		}
 	}
