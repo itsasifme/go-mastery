@@ -1,10 +1,15 @@
 // Numbers: int sizes, overflow, and float precision.
 //
-// Go has integers of fixed sizes, like int8 (-128 to 127) and int64. When
-// an integer goes past its biggest value, it wraps around with no error.
-// An unsigned integer (uint) can't go below zero, so 0 - 1 wraps to its
-// biggest value. A float64 can't store most decimals exactly. So
-// 0.1 + 0.2 isn't exactly 0.3, and == says false.
+// Go has integers of fixed sizes, like int8 (-128 to 127) and int64.
+//
+// Problem: when an integer goes past its biggest value, it wraps around
+// with no error. An unsigned integer (uint) can't go below zero, so 0 - 1
+// wraps to its biggest value. A float64 can't store most decimals exactly.
+// So 0.1 + 0.2 isn't exactly 0.3, and == says false.
+//
+// Fix: compare floats by allowing a tiny difference. Keep money as whole
+// cents in an int64, which stays exact. main shows each problem next to
+// its fix.
 //
 // Try: change stock to an int. Now 0 - 1 is -1, and you can check for it.
 //
