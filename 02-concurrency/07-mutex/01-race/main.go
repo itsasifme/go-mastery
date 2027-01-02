@@ -9,6 +9,10 @@
 //
 // Fix: lock a mutex around views++. Uncomment the two "fix:" lines.
 //
+// Note: this only works inside one server. Each server counts its own
+// views. That's usually fine: a metrics tool like Prometheus adds up the
+// counts from every server.
+//
 // Real use:
 //   - a counter or map shared by HTTP handlers needs a lock. For a counter,
 //     an atomic works too (see atomic/01-counter).
