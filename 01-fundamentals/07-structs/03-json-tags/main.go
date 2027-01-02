@@ -1,8 +1,13 @@
 // JSON tags: control the key names when a struct becomes JSON.
 //
-// json:"name" turns the Name field into a "name" key. Address is
-// embedded, so its fields appear at the top level of the JSON, not nested
-// under "Address".
+// Problem: without tags, encoding/json uses the Go field names as keys,
+// like "Name". Most APIs expect keys like "name".
+//
+// Fix: json:"name" turns the Name field into a "name" key. main runs both,
+// so you can compare.
+//
+// Note: Address is embedded, so its fields appear at the top level of the
+// JSON, not nested under "Address".
 //
 // Real use:
 //   - API request and response bodies, where the JSON uses lowercase or
@@ -18,6 +23,12 @@ import (
 	"encoding/json"
 	"fmt"
 )
+
+// plainUser has no tags, so its JSON keys are the Go field names.
+type plainUser struct {
+	Name  string
+	Email string
+}
 
 // Address is where a user lives. The tags set the JSON key names.
 type Address struct {
@@ -35,6 +46,12 @@ type User struct {
 }
 
 func main() {
+	plain, err := json.Marshal(plainUser{"Asif", "asif@example.com"})
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println("problem, no tags:", string(plain))
+
 	address := Address{
 		"House 1, Road 2, Example Area",
 		"Dhaka",
@@ -52,5 +69,5 @@ func main() {
 		panic(err)
 	}
 
-	fmt.Println("Serialized User JSON:", string(serialized))
+	fmt.Println("fix, with tags:  ", string(serialized))
 }
