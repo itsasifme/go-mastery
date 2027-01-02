@@ -85,7 +85,8 @@ func downloadAll(sem chan struct{}) string {
 }
 
 // download downloads one file, then gives its slot back if it has one.
-func download(s *server, file string, sem <-chan struct{}, done, refused *atomic.Int64, wg *sync.WaitGroup) {
+func download(s *server, file string, sem <-chan struct{},
+	done, refused *atomic.Int64, wg *sync.WaitGroup) {
 	defer wg.Done()
 	if sem != nil {
 		defer release(sem) // give the slot back, even on a panic
