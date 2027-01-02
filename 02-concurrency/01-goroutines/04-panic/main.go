@@ -23,7 +23,8 @@ const waitTime = time.Second
 func main() {
 	defer func() {
 		if r := recover(); r != nil {
-			fmt.Println("main recovered:", r) // never runs: recover only works in the goroutine that panics
+			// never runs: recover only works in the goroutine that panics
+			fmt.Println("main recovered:", r)
 		}
 	}()
 
@@ -34,6 +35,6 @@ func main() {
 
 // worker panics, and nothing in its own goroutine recovers it.
 func worker() {
-	// defer func() { fmt.Println("recovered:", recover()) }() // fix: recover in the same goroutine
+	// defer func() { fmt.Println("recovered:", recover()) }() // fix: recover here
 	panic("boom")
 }
