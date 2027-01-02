@@ -75,7 +75,8 @@ func worker(ctx context.Context, id int, emails <-chan int, wg *sync.WaitGroup) 
 		select {
 		case subscriber, ok := <-emails:
 			if !ok {
-				fmt.Printf("worker %d: no more emails, sent %d, last subscriber %d\n", id, sent, last)
+				fmt.Printf("worker %d: no more emails, sent %d, last subscriber %d\n",
+					id, sent, last)
 				return
 			}
 			time.Sleep(sendTime) // simulate sending one email. A started email always finishes
