@@ -27,7 +27,7 @@ Standard library, so there is nothing to download.
 ## Things to remember
 
 - **The default HTTP client has no timeout.** Always set one.
-- **Always close `resp.Body`.**
+- Always close `resp.Body`, or the connection can't be reused.
 
 ## Go version notes
 
