@@ -61,7 +61,8 @@ func main() {
 }
 
 // fetch takes "needs" to get a result, unless ctx stops it first.
-func fetch(ctx context.Context, name string, needs time.Duration, result chan<- string, done chan<- struct{}) {
+func fetch(ctx context.Context, name string, needs time.Duration,
+	result chan<- string, done chan<- struct{}) {
 	defer func() { done <- struct{}{} }() // send, not close: others share done
 
 	select {
