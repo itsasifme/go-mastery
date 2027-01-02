@@ -211,6 +211,7 @@ Each topic README has these sections, in this order:
    - A syntax or basics example with no problem just says what it shows. Don't invent a problem for it.
 6. `## X or Y?`, only when the topic has a tool people mix it up with, like "`once.Do` or `OnceFunc`?", "singleflight or `Once`?" and "Atomic or `Mutex`?". One short line on what they share, a comparison table, and a line on which to pick. Optional.
 7. `## Things to remember`: short bullets. Bold only the key part of the most important bullets, not every bullet. If everything is bold, nothing stands out.
+   - End a bullet with the example that shows it, as its folder number in backticks and brackets: (`01`), or (`02`, `03`) for more than one. The reader opens that folder to see it run.
 8. `## Go version notes` if something changed in a Go version.
 
 When a topic gets code:
