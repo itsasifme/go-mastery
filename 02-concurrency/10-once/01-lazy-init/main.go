@@ -12,12 +12,13 @@
 // pool. The others wait, then all get the same pool. Use the "fix:" line
 // instead of the line above it.
 //
-// Note: the number after "pool" is the pool's ID, so you can see which
-// requests got the same pool. A real *sql.DB holds many connections
-// inside.
-//
-// Note: once means once per program. Each server opens its own pool, which
-// is fine. For "once for the whole app", use a unique key in the database.
+// Note:
+//   - the number after "pool" is the pool's ID, so you can see which
+//     requests got the same pool. A real *sql.DB holds many connections
+//     inside.
+//   - once means once per program. Each server opens its own pool, which
+//     is fine. For "once for the whole app", use a unique key in the
+//     database.
 //
 // Real use:
 //   - opening a sql.DB, a Redis client or an S3 client on first use.
