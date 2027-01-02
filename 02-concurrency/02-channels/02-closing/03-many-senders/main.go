@@ -1,4 +1,4 @@
-// Many senders: who closes the channel?
+// Many senders: only one goroutine may close a shared channel.
 //
 // Each worker sends a value on ch, then closes it.
 //
