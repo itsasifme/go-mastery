@@ -56,9 +56,11 @@ func query(ctx context.Context, done chan<- struct{}) {
 		case <-ctx.Done(): // closed when the timeout fires
 			err := ctx.Err()
 			fmt.Println("query: read", rows, "of", totalRows, "rows")
-			fmt.Println("took:", time.Since(start).Round(roundTo))              // round off the noise: 500.7ms -> 500ms
-			fmt.Println("err:", err)                                            // context deadline exceeded
-			fmt.Println("timed out:", errors.Is(err, context.DeadlineExceeded)) // the right way to check for a timeout
+			// round off the noise: 500.7ms -> 500ms
+			fmt.Println("took:", time.Since(start).Round(roundTo))
+			fmt.Println("err:", err) // context deadline exceeded
+			// the right way to check for a timeout
+			fmt.Println("timed out:", errors.Is(err, context.DeadlineExceeded))
 			return
 		}
 	}
