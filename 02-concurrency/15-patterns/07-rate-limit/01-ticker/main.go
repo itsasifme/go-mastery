@@ -94,7 +94,8 @@ func sendAll(limit <-chan time.Time) string {
 
 // deliver sends messages until the queue is empty. If limit isn't nil, it
 // waits for a tick before each call.
-func deliver(p *provider, messages <-chan int, limit <-chan time.Time, sent, rejected *atomic.Int64) {
+func deliver(p *provider, messages <-chan int, limit <-chan time.Time,
+	sent, rejected *atomic.Int64) {
 	for msg := range messages {
 		if limit != nil {
 			<-limit // wait for our turn. Each tick lets one call through
