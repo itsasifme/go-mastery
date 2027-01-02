@@ -50,7 +50,8 @@ func main() {
 	wg.Wait()
 
 	fmt.Println("requests:", m.requests.Load(), "expected", workerCount*requestsPerWorker)
-	fmt.Println("bytes:   ", m.bytesSent.Load(), "expected", workerCount*requestsPerWorker*responseSize)
+	fmt.Println("bytes:   ", m.bytesSent.Load(),
+		"expected", workerCount*requestsPerWorker*responseSize)
 }
 
 // handleRequests pretends to serve requestsPerWorker requests and counts
