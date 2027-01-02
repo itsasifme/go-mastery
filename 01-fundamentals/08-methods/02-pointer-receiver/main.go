@@ -1,7 +1,11 @@
 // Pointer receiver: a method that changes the original struct.
 //
-// ChangeLength has a *Rectangle receiver, so it changes rect itself, not
-// a copy. Go takes &rect for you when you call rect.ChangeLength(20).
+// Problem: a method with a value receiver gets a copy of the struct.
+// ChangeLengthOnCopy changes that copy, and the change is lost.
+//
+// Fix: ChangeLength has a *Rectangle receiver, so it changes rect itself.
+// Go takes &rect for you when you call rect.ChangeLength(20). main runs
+// both, so you can compare.
 //
 // Real use:
 //   - methods that update state, like account.Deposit(amount) or
@@ -19,6 +23,12 @@ type Rectangle struct {
 	length, breadth int
 }
 
+// ChangeLengthOnCopy tries to set a new length. The value receiver gets a
+// copy, so the caller's Rectangle doesn't change.
+func (rect Rectangle) ChangeLengthOnCopy(length int) {
+	rect.length = length
+}
+
 // ChangeLength sets a new length. The pointer receiver means it changes
 // the caller's Rectangle, not a copy.
 func (rect *Rectangle) ChangeLength(length int) {
@@ -33,8 +43,11 @@ func (rect Rectangle) Area() int {
 
 func main() {
 	rect := Rectangle{length: 10, breadth: 20}
-	fmt.Println("before:", rect, "area", rect.Area())
+	fmt.Println("before:                 ", rect, "area", rect.Area())
+
+	rect.ChangeLengthOnCopy(20) // changes a copy
+	fmt.Println("problem, value receiver:", rect, "area", rect.Area())
 
 	rect.ChangeLength(20) // Go passes &rect for you
-	fmt.Println("after: ", rect, "area", rect.Area())
+	fmt.Println("fix, pointer receiver:  ", rect, "area", rect.Area())
 }
