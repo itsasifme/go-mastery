@@ -44,7 +44,7 @@ Arrays have a fixed size. Slices are flexible and are what you use most of the t
 
 | Example | Run | What it shows |
 | --- | --- | --- |
-| `01-arrays` | `go run ./01-fundamentals/05-arrays-slices/01-arrays` | Weekly sales in an array. Assigning it or passing it to a function makes a copy |
+| `01-arrays` | `go run ./01-fundamentals/05-arrays-slices/01-arrays` | Problem: a function that gets an array changes its own copy. Fix: pass a pointer |
 | `02-slice-basics` | `go run ./01-fundamentals/05-arrays-slices/02-slice-basics` | A cart that grows with `append`, with `len` and `cap` printed on every add, and `make` with a known size |
 | `03-shared-memory` | `go run ./01-fundamentals/05-arrays-slices/03-shared-memory` | Problem: appending to a page of orders overwrites the next order. Fix: copy the page first |
 | `04-slices-package` | `go run ./01-fundamentals/05-arrays-slices/04-slices-package` | Search, sort and copy a price list with the `slices` package |
