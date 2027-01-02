@@ -76,7 +76,8 @@ func produce(values []int, delay time.Duration, out chan<- int, stop <-chan stru
 	}
 }
 
-// readUntilDone prints values from a and b until both are closed or stop is closed.
+// readUntilDone prints values from a and b until both are closed, or until
+// stop is closed.
 func readUntilDone(a, b <-chan int, stop <-chan struct{}) {
 	for a != nil || b != nil {
 		select {
