@@ -35,7 +35,8 @@ func main() {
 	fmt.Println("first:", <-ch)
 
 	time.Sleep(settleTime)
-	fmt.Println("goroutines:", runtime.NumGoroutine()) // main + (workerCount - 1) stuck. With the fix: just main
+	// main + (workerCount - 1) stuck. With the fix: just main
+	fmt.Println("goroutines:", runtime.NumGoroutine())
 }
 
 // worker sends one value. It's stuck forever if nobody receives it.
