@@ -4,14 +4,15 @@
 // type, so [7]int and [8]int are different types. It never grows or shrinks.
 //
 // An array is a value, like an int. "backup := sales" copies every number.
-// Changing backup doesn't touch sales. Passing an array to a function
-// copies it too, so the function changes its own copy. To change the
-// caller's array, pass a pointer (see pointers/01-basic).
+// Changing backup doesn't touch sales. Two arrays of the same type can be
+// compared with ==. It checks every item.
 //
-// Two arrays of the same type can be compared with ==. It checks every item.
+// Problem: passing an array to a function copies it too. addBonus changes
+// its own copy, so sales doesn't change.
 //
-// Try: make addBonus take *[daysInWeek]int and pass &sales. Now sales
-// changes too.
+// Fix: pass a pointer (see pointers/01-basic). addBonusInPlace takes
+// *[daysInWeek]int, so it changes sales itself. main runs both, so you can
+// compare.
 //
 // Note: you'll rarely use arrays directly. Slices are what you use most of
 // the time (see 02-slice-basics). But every slice has an array behind it.
@@ -27,7 +28,10 @@ package main
 
 import "fmt"
 
-const daysInWeek = 7
+const (
+	daysInWeek = 7
+	bonus      = 100 // added to every day's sales
+)
 
 func main() {
 	// Sales for each day of the week, in Taka. Days not listed start at 0.
@@ -40,18 +44,28 @@ func main() {
 	fmt.Println("sales: ", sales, "(not changed)")
 
 	addBonus(sales)
-	fmt.Println("after addBonus:", sales, "(still not changed)")
+	fmt.Println("problem, addBonus:   ", sales, "(still not changed)")
 
 	fmt.Println("sales == backup:", sales == backup)
 	backup[0] = sales[0]
 	fmt.Println("after fixing backup[0]:", sales == backup)
+
+	addBonusInPlace(&sales)
+	fmt.Println("fix, addBonusInPlace:", sales, "(changed)")
 }
 
 // addBonus adds a bonus to every day. It gets a copy of the array.
 func addBonus(days [daysInWeek]int) {
-	const bonus = 100
 	for i := range days {
 		days[i] += bonus
 	}
 	fmt.Println("inside addBonus:", days)
+}
+
+// addBonusInPlace adds a bonus to every day. It gets a pointer, so it
+// changes the caller's array.
+func addBonusInPlace(days *[daysInWeek]int) {
+	for i := range days {
+		days[i] += bonus
+	}
 }
