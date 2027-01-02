@@ -52,7 +52,7 @@ func main() {
 	wg.Add(userCount)
 	for id := range userCount {
 		go claimUnsafe(id+1, &left, &claimed, &wg) // problem: check and take are separate steps
-		// go claimSafe(id+1, &left, &claimed, &wg) // fix: take first with CompareAndSwap, then save
+		// go claimSafe(id+1, &left, &claimed, &wg) // fix: CompareAndSwap first, then save
 	}
 	wg.Wait()
 
