@@ -61,7 +61,8 @@ func main() {
 	fmt.Println("profile: ", d.profile)
 	fmt.Println("orders:  ", d.orders)
 	fmt.Println("settings:", d.settings)
-	fmt.Println("took", time.Since(start).Round(roundTo), "instead of", profileTime+ordersTime+settingsTime)
+	fmt.Println("took", time.Since(start).Round(roundTo),
+		"instead of", profileTime+ordersTime+settingsTime)
 }
 
 // fetchProfile pretends to call the user service.
