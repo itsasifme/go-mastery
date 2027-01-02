@@ -54,7 +54,8 @@ func main() {
 	}
 }
 
-// worker does a job that needs some time, or skips it if there isn't enough left.
+// worker does a job that needs some time, or skips it if there isn't
+// enough left.
 func worker(ctx context.Context, name string, needs time.Duration, done chan<- struct{}) {
 	defer func() { done <- struct{}{} }() // send, not close: others share done
 
